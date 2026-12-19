@@ -30,7 +30,7 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
   - 2: positive hashing of copy, with core as hash library
   - 3: negative hashing in both directions (`neg_copy_core` has core as hash library)
   - 4: duplicates in core
-- Compare only the data rows. The `##` lines contain paths from the original Windows run, and the expected files have CRLF line endings.
+- Compare only the data rows. The `##` lines contain paths from the original Windows run. On Windows also ignore the line endings, because Filecalibur writes CRLF there.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 
 ## Rules
 
-- The text files in `src/` have CRLF line endings, except `spreadsheet_de.ts` and `files/license.txt`. `README.md` has CRLF and is Latin-1, not UTF-8. Keep this when editing.
+- All text files have LF line endings, set in `.gitattributes`. `README.md` is Latin-1, not UTF-8. Keep this when editing.
 - Slots are connected by object name (`on_<object>_<signal>`) or with `SIGNAL()`/`SLOT()` strings. A wrong name still compiles and only fails at runtime.
 - "Delete Files from List" may only delete files inside the folder the user entered. Keep that check in front of every deletion.
 - `robocopy` exit codes below 8 mean success, so a non-zero code is not always an error.
