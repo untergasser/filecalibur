@@ -28,7 +28,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Kill rsync (not recommendet)</string>
+        <string>Kill rsync (not recommended)</string>
        </property>
       </widget>
      </item>

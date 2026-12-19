@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Rsync Folders</string>
+   <string>Sync Directories</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>sync - synchronise files in source directory to files in target directory</string>
+      <string>Sync: Copy new and changed files from the source directory to the target directory.</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -40,7 +40,7 @@
    <item>
     <widget class="QLabel" name="label_4">
      <property name="text">
-      <string>Source ( FROM where files will be read ):</string>
+      <string>Source (files are read FROM here):</string>
      </property>
     </widget>
    </item>
@@ -61,7 +61,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Target ( TO where files will be copied ):</string>
+      <string>Target (files are copied TO here):</string>
      </property>
     </widget>
    </item>
@@ -84,7 +84,7 @@
      <item>
       <widget class="QCheckBox" name="checkDelete">
        <property name="text">
-        <string>Delete Files absent in Source also in Target</string>
+        <string>Delete Files in Target that are absent in Source</string>
        </property>
        <property name="checked">
         <bool>false</bool>

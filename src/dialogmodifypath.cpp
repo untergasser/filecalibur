@@ -81,11 +81,11 @@ void DialogModifyPath::on_buttonBox_accepted()
     QFile lFile(ui->lineEditLoadFile->text());
     QFile sFile(ui->lineEditSaveFile->text());
     if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Path Modification created Error opening INPUT file: "));
+        error->newErr(tr("Modify Path: Error opening INPUT file: "));
         error->addLast(ui->lineEditLoadFile->text());
     } else {
         if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Path Modification created Error opening OUTPUT file: "));
+            error->newErr(tr("Modify Path: Error opening OUTPUT file: "));
             error->addLast(ui->lineEditSaveFile->text());
         } else {
             QSettings settings("A. Untergasser", "Filecalibur");
@@ -130,9 +130,9 @@ void DialogModifyPath::on_buttonBox_accepted()
                     }
                     oldFileName.remove(0, delStr.length());
                 } else {
-                    error->newErr(tr("Path Modification was unabe to remove \""));
+                    error->newErr(tr("Modify Path: Unable to remove \""));
                     error->addLast(delStr);
-                    error->addLast(tr("\" at: "));
+                    error->addLast(tr("\" from: "));
                     error->addLast(oldFileName);
                 }
 

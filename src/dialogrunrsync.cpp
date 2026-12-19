@@ -95,7 +95,7 @@ void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus
     if (exitStatus == QProcess::CrashExit) {
         ErrorMessage.append(tr("rsync crashed"));
     } else if (exitCode != 0) {
-        ErrorMessage.append(tr("rsync terminated in an unusual way"));
+        ErrorMessage.append(tr("rsync terminated unexpectedly"));
     }
     rsync_running = false;
     ui->pushButton->setText("Close Window");
@@ -105,7 +105,7 @@ void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus
 void DialogRunRsync::rsyncError(QProcess::ProcessError error)
 {
     if(error == QProcess::FailedToStart) {
-        ErrorMessage.append(tr("rsync Binary not found"));
+        ErrorMessage.append(tr("rsync binary not found"));
         rsync_running = false;
         ui->pushButton->setText("Close Window");
     }

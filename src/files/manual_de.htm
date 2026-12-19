@@ -43,103 +43,104 @@ padding-left: 35px;
 <p><img src="Logo_128.png" alt="Logo"></p>
 <p>
 <a href="http://sourceforge.net/projects/filecalibur/files/">Download Filecalibur</a><br><br>
-<a href="https://github.com/untergasser/filecalibur">Filecalibur Soucecode</a><br><br>
+<a href="https://github.com/untergasser/filecalibur">Filecalibur Quellcode</a><br><br>
 <a href="http://www.filecalibur.com/">English Version of this Page</a><br>
 </p>
 
 <h2 id="introduction" style="text-decoration: underline;">Einleitung</h2>
-<p>Filecalibur ist ein Werkzeug mit vielen Anwendungen im Bereich des 
-Dateienmanagements. Der Schl&uuml;ssel zum Verst&auml;ndnis von Filecaliburs F&auml;higkeiten 
-ist die Unterscheidung zwischen Dateien und den daraus berechneten Hashwerten:<br>
+<p>Filecalibur ist ein Werkzeug mit vielen Anwendungen im Bereich der 
+Dateiverwaltung. Der Schl&uuml;ssel zum Verst&auml;ndnis von Filecaliburs 
+F&auml;higkeiten ist die Unterscheidung zwischen Dateien und den daraus 
+berechneten Hashwerten:<br>
 <br>
 Datei<br>
-Eine Datei ist eine Ansammlung 0/1 Werte (Bits) in einem Speichersystem. Die 
-Dateien werden in Ordnern strukturiert. Dateien k&ouml;nnen mit einigen Byte (Byte = 8 
-0/1 Werte) klein oder mit einigen Gigabyte (1 Gigabyte = 1 000 000 000 Byte) 
-sehr gro&szlig; sein. Wir sollten davon ausgehen, dass jedes einzelne Byte wichtig 
-ist und wenn es ver&auml;ndert wurde, sich der Inhalt der Datei &auml;ndert. Im schlimmsten 
-Fall wird die Datei fehlerhaft und der Inhalt unlesbar.<br>
+Eine Datei ist eine Folge von 0/1-Werten (Bits) in einem Speichersystem. Die 
+Dateien werden in Ordnern strukturiert. Dateien k&ouml;nnen mit einigen Byte (1 
+Byte = 8 0/1-Werte) klein oder mit einigen Gigabyte (1 Gigabyte = 1 000 000 000 
+Byte) sehr gro&szlig; sein. Wir sollten davon ausgehen, dass jedes einzelne Byte 
+wichtig ist und sich der Inhalt der Datei &auml;ndert, wenn es ver&auml;ndert 
+wird. Im schlimmsten Fall wird die Datei fehlerhaft und der Inhalt unlesbar.<br>
 <br>
 Hash<br>
 Man kann sich einen Hashwert (kurz Hash) als einen Fingerabdruck einer Datei 
-vorstellen. Es ist das Ergebnis einer mathematischen Funktion, welche die gesamte 
-Datei einliest 
-und aufsummiert, um daraus eine kryptische Zahlen/Buchstabenkombination zu 
-berechnen. Es gibt verschiedene Rechenmethoden, die unterschiedliche Ergebnisse 
-produzieren. Ein Hash der Funktion md5 sieht z. B. etwa so aus 
-d41d8cd98f00b204e9800998ecf8427e, der der Funktion sha1 so 
+vorstellen. Er ist das Ergebnis einer mathematischen Funktion, welche die 
+gesamte Datei einliest und aufsummiert, um daraus eine kryptische Kombination 
+aus Zahlen und Buchstaben zu berechnen. Es gibt verschiedene Rechenmethoden, die 
+unterschiedliche Ergebnisse produzieren. Ein Hash der Funktion md5 sieht z. B. 
+so aus: d41d8cd98f00b204e9800998ecf8427e, einer der Funktion sha1 so: 
 da39a3ee5e6b4b0d3255bfef95601890afd80709.<br>
 <br>
 Drei Punkte sind besonders wichtig:<br>
 1) Ein Hash einer bestimmten Funktion hat immer dieselbe L&auml;nge, unabh&auml;ngig von 
 der Gr&ouml;&szlig;e der Datei.<br>
-2) Jedes einzelne Bit flie&szlig;t in den Hash ein und, falls es ge&auml;ndert wird, &auml;ndert 
-sich auch der Hash.<br>
+2) Jedes einzelne Bit flie&szlig;t in den Hash ein. Wird es ge&auml;ndert, 
+&auml;ndert sich auch der Hash.<br>
 3) Ein Hash ist einzigartig f&uuml;r jede Datei, jedoch haben identische Dateikopien 
 identische Hashwerte.<br>
 Tats&auml;chlich k&ouml;nnen in extrem seltenen F&auml;llen verschiedene Dateien den gleichen 
 Hash haben, was man eine Kollision nennt. F&uuml;r unsere Anwendungen hier k&ouml;nnen 
 Kollisionen ignoriert werden.<br>
 <br>
-Filecalibur kann die jeweiligen Hashwerte f&uuml;r alle Dateien in einem bestimmten 
-Ordner berechnen inklusive aller Dateien in den Unterordnern. Um genau zu sein sammelt 
-Filecalibur nur die Eingaben und ruft das unabh&auml;ngige Programm 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a> auf, 
-das die Hashberechnung vornimmt und das Ergebnis in eine Textdatei schreibt. Diese 
+Filecalibur kann die Hashwerte f&uuml;r alle Dateien in einem bestimmten Ordner 
+berechnen, inklusive aller Dateien in den Unterordnern. Um genau zu sein, 
+sammelt Filecalibur nur die Eingaben und ruft das unabh&auml;ngige Programm 
+<a href="http://md5deep.sourceforge.net/">hashDeep</a> auf, das die 
+Hashberechnung vornimmt und das Ergebnis in eine Textdatei schreibt. Diese 
 Textdatei nenne ich eine Collection. In dieser Collection entspricht jede Zeile 
-einer Datei. Es stehen dort die Dateigr&ouml;&szlig;e, die verschiedenen Hashes und der 
-Dateiname mit dem zugeh&ouml;rigen Pfad. Die Unabh&auml;ngigkeit dieser Informationen von 
-der Software, die zu der Berechnung benutzt wurde, ist eine praktische 
-Eigenschaft dieser Informationen. Die gleiche Datei wird denselben Hash, Gr&ouml;&szlig;e 
-und Namen/Pfadinformation haben, auch wenn man irgendeine andere Software zu der 
-Berechnung benutzt. Filecalibur stellt die Collectiondateien als Tabelle dar.<br>
-An dieser Stelle kann man aufh&ouml;ren, mit den tats&auml;chlichen Dateien zu arbeiten 
-und sich auf das Textdokument mit den Hashes, die Collection, konzentrieren. 
-Identische Dateien k&ouml;nnen &uuml;ber identische Hashwerte identifiziert werden. 
-Unterordner k&ouml;nnen aus einer Collection anhand ihrer Pfadinformationen extrahiert 
-oder entfernt werden. Das Hauptanwendungsgebiet liegt jedoch dem Vergleich 
-verschiedener Collections durch Positivmatching und Negativmatching;<br>
+einer Datei. Es stehen dort die Dateigr&ouml;&szlig;e, die verschiedenen Hashes 
+und der Dateiname mit dem zugeh&ouml;rigen Pfad. Praktisch ist, dass diese 
+Informationen nicht von der Software abh&auml;ngen, die zur Berechnung benutzt 
+wurde. Eine Datei hat denselben Hash, dieselbe Gr&ouml;&szlig;e und dieselben 
+Namens- und Pfadinformationen, auch wenn man eine andere Software zur Berechnung 
+benutzt. Filecalibur stellt die Collectiondateien als Tabelle dar.<br>
+An dieser Stelle kann man aufh&ouml;ren, mit den tats&auml;chlichen Dateien zu 
+arbeiten, und sich auf die Textdatei mit den Hashes, die Collection, 
+konzentrieren. Identische Dateien k&ouml;nnen &uuml;ber identische Hashwerte 
+identifiziert werden. Unterordner k&ouml;nnen aus einer Collection anhand ihrer 
+Pfadinformationen extrahiert oder entfernt werden. Das Hauptanwendungsgebiet 
+liegt jedoch im Vergleich verschiedener Collections durch positives und 
+negatives Matching:<br>
 <br>
-Positive Matching<br>
-Eine Collection A wird Hash f&uuml;r Hash mit Collection B verglichen. Nur wenn ein 
-bestimmter Hash in beiden Collections gefunden wird, wird die Information in 
-Collection C geschrieben. Diese Funktion ist n&uuml;tzlich um Dateien zu 
+Positives Matching<br>
+Eine Collection A wird Hash f&uuml;r Hash mit Collection B verglichen. Nur wenn 
+ein bestimmter Hash in beiden Collections gefunden wird, wird die Information in 
+Collection C geschrieben. Diese Funktion ist n&uuml;tzlich, um Dateien zu 
 identifizieren, die in beiden Collections vorhanden sind.<br>
 <br>
-Negative Matching<br>
-Jeder Hash der Collection A wird mit den Hashes der Collection B verglichen. 
-Nur wenn der Hash nicht in Collection B ist werden die jeweiligen Informationen 
-in Collection C geschrieben. Diese Funktion ist n&uuml;tzlich um unbekannte Hashes 
+Negatives Matching<br>
+Jeder Hash der Collection A wird mit den Hashes der Collection B verglichen. Nur 
+wenn der Hash nicht in Collection B ist, werden die jeweiligen Informationen in 
+Collection C geschrieben. Diese Funktion ist n&uuml;tzlich, um unbekannte Hashes 
 in Collection A zu identifizieren. Wichtig ist hierbei, dass wir nur Dateien 
-finden die in Collection A sind und nicht in Collection B. Dateien die nur in 
-Collection B sind und nicht in Collection A gehen verloren oder werden 
-ignoriert. Sollten diese Dateien von Interesse sein, so muss man die Collections 
-vertauschen.<br>
+finden, die in Collection A sind und nicht in Collection B. Dateien, die nur in 
+Collection B sind und nicht in Collection A, werden ignoriert. Sollten diese 
+Dateien von Interesse sein, muss man die Collections vertauschen.<br>
 <br>
-Die St&auml;rke von Filecalibur liegt in den vielf&auml;ltigen M&ouml;glichkeiten diese 
-Operationen zu kombinieren, um exakt die Gruppe Dateien zu erhalten, die man 
-sehen m&ouml;chte, selbst bei sehr gro&szlig;en Datenmengen.<br>
+Die St&auml;rke von Filecalibur liegt in den vielf&auml;ltigen 
+M&ouml;glichkeiten, diese Operationen zu kombinieren, um exakt die Gruppe 
+Dateien zu erhalten, die man sehen m&ouml;chte, selbst bei sehr gro&szlig;en 
+Datenmengen.<br>
 <br>
-Zuletzt bietet Filecalibur mit den "Gef&auml;hrlichen Werkzeugen" die M&ouml;glichkeit, 
-die Dateien auf der Festplatte zu manipulieren. Filecalibur kann jede einzelne 
-Datei einer Collection von dem Speichersystem l&ouml;schen. Die Dateien werden an 
-diesem Punkt wirklich und unwiederbringlich gel&ouml;scht.<br>
+Zuletzt bietet Filecalibur mit den "Gef&auml;hrlichen Werkzeugen" die 
+M&ouml;glichkeit, die Dateien auf der Festplatte zu manipulieren. Filecalibur 
+kann jede einzelne Datei einer Collection vom Speichersystem l&ouml;schen. Die 
+Dateien werden an diesem Punkt wirklich und unwiederbringlich gel&ouml;scht.<br>
 <br>
 </p>
 <h2 id="Achtung" style="text-decoration: underline;">Achtung:</h2>
-<p>Ich programmiere Software in meiner Freizeit zum Spa&szlig; und ohne kommerzielles 
-Interesse. Diese Software stelle ich unter den Bedingungen der Gnu Public 
-License (GPL) zur Verf&uuml;gung. Es gibt keine Garantie f&uuml;r Irgendetwas - Die 
-Benutzung ist auf eigenes Risiko! Ich benutze die Software schon seit Jahren 
-ohne Probleme, aber andere Computer k&ouml;nnen zu komischen Ergebnissen f&uuml;hren. Teste 
-die Software erst an unkritischen Daten und verwende sie erst dann f&uuml;r 
-irgendetwas wichtiges, wenn du sicher bist, dass sie so funktioniert wie 
-sie soll. Sollte ein Bug auftreten, kontaktiert mich bitte mit einer 
-Beschreibung, so dass ich den Fehler reproduzieren kann.<br>
+<p>Ich programmiere Software in meiner Freizeit zum Spa&szlig; und ohne 
+kommerzielles Interesse. Diese Software stelle ich unter den Bedingungen der GNU 
+General Public License (GPL) zur Verf&uuml;gung. Es gibt keine Garantie f&uuml;r 
+irgendetwas - die Benutzung erfolgt auf eigenes Risiko! Ich benutze die Software 
+schon seit Jahren ohne Probleme, aber auf anderen Computern kann sie sich anders 
+verhalten. Teste die Software erst an unkritischen Daten und verwende sie erst 
+dann f&uuml;r irgendetwas Wichtiges, wenn du sicher bist, dass sie so 
+funktioniert, wie sie soll. Sollte ein Bug auftreten, kontaktiere mich bitte mit 
+einer Beschreibung, sodass ich den Fehler reproduzieren kann.<br>
 Diese Software nutzt <a href="http://md5deep.sourceforge.net/">hashDeep</a>, 
 <a href="http://rsync.samba.org/">rsync</a> und 
-<a href="http://winmerge.org/">WinMerge</a>, deren Lizenzen in ihrem 
-Unterordner in Filecalibur zu finden sind.<br>
+<a href="http://winmerge.org/">WinMerge</a>, deren Lizenzen im jeweiligen 
+Unterordner von Filecalibur zu finden sind.<br>
 <br>
 </p>
 <h2 id="Funktionen" style="text-decoration: underline;">Funktionen</h2>
@@ -147,142 +148,147 @@ Unterordner in Filecalibur zu finden sind.<br>
 vorgestellt.<br>
 </p>
 <h3 id="hashDeep - Berechne Hashes" style="text-decoration: underline;">hashDeep - Berechne Hashes</h3>
-<p>Im Men&uuml; hashDeep &raquo; Berechne Hashes ausw&auml;hlen. Im Dialogfenster muss der Ordner 
-angegeben werden, in dem die Dateien gehashed werden sollen, und eine Datei, in 
-der die Collection gespeichert werden soll. Basierend auf diesen Informationen 
-berechnet <a href="http://md5deep.sourceforge.net/">hashDeep</a> die Hashes 
-der Dateien. Filecalibur wird das Ergebnis darstellen, 
-wenn <a href="http://md5deep.sourceforge.net/">hashDeep</a> die Berechnung 
-beendet hat. Bedenke, dass jede einzelne Datei 
-komplett eingelesen werden muss, um den Hash zu berechnen. Wenn Terabytes an Daten 
-verarbeitet werden m&uuml;ssen kann diese Berechnung schon Tage dauern. In diesem Fall 
-kann es sinnvoll sein, die Berechnung &uuml;ber Nacht laufen zu lassen.<br>
+<p>Im Men&uuml; hashDeep &raquo; Berechne Hashes ausw&auml;hlen. Im Dialogfenster 
+muss der Ordner angegeben werden, in dem die Dateien gehasht werden sollen, und 
+eine Datei, in der die Collection gespeichert werden soll. Basierend auf diesen 
+Informationen berechnet <a href="http://md5deep.sourceforge.net/">hashDeep</a> 
+die Hashes der Dateien. Filecalibur wird das Ergebnis darstellen, wenn 
+<a href="http://md5deep.sourceforge.net/">hashDeep</a> die Berechnung beendet 
+hat. Bedenke, dass jede einzelne Datei komplett eingelesen werden muss, um den 
+Hash zu berechnen. Wenn Terabytes an Daten verarbeitet werden m&uuml;ssen, kann 
+diese Berechnung schon Tage dauern. In diesem Fall kann es sinnvoll sein, die 
+Berechnung &uuml;ber Nacht laufen zu lassen.<br>
 </p>
-<h3 id="Collection - &auml;ndere Pfad" style="text-decoration: underline;">Collection - &auml;ndere Pfad</h3>
-<p>Im Men&uuml; Collection &raquo; &auml;ndere Pfad ausw&auml;hlen. Im Dialogfenster muss die zu 
-bearbeitende Collectiondatei angegeben werden, in der Regel ist schon die 
-aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben werden, 
-in der das Ergebnis gespeichert wird. Die Felder dazwischen k&ouml;nnen genutzt 
-werden, um die Namen/Pfad-Information durch Hinzuf&uuml;gen oder Entfernen zu 
-ver&auml;ndern. Beachte, dass du im linken Bereich des Pfades arbeitest der den 
-obersten Ordnern entspricht. Es kann genutzt werden um den Namen des 
-Root-Ordners zu &auml;ndern oder um die absoluten Pfadangaben in relative 
-umzuwandeln. Oder man kann den Laufwerksbuchstaben &auml;ndern.<br>
-Au&szlig;erdem l&auml;sst sich die Reihenfolge der Dateien sortieren. Das ist notwendig, 
-da die Reihenfolge auch von der Dauer der Hashberechnung abh&auml;ngt. Durch die 
-Sortierung in Kombination mit der Anpassung der Trennzeichen erh&auml;lt man eine 
-Reihenfolge, die f&uuml;r den Vergleich verschiedener Collections geeignet ist.<br>
+<h3 id="Collection - &auml;ndere Pfad" style="text-decoration: underline;">Collection - &Auml;ndere Pfad</h3>
+<p>Im Men&uuml; Collection &raquo; &Auml;ndere Pfad ausw&auml;hlen. Im 
+Dialogfenster muss die zu bearbeitende Collectiondatei angegeben werden, in der 
+Regel ist schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei 
+angegeben werden, in der das Ergebnis gespeichert wird. Die Felder dazwischen 
+k&ouml;nnen genutzt werden, um die Namens- und Pfadinformationen durch 
+Hinzuf&uuml;gen oder Entfernen zu ver&auml;ndern. Beachte, dass du im linken 
+Bereich des Pfades arbeitest, der den obersten Ordnern entspricht. Das kann 
+genutzt werden, um den Namen des Root-Ordners zu &auml;ndern oder um die 
+absoluten Pfadangaben in relative umzuwandeln. Oder man kann den 
+Laufwerksbuchstaben &auml;ndern.<br>
+Au&szlig;erdem lassen sich die Dateien sortieren. Das ist notwendig, da die 
+Reihenfolge auch von der Dauer der Hashberechnung abh&auml;ngt. Durch die 
+Sortierung in Kombination mit der Anpassung der Trennzeichen erh&auml;lt man 
+eine Reihenfolge, die f&uuml;r den Vergleich verschiedener Collections geeignet 
+ist.<br>
 </p>
 <h3 id="Collection - Entferne Pfad" style="text-decoration: underline;">Collection - Entferne Pfad</h3>
-<p>Im Men&uuml; Collection &raquo; Entferne Pfad ausw&auml;hlen. Im Dialogfenster muss die zu 
-bearbeitende Collectiondatei angegeben werden, in der Regel ist schon die 
-aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben werden, 
-in der das Ergebnis gespeichert wird. Im Feld dazwischen muss der Pfad angegeben 
-werden, der entfernt werden soll. Alle Dateien mit passender 
-Namen/Pfad-Information werden entfernt und die restlichen Dateien in der neuen 
-Collection gespeichert. Es ist n&uuml;tzlich, um einen Unterordner aus einer 
-Collection zu entfernen und den Rest zu behalten.<br>
+<p>Im Men&uuml; Collection &raquo; Entferne Pfad ausw&auml;hlen. Im Dialogfenster 
+muss die zu bearbeitende Collectiondatei angegeben werden, in der Regel ist 
+schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben 
+werden, in der das Ergebnis gespeichert wird. Im Feld dazwischen muss der Pfad 
+angegeben werden, der entfernt werden soll. Alle Dateien mit passendem Pfad 
+werden entfernt und die restlichen Dateien in der neuen Collection gespeichert. 
+Das ist n&uuml;tzlich, um einen Unterordner aus einer Collection zu entfernen 
+und den Rest zu behalten.<br>
 </p>
 <h3 id="Collection - Extrahiere Pfad" style="text-decoration: underline;">Collection - Extrahiere Pfad</h3>
-<p>Im Men&uuml; Collection &raquo; Extrahiere Pfad ausw&auml;hlen. Im Dialogfenster muss die zu 
-bearbeitende Collectiondatei angegeben werden, in der Regel ist schon die aktuelle 
-Datei eingetragen. Zuletzt muss die Collectiondatei angegeben werden, in der das 
-Ergebnis gespeichert wird. Im Feld dazwischen muss der Pfad angegeben werden, der 
-extrahiert werden soll. Alle Dateien mit passender Namen/Pfad-Information werden in 
-der neuen Collection gespeichert und der Rest entfernt. Es ist n&uuml;tzlich, um einen 
-Unterordner aus einer Collection zu extrahieren.<br>
+<p>Im Men&uuml; Collection &raquo; Extrahiere Pfad ausw&auml;hlen. Im Dialogfenster 
+muss die zu bearbeitende Collectiondatei angegeben werden, in der Regel ist 
+schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben 
+werden, in der das Ergebnis gespeichert wird. Im Feld dazwischen muss der Pfad 
+angegeben werden, der extrahiert werden soll. Alle Dateien mit passendem Pfad 
+werden in der neuen Collection gespeichert und der Rest entfernt. Das ist 
+n&uuml;tzlich, um einen Unterordner aus einer Collection zu extrahieren.<br>
 </p>
 <h3 id="Collection - Kombiniere Dateien" style="text-decoration: underline;">Collection - Kombiniere Dateien</h3>
-<p>Im Men&uuml; Collection &raquo; Kombiniere Dateien ausw&auml;hlen. Im Dialogfenster muss die zu 
-bearbeitende Collectiondatei und eine zweite Collectiondatei angegeben werden. 
-Zuletzt muss die Collectiondatei angegeben werden, in der das Ergebnis 
-gespeichert wird. Der Inhalt beider Collections wird zusammengef&uuml;hrt und in 
-der neuen Collection gespeichert. Es ist n&uuml;tzlich, um Ordner zu einer 
-Collection hinzuzuf&uuml;gen.<br>
+<p>Im Men&uuml; Collection &raquo; Kombiniere Dateien ausw&auml;hlen. Im 
+Dialogfenster m&uuml;ssen die zu bearbeitende Collectiondatei und eine zweite 
+Collectiondatei angegeben werden. Zuletzt muss die Collectiondatei angegeben 
+werden, in der das Ergebnis gespeichert wird. Der Inhalt beider Collections wird 
+zusammengef&uuml;hrt und in der neuen Collection gespeichert. Das ist 
+n&uuml;tzlich, um Ordner zu einer Collection hinzuzuf&uuml;gen.<br>
 </p>
 <h3 id="Collection - Positive Hashberechnung" style="text-decoration: underline;">Collection - Positive Hashberechnung</h3>
-<p>Im Men&uuml; Collection &raquo; Positive Hashberechnung ausw&auml;hlen. Im Dialogfenster muss 
-eine Test-Collectiondatei angegeben werden, in der Regel ist schon die aktuelle 
-Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothekcollection ausgew&auml;hlt 
-werden. Zuletzt muss die Collectiondatei angegeben werden, in der das Ergebnis 
-gespeichert wird. Alle Hashwerte der Dateien in der Test-Collection werden mit 
-den Hashwerten der Hash-Bibliothekcollection verglichen. Nur wenn ein Hashwert 
-in der Hash-Bibliothekcollection vorhanden ist, werden die Dateiinformationen 
-der Test-Collection in der neuen Collection gespeichert. Es ist n&uuml;tzlich, um 
-identische Dateien in verschiedenen Collections zu finden.<br>
+<p>Im Men&uuml; Collection &raquo; Positive Hashberechnung ausw&auml;hlen. Im 
+Dialogfenster muss eine Test-Collectiondatei angegeben werden, in der Regel ist 
+schon die aktuelle Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothek 
+ausgew&auml;hlt werden. Zuletzt muss die Collectiondatei angegeben werden, in 
+der das Ergebnis gespeichert wird. Alle Hashwerte der Dateien in der 
+Test-Collection werden mit den Hashwerten der Hash-Bibliothek verglichen. Nur 
+wenn ein Hashwert in der Hash-Bibliothek vorhanden ist, werden die 
+Dateiinformationen der Test-Collection in der neuen Collection gespeichert. Das 
+ist n&uuml;tzlich, um identische Dateien in verschiedenen Collections zu finden.<br>
 </p>
 <h3 id="Collection - Negative Hashberechnung" style="text-decoration: underline;">Collection - Negative Hashberechnung</h3>
 <p>
-Im Men&uuml; Collection &raquo; Negative Hashberechnung ausw&auml;hlen. Im Dialogfenster muss 
-eine Test-Collectiondatei angegeben werden, in der Regel ist schon die aktuelle 
-Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothekcollection ausgew&auml;hlt 
-werden. Zuletzt muss die Collectiondatei angegeben werden, in der das Ergebnis 
-gespeichert wird. Alle Hashwerte der Dateien in der Test-Collection werden mit 
-den Hashwerten der Hash-Bibliothekcollection verglichen. Nur wenn ein Hashwert 
-in der Hash-Bibliothekcollection NICHT vorhanden ist, werden die 
-Dateiinformationen der Test-Collection in der neuen Collection gespeichert. Es 
-ist n&uuml;tzlich, um unbekannte Dateien in der Test-Collection zu finden, die nicht 
-in der Hash-Bibliothekcollection sind. Diese Funktion findet nur Dateien, die 
-in der Test-Collection sind und nicht in der Hash-Bibliothekcollection. Dateien 
-die nur in der Hash-Bibliothekcollection sind werden ignoriert und finden sich nicht 
-in der Ergebniscollection. Sollten diese gefunden werden, muss man die 
-Test-Collection und Hash-Bibliothekcollection vertauschen.<br>
+Im Men&uuml; Collection &raquo; Negative Hashberechnung ausw&auml;hlen. Im 
+Dialogfenster muss eine Test-Collectiondatei angegeben werden, in der Regel ist 
+schon die aktuelle Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothek 
+ausgew&auml;hlt werden. Zuletzt muss die Collectiondatei angegeben werden, in 
+der das Ergebnis gespeichert wird. Alle Hashwerte der Dateien in der 
+Test-Collection werden mit den Hashwerten der Hash-Bibliothek verglichen. Nur 
+wenn ein Hashwert in der Hash-Bibliothek NICHT vorhanden ist, werden die 
+Dateiinformationen der Test-Collection in der neuen Collection gespeichert. Das 
+ist n&uuml;tzlich, um unbekannte Dateien in der Test-Collection zu finden, die 
+nicht in der Hash-Bibliothek sind. Diese Funktion findet nur Dateien, die in der 
+Test-Collection sind und nicht in der Hash-Bibliothek. Dateien, die nur in der 
+Hash-Bibliothek sind, werden ignoriert und finden sich nicht in der 
+Ergebniscollection. Sollen diese gefunden werden, muss man die Test-Collection 
+und die Hash-Bibliothek vertauschen.<br>
 </p>
 <h3 id="Collection - Finde Duplikate" style="text-decoration: underline;">Collection - Finde Duplikate</h3>
 <p>
-Im Men&uuml; Collection &raquo; Finde Duplikate ausw&auml;hlen. Im Dialogfenster muss die 
-zu bearbeitende Collectiondatei angegeben werden, in der Regel ist schon die 
-aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben werden, 
-in der das Ergebnis gespeichert wird. Der Inhalt der Collection wird auf mehrfach 
-vorhandene Hashwerte gepr&uuml;ft und nur diese in der neuen Collection gespeichert. 
-Es ist n&uuml;tzlich, um Duplikate in einer Collection zu finden.<br>
+Im Men&uuml; Collection &raquo; Finde Duplikate ausw&auml;hlen. Im Dialogfenster 
+muss die zu bearbeitende Collectiondatei angegeben werden, in der Regel ist 
+schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben 
+werden, in der das Ergebnis gespeichert wird. Der Inhalt der Collection wird auf 
+mehrfach vorhandene Hashwerte gepr&uuml;ft und nur diese in der neuen Collection 
+gespeichert. Das ist n&uuml;tzlich, um Duplikate in einer Collection zu finden.<br>
 </p>
 <h3 id="Collection - Vergleiche zwei Dateien" style="text-decoration: underline;">Collection - Vergleiche zwei Dateien</h3>
 <p>
-Im Men&uuml; Collection &raquo; Vergleiche zwei Dateien ausw&auml;hlen. Im Dialogfenster 
-muss die zu bearbeitende Collectiondatei und eine zweite Collectiondatei 
-angegeben werden. Beide Dateien werden mit der Software <a href="http://winmerge.org/">WinMerge</a> verglichen 
-und dargestellt. Es ist n&uuml;tzlich, um Unterschiede in zwei Collections zu finden 
-und zu analysieren.<br>
-Um beste Ergebnisse zu erhalten sollten die Pfadinformationen identisch sein. 
+Im Men&uuml; Collection &raquo; Vergleiche zwei Dateien ausw&auml;hlen. Im 
+Dialogfenster m&uuml;ssen die zu bearbeitende Collectiondatei und eine zweite 
+Collectiondatei angegeben werden. Beide Dateien werden mit der Software 
+<a href="http://winmerge.org/">WinMerge</a> verglichen und dargestellt. Das ist 
+n&uuml;tzlich, um Unterschiede in zwei Collections zu finden und zu analysieren.<br>
+Um beste Ergebnisse zu erhalten, sollten die Pfadinformationen identisch sein. 
 Falls zwei Ordner auf verschiedenen Laufwerken verglichen werden sollen, 
-empfiehlt es sich, die absoluten Pfade in relative Pfade mittels der &auml;ndere 
-Pfad Funktion umzuwandeln. Die Collections sollten auch sortiert werden, damit 
-in beiden Collections die Dateien die gleiche Reihenfolge haben. Nun ist der 
-Vergleich viel Aussagef&auml;higer.<br>
+empfiehlt es sich, die absoluten Pfade mit der Funktion "&Auml;ndere Pfad" in 
+relative Pfade umzuwandeln. Die Collections sollten auch sortiert werden, damit 
+die Dateien in beiden Collections die gleiche Reihenfolge haben. So ist der 
+Vergleich viel aussagekr&auml;ftiger.<br>
 </p>
-<h3 id="Gef&auml;hrliche Werkzeuge - Rsync Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Rsync Ordner</h3>
+<h3 id="Gef&auml;hrliche Werkzeuge - Rsync Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner</h3>
 <p>
-Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Rsync Ordner ausw&auml;hlen. Im Dialogfenster 
-muss ein Quellordner und ein Zielordner angegeben werden. Filecalibur wird <a href="http://rsync.samba.org/">rsync</a> 
+Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Synchronisiere Ordner 
+ausw&auml;hlen. Im Dialogfenster m&uuml;ssen ein Quellordner und ein Zielordner 
+angegeben werden. Filecalibur wird <a href="http://rsync.samba.org/">rsync</a> 
 benutzen, um alle Dateien vom Quellordner in den Zielordner zu kopieren. Wenn 
-"L&ouml;sche Dateien..." ausgew&auml;hlt ist, so werden alle Dateien, die im Quellordner 
-fehlen, auch im Zielordner gel&ouml;scht. Es ist n&uuml;tzlich, um den Inhalt zweier Ordner 
-abzugleichen.<br>
+"L&ouml;sche Dateien..." ausgew&auml;hlt ist, so werden alle Dateien, die im 
+Quellordner fehlen, auch im Zielordner gel&ouml;scht. Das ist n&uuml;tzlich, um 
+den Inhalt zweier Ordner abzugleichen.<br>
 Achtung: Sei sehr vorsichtig mit dieser Funktion. Wenn die Ordner vertauscht 
-werden und ein leerer Ordner als Quellordner und der Originalordner als Zielordner 
-angegeben werden, l&ouml;scht <a href="http://rsync.samba.org/">rsync</a> alles im Zielordner! Dadurch werden beide Ordner 
-leer und haben jetzt den gleichen Inhalt!<br>
+werden und ein leerer Ordner als Quellordner und der Originalordner als 
+Zielordner angegeben werden, l&ouml;scht 
+<a href="http://rsync.samba.org/">rsync</a> alles im Zielordner! Danach sind 
+beide Ordner leer und haben den gleichen Inhalt!<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen</h3>
 <p>
-Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche Dateien nach Listeneintr&auml;gen 
-ausw&auml;hlen. Im Dialogfenster muss eine Collectiondatei angegeben werden. Zur 
-Sicherheit und um verwechselte Collections auszuschlie&szlig;en muss der Zielordner 
-angegeben werden, in dem Filecalibur Dateien l&ouml;schen darf. Dieser Ordner muss 
-dem Pfad der Dateien in der Collection entsprechen. Filecalibur l&ouml;scht dann 
-alle Dateien der Collection von dem Datentr&auml;ger.<br>
-Achtung: Sei sehr vorsichtig mit dieser Funktion, da die Dateien ohne Undo 
-gel&ouml;scht werden.<br>
+Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche Dateien nach 
+Listeneintr&auml;gen ausw&auml;hlen. Im Dialogfenster muss eine Collectiondatei 
+angegeben werden. Zur Sicherheit und um verwechselte Collections 
+auszuschlie&szlig;en, muss der Ordner angegeben werden, in dem Filecalibur 
+Dateien l&ouml;schen darf. Dieser Ordner muss dem Pfad der Dateien in der 
+Collection entsprechen. Filecalibur l&ouml;scht dann alle Dateien der Collection 
+vom Datentr&auml;ger.<br>
+Achtung: Sei sehr vorsichtig mit dieser Funktion, da sich das L&ouml;schen nicht 
+r&uuml;ckg&auml;ngig machen l&auml;sst.<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche leere Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche leere Ordner</h3>
 <p>
-Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche leere Ordner ausw&auml;hlen. Im 
-Dialogfenster muss ein Ordner angegeben werden. Filecalibur wird alle leeren 
-Ordner und Unterordner in diesem Verzeichnis l&ouml;schen, wenn sie leer sind. Diese 
-Funktion ist praktisch in Kombination mit L&ouml;sche Dateien nach Listeneintr&auml;gen, 
-da diese Funktion oft leere Ordner zur&uuml;ckl&auml;sst. Sind diese entfernt so bleiben 
-nur die Ordner mit Dateien &uuml;brig.<br>
+Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche leere Ordner 
+ausw&auml;hlen. Im Dialogfenster muss ein Ordner angegeben werden. Filecalibur 
+l&ouml;scht alle leeren Ordner und Unterordner in diesem Verzeichnis. Diese 
+Funktion ist praktisch in Kombination mit "L&ouml;sche Dateien nach 
+Listeneintr&auml;gen", da dabei oft leere Ordner zur&uuml;ckbleiben. Sind diese 
+entfernt, bleiben nur die Ordner mit Dateien &uuml;brig.<br>
 </p>
 
 <h2 id="Anwendungsbeispiele" style="text-decoration: underline;">Anwendungsbeispiele</h2>
@@ -298,148 +304,154 @@ Ansatz ist einfach und ben&ouml;tigt keine weitere Software, hat aber den Nachte
 dass man daran denken muss und das Kopieren gro&szlig;er Datenmengen sehr viel Zeit 
 ben&ouml;tigt. Der gro&szlig;e Vorteil ist jedoch, dass das Backup ein zweites Original 
 ist und sich wie dieses ohne Einschr&auml;nkungen nutzen l&auml;sst.<br>
-Filecalibur kann bei der Erstellung eines Backups des zweiten Types helfen. 
-Wenn man noch kein Backup hat sollte man die Daten einfach auf den externen 
-Datentr&auml;ger kopieren - es ist schneller als 
-<a href="http://rsync.samba.org/">rsync</a>. Hat man jedoch ein Backup 
+Filecalibur kann bei der Erstellung eines Backups des zweiten Typs helfen. Wenn 
+man noch kein Backup hat, sollte man die Daten einfach auf den externen 
+Datentr&auml;ger kopieren - das ist schneller als 
+<a href="http://rsync.samba.org/">rsync</a>. Hat man jedoch schon ein Backup, 
 m&ouml;chte man eigentlich nur die ver&auml;nderten Dateien &uuml;berspielen. 
-Das macht <a href="http://rsync.samba.org/">rsync</a> 
-viel schneller, in dem es herausfindet was es kopieren muss und nur das &uuml;bertr&auml;gt 
-(siehe Gef&auml;hrliche Werkzeuge - Rsync Ordner).<br>
-Aber es bleibt die  Frage offen: Sind beide Kopien absolut identisch? Um sicher 
-zu sein berechnen wir die Hashes des Originalordners und des Backupordners (siehe 
-hashDeep - Berechne Hashes). Das braucht Zeit, wenn die Berechnung fertig 
-ist sollte man die Collectiondatei auch im Backup speichern. Jetzt kann man in 
+Hier ist <a href="http://rsync.samba.org/">rsync</a> viel schneller, weil es 
+herausfindet, was es kopieren muss, und nur das &uuml;bertr&auml;gt (siehe 
+Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner).<br>
+Aber es bleibt die Frage offen: Sind beide Kopien absolut identisch? Um sicher 
+zu sein, berechnen wir die Hashes des Originalordners und des Backupordners 
+(siehe hashDeep - Berechne Hashes). Das braucht Zeit. Wenn die Berechnung fertig 
+ist, sollte man die Collectiondatei auch im Backup speichern. Jetzt kann man in 
 beiden Collections die absoluten Pfade in relative umwandeln und die Collections 
-sortieren (siehe Collection - &auml;ndere Pfad). Zuletzt vergleichen wir die beiden 
-Collections und die einzigen Unterschiede sollten sich in den Kopfzeilen finden 
-(siehe Collection - Vergleiche zwei Dateien).<br>
+sortieren (siehe Collection - &Auml;ndere Pfad). Zuletzt vergleichen wir die 
+beiden Collections und die einzigen Unterschiede sollten sich in den Kopfzeilen 
+finden (siehe Collection - Vergleiche zwei Dateien).<br>
 </p>
 <h3 id="Crazy Ultrasafe Backup" style="text-decoration: underline;">Crazy Ultrasafe Backup</h3>
 <p>Stellen wir uns vor, wir haben besonders wichtige Daten, wie z. B. Bilder von 
-den Kindern als sie klein waren oder Kopien unserer Zeugnisse. Diese Dateien 
+den Kindern, als sie klein waren, oder Kopien unserer Zeugnisse. Diese Dateien 
 sollten nie verloren gehen, egal was kommt. Zuerst braucht man mehr als ein 
 Backupmedium, am besten sind drei USB-Festplatten von verschiedenen Herstellern 
 (um Herstellungsfehler zu vermeiden). Diese Festplatten sollten an drei 
-verschiedenen Orten gelagert werden und einzeln geupdated werden. Niemals 
-sollten sich alle drei an einem Ort befinden (um Verlust durch Feuer und 
+verschiedenen Orten gelagert und einzeln aktualisiert werden. Niemals sollten 
+sich alle drei an einem Ort befinden (um Verluste durch Feuer und andere 
 Katastrophen zu vermeiden).<br>
-Das erste Backup wird wie oben beschrieben durchgef&uuml;hrt. Wichtig ist das 
+Das erste Backup wird wie oben beschrieben durchgef&uuml;hrt. Wichtig ist, das 
 Ergebnis der Hashberechnung (die Collectiondatei) auch auf der externen 
 Festplatte zu speichern.<br><br>
-Bei dem n&auml;chsten Backup sind wir nun wirklich vorsichtig. Es l&auml;uft in vier 
-Schritten ab:<br><br>
-1) Sind die Daten, die wir kopieren wollen, noch ok? Dazu berechnen wir die 
-Hashes der Quelldateien (siehe hashDeep - Berechne Hashes) und vergleichen sie mit 
-der Collectiondatei des alten Backups (siehe Collection - Negative 
+Beim n&auml;chsten Backup sind wir nun wirklich vorsichtig. Es l&auml;uft in 
+vier Schritten ab:<br><br>
+1) Sind die Daten, die wir kopieren wollen, noch in Ordnung? Dazu berechnen wir 
+die Hashes der Quelldateien (siehe hashDeep - Berechne Hashes) und vergleichen 
+sie mit der Collectiondatei des alten Backups (siehe Collection - Negative 
 Hashberechnung). Nutzt man die neue Collection als Test-Collection und die alte 
-Backupcollection als Hash-Bibliothekcollection, so zeigt Filecalibur uns nur die 
-neuen Dateien an und die Dateien mit &Auml;nderungen, die &uuml;berschrieben werden. 
-Tauscht man die beiden Collections so erh&auml;lt man nur die alten Dateien, welche 
-vom Backup gel&ouml;scht werden, und die Dateien mit &Auml;nderungen, die &uuml;berschrieben 
-werden. Zus&auml;tzlich kann man beide Collections mit <a href="http://winmerge.org/">WinMerge</a> vergleichen und sich 
-die &Auml;nderungen anzeigen lassen, in dem man von Ver&auml;nderung zu Ver&auml;nderung 
-springt (siehe Collection - Vergleiche zwei Dateien). Sind wir mit den 
-Ver&auml;nderungen gl&uuml;cklich (nichts ist ver&auml;ndert, was noch identisch sein sollte, 
-keine Dateien fehlen, die noch da sein sollten und nur neue Dateien kamen dazu, die von uns 
-zugef&uuml;gt wurden) k&ouml;nnen wir den n&auml;chsten Schritt gehen.<br><br>
-Schritte 2 bis 4 werden f&uuml;r jedes externe Medium einzeln ausgef&uuml;hrt:<br><br>
-2) Gibt es Fehler auf dem externen Medium? Die Antwort sollte nein sein und man 
-kann diesen Schritt auch &uuml;berspringen, aber am besten fallen einem Fehler 
-fr&uuml;hzeitig auf, bevor die Platte ihre Funktion aufgibt. Also berechnen wir die 
-Hashes des Mediums (siehe hashDeep - Berechne Hashes), wandeln die Pfade in 
-relative um, sortieren die Reihenfolge (siehe Collection - &auml;ndere Pfad) und 
-vergleichen es mit der Collectiondatei des alten, gespeicherten Backups mit 
-<a href="http://winmerge.org/">WinMerge</a> um sich die &Auml;nderungen anzeigen 
-lassen (siehe Collection 
-- Vergleiche zwei Dateien). Alle &Auml;nderungen sollten in den Kopfzeilen sein, 
-falls nicht hat sich das Backup ver&auml;ndert, was kein gutes Zeichen ist. Falls 
-ja, hat man auch &uuml;berpr&uuml;ft, dass das gesamte Backup noch fehlerfrei lesbar 
-war.<br><br>
-3) Jetzt synchronisieren wir die Daten. Mit <a href="http://rsync.samba.org/">rsync</a> werden die Dateien auf das 
-externe Medium geschrieben (siehe Gef&auml;hrliche Werkzeuge - Rsync Ordner). Sei 
-besonders vorsichtig mit dem Quellen und Zielordner. Falls sie verwechselt 
-werden &uuml;berspielt man sein altes Backup &uuml;ber die neuen Daten und verliert 
-alle &Auml;nderungen seit dem letzten Backup.<br><br>
-4) Jetzt bleibt wieder die Frage- Sind die Kopien absolut identisch? Um sicher 
-zu sein berechnen wir die Hashes des externen Mediums (siehe hashDeep - Berechne 
-Hashes), wandelt die absoluten Pfade in relative um und sortiert die Collection 
-(siehe Collection - &auml;ndere Pfad). Zuletzt vergleichen wir die originale 
-Collection und die Collection des externen Mediums. Die einzigen Unterschiede 
-sollten sich in den Kopfzeilen finden (siehe Collection - Vergleiche zwei 
-Dateien). Diese Datei wird auf dem externen Medium gespeichert f&uuml;r das n&auml;chste 
-Backup.<br><br>
+Backupcollection als Hash-Bibliothek, so zeigt uns Filecalibur nur die neuen 
+Dateien und die Dateien mit &Auml;nderungen an, die &uuml;berschrieben werden. 
+Tauscht man die beiden Collections, so erh&auml;lt man nur die alten Dateien, 
+die aus dem Backup gel&ouml;scht werden, und die Dateien mit &Auml;nderungen, 
+die &uuml;berschrieben werden. Zus&auml;tzlich kann man beide Collections mit 
+<a href="http://winmerge.org/">WinMerge</a> vergleichen und sich die 
+&Auml;nderungen anzeigen lassen, indem man von Ver&auml;nderung zu 
+Ver&auml;nderung springt (siehe Collection - Vergleiche zwei Dateien). Sind wir 
+mit den Ver&auml;nderungen zufrieden (nichts ist ver&auml;ndert, was noch 
+identisch sein sollte, keine Dateien fehlen, die noch da sein sollten, und nur 
+neue Dateien kamen dazu, die von uns hinzugef&uuml;gt wurden), k&ouml;nnen wir 
+den n&auml;chsten Schritt gehen.<br><br>
+Die Schritte 2 bis 4 werden f&uuml;r jedes externe Medium einzeln 
+ausgef&uuml;hrt:<br><br>
+2) Gibt es Fehler auf dem externen Medium? Die Antwort sollte Nein sein, und man 
+kann diesen Schritt auch &uuml;berspringen. Aber am besten fallen einem Fehler 
+fr&uuml;hzeitig auf, bevor die Platte ihre Funktion aufgibt. Also berechnen wir 
+die Hashes des Mediums (siehe hashDeep - Berechne Hashes), wandeln die Pfade in 
+relative um, sortieren die Collection (siehe Collection - &Auml;ndere Pfad) und 
+vergleichen sie in <a href="http://winmerge.org/">WinMerge</a> mit der 
+Collectiondatei des alten, gespeicherten Backups, um uns die &Auml;nderungen 
+anzeigen zu lassen (siehe Collection - Vergleiche zwei Dateien). Alle 
+&Auml;nderungen sollten in den Kopfzeilen sein. Falls nicht, hat sich das Backup 
+ver&auml;ndert, was kein gutes Zeichen ist. Falls ja, hat man auch 
+&uuml;berpr&uuml;ft, dass das gesamte Backup noch fehlerfrei lesbar ist.<br><br>
+3) Jetzt synchronisieren wir die Daten. Mit 
+<a href="http://rsync.samba.org/">rsync</a> werden die Dateien auf das externe 
+Medium geschrieben (siehe Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner). 
+Sei besonders vorsichtig mit dem Quell- und dem Zielordner. Falls sie 
+verwechselt werden, &uuml;berschreibt man die neuen Daten mit dem alten Backup 
+und verliert alle &Auml;nderungen seit dem letzten Backup.<br><br>
+4) Jetzt bleibt wieder die Frage: Sind die Kopien absolut identisch? Um sicher 
+zu sein, berechnen wir die Hashes des externen Mediums (siehe hashDeep - 
+Berechne Hashes), wandeln die absoluten Pfade in relative um und sortieren die 
+Collection (siehe Collection - &Auml;ndere Pfad). Zuletzt vergleichen wir die 
+originale Collection und die Collection des externen Mediums. Die einzigen 
+Unterschiede sollten sich in den Kopfzeilen finden (siehe Collection - 
+Vergleiche zwei Dateien). Diese Datei wird f&uuml;r das n&auml;chste Backup auf 
+dem externen Medium gespeichert.<br><br>
 Mit dieser Methode wird ein Datenverlust fast unm&ouml;glich. Der Nachteil ist, 
-dass es einige Tage braucht bis alles am Platz ist. Gl&uuml;cklicherweise ist das 
-meiste Rechenzeit und nur einige Minuten hands-on-time. Ich f&uuml;hre das etwa 
-alle 6 Monate durch oder falls ich neue, wichtige Daten bekomme.<br>
+dass es einige Tage dauert, bis alles fertig ist. Gl&uuml;cklicherweise ist das 
+meiste davon Rechenzeit, und man hat selbst nur einige Minuten zu tun. Ich 
+f&uuml;hre das etwa alle 6 Monate durch oder wenn ich neue, wichtige Daten 
+bekomme.<br>
 </p>
 <h3 id="Duplikatsuche" style="text-decoration: underline;">Duplikatsuche</h3>
-<p>Oft gibt es Duplikate durch kopierte Ordner. Diese Duplikate lassen sich 
-mit Filecalibur finden. Dazu berechnen wir die Hashwerte des Ordners in dessen 
+<p>Oft gibt es Duplikate durch kopierte Ordner. Diese Duplikate lassen sich mit 
+Filecalibur finden. Dazu berechnen wir die Hashwerte des Ordners, in dessen 
 Unterordnern wir Duplikate vermuten (siehe hashDeep - Berechne Hashes). Danach 
 behalten wir nur die Duplikate (siehe Collection - Finde Duplikate). Jetzt 
 k&ouml;nnen wir sie analysieren.<br>
 </p>
-<h3 id="Unterschiede Auffinden" style="text-decoration: underline;">Unterschiede Auffinden</h3>
-<p>Manchmal m&ouml;chte man wissen, ob sich Dateien ge&auml;ndert haben. Eventuell will 
-man sehen welche Dateien ge&auml;ndert werden, wenn man eine bestimmte Software 
-aufruft. Oder man m&ouml;chte die Unterschiede zwischen zwei Softwareversionen 
-identifizieren.<br>
-Dazu berechnen wir die Hashwerte des Ordners in dem wir die Unterschiede 
-vermuten und speichern sie als "Ursprung"-Collection (siehe hashDeep - 
-Berechne Hashes). Jetzt nutzen wir die zu untersuchende Software. Dann berechnen 
-wir die Hashwerte des Ordners ein zweites Mal und speichern sie als 
-"Nachher"-Collection (siehe hashDeep - Berechne Hashes). Jetzt m&uuml;ssen beide 
-Collections sortiert werden um die gleiche Reihenfolge zu erhalten (siehe 
-Collection - &auml;ndere Pfad)  und dann vergleichen wir sie (siehe Collection - Negative 
-Hashberechnung). Nutzt man die "Nachher"-Collection als Test-Collection und 
-die "Ursprung"-Collection als Hash-Bibliothekcollection, so zeigt Filecalibur 
-uns nur die neuen Dateien und die Dateien mit &Auml;nderungen an. Tauscht man die 
-beiden Collections, so erh&auml;lt man nur die alten Dateien, welche gel&ouml;scht werden, 
-und die Dateien mit &Auml;nderungen. Zus&auml;tzlich kann man beide Collections mit 
-<a href="http://winmerge.org/">WinMerge</a> vergleichen und sich die 
-&Auml;nderungen anzeigen lassen, in dem man von 
-Ver&auml;nderung zu Ver&auml;nderung springt (siehe Collection - Vergleiche zwei Dateien).
+<h3 id="Unterschiede Auffinden" style="text-decoration: underline;">Unterschiede auffinden</h3>
+<p>Manchmal m&ouml;chte man wissen, ob sich Dateien ge&auml;ndert haben. Eventuell 
+will man sehen, welche Dateien ge&auml;ndert werden, wenn man eine bestimmte 
+Software aufruft. Oder man m&ouml;chte die Unterschiede zwischen zwei 
+Softwareversionen identifizieren.<br>
+Dazu berechnen wir die Hashwerte des Ordners, in dem wir die Unterschiede 
+vermuten, und speichern sie als "Ursprung"-Collection (siehe hashDeep - Berechne 
+Hashes). Jetzt nutzen wir die zu untersuchende Software. Dann berechnen wir die 
+Hashwerte des Ordners ein zweites Mal und speichern sie als "Nachher"-Collection 
+(siehe hashDeep - Berechne Hashes). Jetzt m&uuml;ssen beide Collections sortiert 
+werden, um die gleiche Reihenfolge zu erhalten (siehe Collection - &Auml;ndere 
+Pfad), und dann vergleichen wir sie (siehe Collection - Negative 
+Hashberechnung). Nutzt man die "Nachher"-Collection als Test-Collection und die 
+"Ursprung"-Collection als Hash-Bibliothek, so zeigt uns Filecalibur nur die 
+neuen Dateien und die Dateien mit &Auml;nderungen an. Tauscht man die beiden 
+Collections, so erh&auml;lt man nur die alten Dateien, die gel&ouml;scht wurden, 
+und die Dateien mit &Auml;nderungen. Zus&auml;tzlich kann man beide Collections 
+mit <a href="http://winmerge.org/">WinMerge</a> vergleichen und sich die 
+&Auml;nderungen anzeigen lassen, indem man von Ver&auml;nderung zu 
+Ver&auml;nderung springt (siehe Collection - Vergleiche zwei Dateien).
 <br>
 </p>
 <h3 id="Chaos in Ordnern aufr&auml;umen" style="text-decoration: underline;">Chaos in Ordnern aufr&auml;umen</h3>
-<p>Computer haben die Eigenschaft im Chaos zu versinken und der Anwender die 
-Neigung die Kontrolle zu verlieren. Stellen wir uns vor wir haben Bilder von 
-unserem letzten Urlaub. Diese Bilder wurden von der Kamera auf den Computer 
-zu Hause kopiert und einige umbenannt bzw. bearbeitet um die Farben 
-aufzuh&uuml;bschen. Dann wurden sie auf den Arbeitscomputer kopiert und auch dort 
-einige in der Mittagspause bearbeitet. Ein Freund hat noch ein paar passende 
-Bilder beigesteuert, die sich nun auch in dem Ordner befinden. Wie kann man 
-dieses Chaos sortieren und die Ordner zusammenf&uuml;gen ohne sich jedes einzelne 
-Bild anzuschauen?<br>
-Zuerst w&uuml;rde ich eine Kopie aller Ordner machen, um keine Daten zu verlieren, 
-falls das total schiefl&auml;uft. Dann berechnen wir die Hashwerte jedes einzelnen 
-Ordners (siehe hashDeep - Berechne Hashes). Danach machen wir ein 
-Positivmatching mit dem "Arbeit"-Ordner als Test-Collection und dem 
-"Kamera"-Ordner als Hash-Bibliothekcollection (siehe Collection - Positive 
+<p>Computer haben die Eigenschaft, im Chaos zu versinken, und der Anwender die 
+Neigung, die Kontrolle zu verlieren. Stellen wir uns vor, wir haben Bilder von 
+unserem letzten Urlaub. Diese Bilder wurden von der Kamera auf den Computer zu 
+Hause kopiert und einige umbenannt bzw. bearbeitet, um die Farben 
+aufzuh&uuml;bschen. Dann wurden sie auf den Arbeitscomputer kopiert und auch 
+dort einige in der Mittagspause bearbeitet. Ein Freund hat noch ein paar 
+passende Bilder beigesteuert, die sich nun auch in dem Ordner befinden. Wie kann 
+man dieses Chaos sortieren und die Ordner zusammenf&uuml;gen, ohne sich jedes 
+einzelne Bild anzuschauen?<br>
+Zuerst w&uuml;rde ich eine Kopie aller Ordner machen, um keine Daten zu 
+verlieren, falls das total schiefl&auml;uft. Dann berechnen wir die Hashwerte 
+jedes einzelnen Ordners (siehe hashDeep - Berechne Hashes). Danach machen wir 
+ein positives Matching mit dem "Arbeit"-Ordner als Test-Collection und dem 
+"Kamera"-Ordner als Hash-Bibliothek (siehe Collection - Positive 
 Hashberechnung). Die resultierenden Dateien sind im "Kamera"-Ordner und im 
-"Arbeit"-Ordner identisch, es sind die Unver&auml;nderten. Wir l&ouml;schen sie vom 
-"Arbeit"-Ordner indem das Ergebnis des Positivmatching nutzen (siehe Gef&auml;hrliche 
-Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen). Falls Ordner nun leer sind, 
-k&ouml;nnen sie auch entfernt werden (siehe Gef&auml;hrliche Werkzeuge - L&ouml;sche leere 
-Ordner). Diese Schritte k&ouml;nnen mit dem "zu Hause"-Ordner anstelle des 
-"Arbeit"-Ordners wiederholt werden. Zuletzt kann man die Dateien des 
-"zu Hause"-Ordner mit dem "Arbeit"-Ordner auf die gleiche Weise verglichen 
-werden. Als Ergebnis wurden alle identischen Dateien in den Ordnern gel&ouml;scht 
-und die neuen oder ver&auml;nderten Dateien bleiben in ihren Ordnern. Sie m&uuml;ssen 
-immer noch einzeln betrachtet werden, um sie zu einem Ordner zu verschmelzen, 
-aber man ist die Last der identischen Bilder los.<br>
+"Arbeit"-Ordner identisch, es sind die unver&auml;nderten. Wir l&ouml;schen sie 
+aus dem "Arbeit"-Ordner, indem wir das Ergebnis des positiven Matchings nutzen 
+(siehe Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach 
+Listeneintr&auml;gen). Falls Ordner nun leer sind, k&ouml;nnen sie auch entfernt 
+werden (siehe Gef&auml;hrliche Werkzeuge - L&ouml;sche leere Ordner). Diese 
+Schritte k&ouml;nnen mit dem "zu Hause"-Ordner anstelle des "Arbeit"-Ordners 
+wiederholt werden. Zuletzt k&ouml;nnen die Dateien des "zu Hause"-Ordners auf 
+die gleiche Weise mit denen des "Arbeit"-Ordners verglichen werden. Als Ergebnis 
+wurden alle identischen Dateien in den Ordnern gel&ouml;scht und die neuen oder 
+ver&auml;nderten Dateien bleiben in ihren Ordnern. Sie m&uuml;ssen immer noch 
+einzeln betrachtet werden, um sie in einem Ordner zusammenzuf&uuml;hren, aber 
+man ist die Last der identischen Bilder los.<br>
 </p>
 
 <h2 id="Frequently Asked Questions - FAQ" style="text-decoration: underline;">Frequently Asked Questions - FAQ</h2>
 
 <h3 style="text-decoration: underline;">Die Datei hat sich nicht ge&auml;ndert, warum hat sie einen anderen Hash?</h3>
 <p>
-Microsoft Word/Excel, Grafikdateien und mp3-Dateien enthalten zus&auml;tzlich zum 
-Inhalt Metainformationen. Auch wenn der Inhalt unver&auml;ndert ist kann sich diese 
-Information &auml;ndern, durch Informationen in Word oder den K&uuml;nstlernamen in einer 
-mp3-Datei. Wenn sich auch nur ein Bit &auml;ndert, &auml;ndert sich auch der Hashwert.<br>
+Microsoft Word/Excel, Grafikdateien und mp3-Dateien enthalten zus&auml;tzlich 
+zum Inhalt Metainformationen. Auch wenn der Inhalt unver&auml;ndert ist, 
+k&ouml;nnen sich diese Informationen &auml;ndern, zum Beispiel Notizen in Word 
+oder der K&uuml;nstlername in einer mp3-Datei. Wenn sich auch nur ein Bit 
+&auml;ndert, &auml;ndert sich auch der Hashwert.<br>
 </p>
 
 <a> &copy; by A. Untergasser</a>

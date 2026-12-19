@@ -86,7 +86,7 @@ Section "Filecalibur" Filecalibur
     ; Save installation path in registry
     WriteRegStr HKLM SOFTWARE\Filecalibur "Install_Dir" "$INSTDIR"
   
-    ; This is required for correct information in the uninstal page
+    ; This is required for correct information in the uninstall page
     WriteRegStr HKLM "${UNINSTREG}" "DisplayName" "${NAME}"
 	WriteRegStr HKLM "${UNINSTREG}" "DisplayVersion" "${VERSION}"
     WriteRegStr HKLM "${UNINSTREG}" "Publisher" "A. Untergasser"

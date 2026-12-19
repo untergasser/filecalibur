@@ -37,7 +37,7 @@ public:
     QVariant headerData(int section, Qt::Orientation orientation, int role) const;
 
 private:
-    int colums;
+    int columns;
     int rows;
     QStringList headers;
     QStringList *data_link;

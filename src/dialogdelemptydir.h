@@ -20,18 +20,46 @@
 **
 ****************************************************************************/
 
-#include "dialogrunhasdeep.h"
-#include "ui_dialogrunhasdeep.h"
+#ifndef DIALOGDELEMPTYDIR_H
+#define DIALOGDELEMPTYDIR_H
 
-DialogRunHasDeep::DialogRunHasDeep(QWidget *parent) :
-    QDialog(parent),
-    ui(new Ui::DialogRunHasDeep)
-{
-    ui->setupUi(this);
-    connect(ui->pushButton, SIGNAL(released()), this->parent(), SLOT(killHashDeep()));
+#include <QDialog>
+#include <QFileDialog>
+#include <QSettings>
+#include <QFile>
+#include <QDir>
+#include <QFileInfo>
+#include <QFileInfoList>
+
+#include "dialogerrormessage.h"
+
+namespace Ui {
+class DialogDelEmptyDir;
 }
 
-DialogRunHasDeep::~DialogRunHasDeep()
+class DialogDelEmptyDir : public QDialog
 {
-    delete ui;
-}
+    Q_OBJECT
+    
+public:
+    explicit DialogDelEmptyDir(QWidget *parent = 0);
+    ~DialogDelEmptyDir();
+    
+    void setErrDB(DialogErrorMessage *err);
+
+private slots:
+    void on_pushButtonDir_clicked();
+    void on_pushButtonSaveFile_clicked();
+    void on_buttonBox_accepted();
+
+private:
+    void traverseDirs(QString dirCurr);
+
+    DialogErrorMessage *error;
+
+    QStringList logData;
+
+    Ui::DialogDelEmptyDir *ui;
+};
+
+#endif // DIALOGDELEMPTYDIR_H

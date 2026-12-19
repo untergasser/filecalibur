@@ -20,27 +20,27 @@
 **
 ****************************************************************************/
 
-#include "dialogdelemptdir.h"
-#include "ui_dialogdelemptdir.h"
+#include "dialogdelemptydir.h"
+#include "ui_dialogdelemptydir.h"
 
-DialogDelEmptDir::DialogDelEmptDir(QWidget *parent) :
+DialogDelEmptyDir::DialogDelEmptyDir(QWidget *parent) :
     QDialog(parent),
-    ui(new Ui::DialogDelEmptDir)
+    ui(new Ui::DialogDelEmptyDir)
 {
     ui->setupUi(this);
 }
 
-DialogDelEmptDir::~DialogDelEmptDir()
+DialogDelEmptyDir::~DialogDelEmptyDir()
 {
     delete ui;
 }
 
-void DialogDelEmptDir::setErrDB(DialogErrorMessage *err)
+void DialogDelEmptyDir::setErrDB(DialogErrorMessage *err)
 {
     error = err;
 }
 
-void DialogDelEmptDir::on_pushButtonDir_clicked()
+void DialogDelEmptyDir::on_pushButtonDir_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     ui->lineEditPath->setText(
@@ -49,7 +49,7 @@ void DialogDelEmptDir::on_pushButtonDir_clicked()
                      settings.value("workPlace").toString(), QFileDialog::ShowDirsOnly));
 }
 
-void DialogDelEmptDir::on_pushButtonSaveFile_clicked()
+void DialogDelEmptyDir::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     ui->lineEditSaveFile->setText(
@@ -58,7 +58,7 @@ void DialogDelEmptDir::on_pushButtonSaveFile_clicked()
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
-void DialogDelEmptDir::on_buttonBox_accepted()
+void DialogDelEmptyDir::on_buttonBox_accepted()
 {
     if (ui->lineEditPath->text().isEmpty()) {
         return;
@@ -80,8 +80,8 @@ void DialogDelEmptDir::on_buttonBox_accepted()
         }
     }
 
-    // Now we travel through the directories
-    travelDirs(ui->lineEditPath->text());
+    // Now we walk through the directories
+    traverseDirs(ui->lineEditPath->text());
 
     if (saveLog == true) {
         QString strOut = logData.join("\n");
@@ -92,7 +92,7 @@ void DialogDelEmptDir::on_buttonBox_accepted()
     return;
 }
 
-void DialogDelEmptDir::travelDirs(QString dirCurr)
+void DialogDelEmptyDir::traverseDirs(QString dirCurr)
 {
     QDir current(dirCurr);
     current.setSorting(QDir::Name);
@@ -102,7 +102,7 @@ void DialogDelEmptDir::travelDirs(QString dirCurr)
     QFileInfoList dirOnly = current.entryInfoList();
     for (int i = 0; i < dirOnly.size(); ++i) {
         QFileInfo fileInfo = dirOnly.at(i);
-        travelDirs(fileInfo.absoluteFilePath());
+        traverseDirs(fileInfo.absoluteFilePath());
     }
 
     // Then take care of the folders

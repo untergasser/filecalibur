@@ -28,7 +28,7 @@ FileDataModel::FileDataModel(QObject *parent) : QAbstractTableModel(parent)
 
 void FileDataModel::setup(const int cols, const QStringList head, QStringList *data_in)
 {
-    colums = cols;
+    columns = cols;
     headers = head;
     data_link = data_in;
     rows = data_link->count();
@@ -43,7 +43,7 @@ int FileDataModel::rowCount(const QModelIndex &parent) const
 int FileDataModel::columnCount(const QModelIndex &parent) const
 {
     Q_UNUSED (parent);
-    return colums;
+    return columns;
 }
 
 QVariant FileDataModel::data(const QModelIndex &index, int role) const
@@ -57,7 +57,7 @@ QVariant FileDataModel::data(const QModelIndex &index, int role) const
         QString linStr = data_link->at(index.row());
         if (index.column() == 0) {
             int pos = 0;
-            for (int i = 1; i < colums; i++){
+            for (int i = 1; i < columns; i++){
                 pos = linStr.indexOf(",", pos + 1);
             }
             pos++;

@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Find Duplicates: Only information of files will be written into the output file if the hash is present MORE THAN ONCE in the input file.</string>
+      <string>Find Duplicates: Only files whose hash is present MORE THAN ONCE in the input file will be written to the output file.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

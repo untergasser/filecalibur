@@ -59,7 +59,7 @@ void DialogDeleteFiles::on_pushButtonDir_clicked()
     QSettings settings("A. Untergasser", "Filecalibur");
     ui->lineEditPath->setText(
                 QFileDialog::getExistingDirectory
-                    (this, tr("Select Directory to Hash"),
+                    (this, tr("Select Directory"),
                      settings.value("workPlace").toString(), QFileDialog::ShowDirsOnly));
 }
 

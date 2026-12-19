@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Find Long Names</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Find Long Names: Only information of files will be written into the output file if the filename is longer then the set limit in the input file.</string>
+      <string>Find Long Names: Only files whose name is longer than the given limit will be written to the output file.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -36,7 +36,7 @@
      <item>
       <widget class="QLabel" name="label_5">
        <property name="text">
-        <string>Maximum number of characters to be ignored:</string>
+        <string>Ignore names up to this number of characters:</string>
        </property>
       </widget>
      </item>

@@ -67,7 +67,7 @@ void DialogCalcHash::on_buttonBox_accepted()
     bool error = false;
     bool HashUsed = false;
 
-    if (ui->checkRecusive->isChecked() == true) {
+    if (ui->checkRecursive->isChecked() == true) {
         command << "-r";
     }
     if (ui->checkRelPath->isChecked() == true) {

@@ -82,7 +82,7 @@
     </widget>
     <addaction name="actionAbout"/>
     <addaction name="actionManual"/>
-    <addaction name="actionFilecalibur_at_Souceforge"/>
+    <addaction name="actionFilecalibur_on_GitHub"/>
     <addaction name="actionTutorials"/>
     <addaction name="actionSupport"/>
     <addaction name="menuRequired_Software"/>
@@ -218,9 +218,9 @@
     <string>Manual Online</string>
    </property>
   </action>
-  <action name="actionFilecalibur_at_Souceforge">
+  <action name="actionFilecalibur_on_GitHub">
    <property name="text">
-    <string>Filecalibur at Souceforge</string>
+    <string>Filecalibur on GitHub</string>
    </property>
   </action>
   <action name="actionManual">

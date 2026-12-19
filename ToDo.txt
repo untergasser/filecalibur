@@ -1,6 +1,6 @@
 
-- Fix the sort function to human expected sorting
+- Change the sort function to the order people expect (natural sorting)
 
-- Copy filenames possibility
+- Add a way to copy filenames
 
 - Extract files to a folder

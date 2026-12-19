@@ -21,7 +21,7 @@
     <message>
         <location filename="dialogabout.ui" line="90"/>
         <source>Copyright 2014 by Dr. Andreas Untergasser</source>
-        <translation>Copyright 2014 bei Dr. Andreas Untergasser</translation>
+        <translation>Copyright 2014 Dr. Andreas Untergasser</translation>
     </message>
     <message>
         <location filename="dialogabout.ui" line="107"/>
@@ -30,13 +30,13 @@
     </message>
     <message>
         <location filename="dialogabout.ui" line="137"/>
-        <source>Filecalibur links to third party software for hash calculation, file synchonisation and comparison:</source>
-        <translation>Filecalibur nutzt Drittsoftware für die Hashberechnung, Filesynchonisation und Vergleich:</translation>
+        <source>Filecalibur uses third-party software for hash calculation, file synchronisation and comparison:</source>
+        <translation>Filecalibur nutzt Drittsoftware für Hashberechnung, Dateisynchronisation und Dateivergleich:</translation>
     </message>
     <message>
         <location filename="dialogabout.ui" line="154"/>
         <source> Hashdeep, Rsync and WinMerge</source>
-        <translation>Hashdeep, Rsync and WinMerge</translation>
+        <translation>Hashdeep, Rsync und WinMerge</translation>
     </message>
     <message>
         <location filename="dialogabout.ui" line="184"/>
@@ -46,7 +46,7 @@
     <message>
         <location filename="dialogabout.ui" line="201"/>
         <source>You can redistribute it and/or modify it under the terms of the GNU General Public License:</source>
-        <translation>Sie können es weitergeben und/oder modifizieren gemäß der GNU Public Lizenz:</translation>
+        <translation>Sie können es gemäß der GNU General Public License weitergeben und/oder verändern:</translation>
     </message>
 </context>
 <context>
@@ -69,7 +69,7 @@
     <message>
         <location filename="dialogcalchash.ui" line="41"/>
         <source>Select Algorithm to be used:</source>
-        <translation>Wähle die Algrithmen aus:</translation>
+        <translation>Wähle die Algorithmen aus:</translation>
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="50"/>
@@ -99,18 +99,17 @@
     <message>
         <location filename="dialogcalchash.ui" line="95"/>
         <source>Hash Subdirectories (Recursive)</source>
-        <oldsource>Hash Subdirectories (Recusive)</oldsource>
-        <translation>Inklusive Unterordner (Recursive)</translation>
+        <translation>Inklusive Unterordner (rekursiv)</translation>
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="118"/>
         <source>Use Relative Path in Output File</source>
-        <translation>Benutze relative Pfade in Output Datei</translation>
+        <translation>Benutze relative Pfade in der Output-Datei</translation>
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="140"/>
         <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
+        <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="152"/>
@@ -130,67 +129,67 @@
     <message>
         <location filename="dialogcalchash.cpp" line="54"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
 </context>
 <context>
-    <name>DialogDelEmptDir</name>
+    <name>DialogDelEmptyDir</name>
     <message>
-        <location filename="dialogdelemptdir.ui" line="14"/>
+        <location filename="dialogdelemptydir.ui" line="14"/>
         <source>Delete Empty Directories</source>
         <translation>Lösche leere Ordner</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="27"/>
+        <location filename="dialogdelemptydir.ui" line="27"/>
         <source>This tool will recursively delete all empty directories below the given PATH. 
 WARNING: This tool changes the content of the disk and there is no undo for this function!</source>
         <translation>Dieses Tool wird rekursiv alle leeren Ordner innerhalb des gegebenen Ordners löschen.
 ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo-Funktion!</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="38"/>
-        <source>Provide the Path below Filecalibur will remove all empty directories:</source>
-        <translation>Wähle den Ordner in dem Filecalibur alle leeren Ordner entfernt.</translation>
+        <location filename="dialogdelemptydir.ui" line="38"/>
+        <source>Provide the Path below which Filecalibur will remove all empty directories:</source>
+        <translation>Wähle den Ordner, in dem Filecalibur alle leeren Ordner entfernt:</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="50"/>
+        <location filename="dialogdelemptydir.ui" line="50"/>
         <source>Select Dir</source>
         <translation>Wähle Ordner</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="59"/>
+        <location filename="dialogdelemptydir.ui" line="59"/>
         <source>Simulation (No Directories are removed)</source>
-        <translation>Simulation (Keine Ordner werden entfernt)</translation>
+        <translation>Simulation (Es werden keine Ordner entfernt)</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="82"/>
-        <source>Optional: Save Success of each Operation in Protocol File:</source>
-        <translation>Optional: Speichere das Ergebnis jedes Löschversuches in Datei:</translation>
+        <location filename="dialogdelemptydir.ui" line="82"/>
+        <source>Optional: Save the Result of each Operation in a Log File:</source>
+        <translation>Optional: Speichere das Ergebnis jedes Löschversuchs in einer Datei:</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.ui" line="94"/>
+        <location filename="dialogdelemptydir.ui" line="94"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.cpp" line="48"/>
+        <location filename="dialogdelemptydir.cpp" line="48"/>
         <source>Select Directory</source>
         <translation>Wähle Ordner</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.cpp" line="57"/>
+        <location filename="dialogdelemptydir.cpp" line="57"/>
         <source>Select a new File</source>
         <translation>Wähle neue Datei</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.cpp" line="58"/>
+        <location filename="dialogdelemptydir.cpp" line="58"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogdelemptdir.cpp" line="75"/>
+        <location filename="dialogdelemptydir.cpp" line="75"/>
         <source>Delete Empty Dirs: Error opening OUTPUT file: </source>
-        <translation>Lösche leere Ordner: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <translation>Lösche leere Ordner: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -198,7 +197,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogdeletefiles.ui" line="14"/>
         <source>Delete Files from List</source>
-        <translation>Lösche Datein nach Listeneinträgen</translation>
+        <translation>Lösche Dateien nach Listeneinträgen</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.ui" line="27"/>
@@ -210,7 +209,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogdeletefiles.ui" line="38"/>
         <source>Select Input File with the List of Files to DELETE:</source>
-        <translation>Wähle die INPUT Datei mit der Liste der zu löschenden Dateien:</translation>
+        <translation>Wähle die INPUT-Datei mit der Liste der zu löschenden Dateien:</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.ui" line="50"/>
@@ -220,7 +219,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogdeletefiles.ui" line="59"/>
-        <source>For Security: Provide the Path were Filecalibur is allowed to remove files:</source>
+        <source>For Safety: Provide the Path where Filecalibur is allowed to remove files:</source>
         <translation>Zur Sicherheit: Wähle einen Ordner aus, in dem Filecalibur löschen darf:</translation>
     </message>
     <message>
@@ -230,23 +229,23 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogdeletefiles.ui" line="93"/>
-        <source>Optional: Save Success of each Operation in Protocol File:</source>
-        <translation>Optional: Speichere das Ergebnis jedes Löschversuches in Datei:</translation>
+        <source>Optional: Save the Result of each Operation in a Log File:</source>
+        <translation>Optional: Speichere das Ergebnis jedes Löschversuchs in einer Datei:</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="53"/>
         <source>Select a File</source>
-        <translation>Wähle neue Datei</translation>
+        <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="54"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="62"/>
-        <source>Select Directory to Hash</source>
-        <translation>Wähle Verzeichnis zur Berechnung der Hashes aus</translation>
+        <source>Select Directory</source>
+        <translation>Wähle Ordner</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="71"/>
@@ -256,22 +255,22 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogdeletefiles.cpp" line="72"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="91"/>
         <source>Delete Files: Error opening INPUT file: </source>
-        <translation>Lösche Dateien: Fehler beim Öffnen der INPUT Datei: </translation>
+        <translation>Lösche Dateien: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="96"/>
         <source>Delete Files: Error opening OUTPUT file: </source>
-        <translation>Lösche Dateien: Fehler beim Öffnen der OUTPUT Datei: </translation>
+        <translation>Lösche Dateien: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="127"/>
         <source>Delete Files: file outside authorized folder: </source>
-        <translation>Lösche Dateien: Datei außerhalb erlaubten Ordner: </translation>
+        <translation>Lösche Dateien: Datei außerhalb des erlaubten Ordners: </translation>
     </message>
     <message>
         <location filename="dialogdeletefiles.cpp" line="143"/>
@@ -289,7 +288,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogdifftool.ui" line="27"/>
         <source>Compare two Files: Show differences between two selected files.</source>
-        <translation>Vergleiche zwei Dateien: Zeige Unterschiede zwischen ausgewählten Dateien:</translation>
+        <translation>Vergleiche zwei Dateien: Zeige Unterschiede zwischen den ausgewählten Dateien.</translation>
     </message>
     <message>
         <location filename="dialogdifftool.ui" line="37"/>
@@ -317,12 +316,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
         <location filename="dialogdifftool.cpp" line="56"/>
         <location filename="dialogdifftool.cpp" line="65"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogdifftool.cpp" line="98"/>
-        <source>Diff Binary not found</source>
-        <translation>Programm zum Vergleich nicht gefunden</translation>
+        <source>Diff binary not found</source>
+        <translation>Vergleichsprogramm nicht gefunden</translation>
     </message>
 </context>
 <context>
@@ -342,13 +341,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogextractpath.ui" line="27"/>
-        <source>This worker extracts all files of a given path in the provided file:</source>
+        <source>This tool extracts all files of a given path from the provided file:</source>
         <translation>Dieses Tool extrahiert alle Dateien eines gegebenen Pfades aus einer Datei:</translation>
     </message>
     <message>
         <location filename="dialogextractpath.ui" line="37"/>
         <source>Select Input File for Modification:</source>
-        <translation>Wähle Input Datei für Modifikation aus:</translation>
+        <translation>Wähle Input-Datei für die Änderung aus:</translation>
     </message>
     <message>
         <location filename="dialogextractpath.ui" line="49"/>
@@ -364,7 +363,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogextractpath.ui" line="68"/>
         <source>Save Results in Output File:</source>
-        <translation>Speichere Ergebnisse in Output Datei:</translation>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogextractpath.cpp" line="55"/>
@@ -374,7 +373,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogextractpath.cpp" line="56"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogextractpath.cpp" line="64"/>
@@ -384,17 +383,17 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogextractpath.cpp" line="65"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogextractpath.cpp" line="81"/>
-        <source>Path Modification created Error opening INPUT file: </source>
-        <translation>Pfad Modification: Fehler beim Öffnen der INPUT Datei: </translation>
+        <source>Extract Path: Error opening INPUT file: </source>
+        <translation>Extrahiere Pfad: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogextractpath.cpp" line="85"/>
-        <source>Path Modification created Error opening OUTPUT file: </source>
-        <translation>Pfad Modification: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <source>Extract Path: Error opening OUTPUT file: </source>
+        <translation>Extrahiere Pfad: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -402,22 +401,21 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogfindduplicates.ui" line="14"/>
         <source>Find Duplicates</source>
-        <oldsource>Find Doublicates</oldsource>
         <translation>Finde Duplikate</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="27"/>
-        <source>Find Duplicates: Only information of files will be written into the output file if the hash is present MORE THAN ONCE in the input file.</source>
-        <translation>Finde Duplikate: Nur die Informationen der Dateien werden in die Output Datei geschrieben, wenn der Hash mehr als einmal in der Input Datei ist.</translation>
+        <source>Find Duplicates: Only files whose hash is present MORE THAN ONCE in the input file will be written to the output file.</source>
+        <translation>Finde Duplikate: In die Output-Datei werden nur Dateien geschrieben, deren Hash MEHR ALS EINMAL in der Input-Datei vorkommt.</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="37"/>
         <source>Select File with file information to test:</source>
-        <translation>Wähle die INPUT Datei mit den Informationen aus:</translation>
+        <translation>Wähle die INPUT-Datei mit den Informationen aus:</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="49"/>
-        <location filename="dialogfindduplicates.ui" line="125"/>
+        <location filename="dialogfindduplicates.ui" line="145"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
@@ -448,8 +446,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="113"/>
+        <source>Skip first Duplicate in Output File</source>
+        <translation>Erstes Duplikat in der Output-Datei auslassen</translation>
+    </message>
+    <message>
+        <location filename="dialogfindduplicates.ui" line="133"/>
         <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
+        <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.cpp" line="55"/>
@@ -459,7 +462,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogfindduplicates.cpp" line="56"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.cpp" line="64"/>
@@ -469,32 +472,106 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogfindduplicates.cpp" line="65"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="97"/>
+        <location filename="dialogfindduplicates.cpp" line="101"/>
         <source>Find Duplicates: Error opening file: </source>
         <translation>Finde Duplikate: Fehler beim Öffnen der Datei: </translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="109"/>
-        <source>Find Duplicates: Selected HASH not existent in file: </source>
-        <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in Datei:</translation>
+        <location filename="dialogfindduplicates.cpp" line="113"/>
+        <source>Find Duplicates: Selected HASH does not exist in file: </source>
+        <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in Datei: </translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="158"/>
+        <location filename="dialogfindduplicates.cpp" line="185"/>
+        <source>Find Duplicates: Selected HASH does not exist in INPUT file: </source>
+        <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
+    </message>
+    <message>
+        <location filename="dialogfindduplicates.cpp" line="166"/>
         <source>Find Duplicates: Error opening INPUT file: </source>
-        <translation>Finde Duplikate: Fehler beim Öffnen der INPUT Datei: </translation>
+        <translation>Finde Duplikate: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="162"/>
+        <location filename="dialogfindduplicates.cpp" line="170"/>
         <source>Find Duplicates: Error opening OUTPUT file: </source>
-        <translation>Finde Duplikate: Fehler beim Öffnen der OUTPUT Datei: </translation>
+        <translation>Finde Duplikate: Fehler beim Öffnen der OUTPUT-Datei: </translation>
+    </message>
+</context>
+<context>
+    <name>DialogFindLongName</name>
+    <message>
+        <location filename="dialogfindlongname.ui" line="14"/>
+        <source>Find Long Names</source>
+        <translation>Finde lange Namen</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="177"/>
-        <source>Find Duplicates: Selected HASH not existent in INPUT file: </source>
-        <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in INPUT Datei:</translation>
+        <location filename="dialogfindlongname.ui" line="27"/>
+        <source>Find Long Names: Only files whose name is longer than the given limit will be written to the output file.</source>
+        <translation>Finde lange Namen: In die Output-Datei werden nur Dateien geschrieben, deren Name länger als die angegebene Grenze ist.</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="39"/>
+        <source>Ignore names up to this number of characters:</source>
+        <translation>Ignoriere Namen bis zu dieser Zeichenzahl:</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="46"/>
+        <source>36</source>
+        <translation>36</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="55"/>
+        <source>Include path in character count</source>
+        <translation>Pfad bei der Zeichenzahl mitzählen</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="62"/>
+        <source>Select File with file information to test:</source>
+        <translation>Wähle die INPUT-Datei mit den Informationen aus:</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="74"/>
+        <location filename="dialogfindlongname.ui" line="108"/>
+        <source>Select File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.ui" line="96"/>
+        <source>Save Hash Information in Output File:</source>
+        <translation>Speichere Hashwerte in Output-Datei:</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="33"/>
+        <source>Select a File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="34"/>
+        <source>Text Files (*.txt);;All Files (*.*)</source>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="42"/>
+        <source>Select a new File</source>
+        <translation>Wähle neue Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="43"/>
+        <source>Text Files (*.txt)</source>
+        <translation>Textdateien (*.txt)</translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="58"/>
+        <source>Find Long Names: Error opening INPUT file: </source>
+        <translation>Finde lange Namen: Fehler beim Öffnen der INPUT-Datei: </translation>
+    </message>
+    <message>
+        <location filename="dialogfindlongname.cpp" line="62"/>
+        <source>Find Long Names: Error opening OUTPUT file: </source>
+        <translation>Finde lange Namen: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -506,13 +583,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogjoinfiles.ui" line="27"/>
-        <source>This worker joins two files and saves the result in the output file:</source>
-        <translation>Dieses Tool kombiniert zwei Dateien und speichert das Ergebnis in Output File:</translation>
+        <source>This tool joins two files and saves the result in the output file:</source>
+        <translation>Dieses Tool kombiniert zwei Dateien und speichert das Ergebnis in der Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.ui" line="37"/>
         <source>Select First Input File:</source>
-        <translation>Wähle erste Input Datei aus:</translation>
+        <translation>Wähle erste Input-Datei aus:</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.ui" line="49"/>
@@ -524,24 +601,24 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogjoinfiles.ui" line="58"/>
         <source>Select Second Input File:</source>
-        <translation>Wähle zweite Input Datei aus:</translation>
+        <translation>Wähle zweite Input-Datei aus:</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.ui" line="79"/>
         <source>Save Results in Output File:</source>
-        <translation>Speichere Ergebnisse in Output Datei:</translation>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="55"/>
         <location filename="dialogjoinfiles.cpp" line="64"/>
         <source>Select a File</source>
-        <translation>Wähle neue Datei</translation>
+        <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="56"/>
         <location filename="dialogjoinfiles.cpp" line="65"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="73"/>
@@ -551,32 +628,32 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogjoinfiles.cpp" line="74"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="88"/>
-        <source>Join Files created Error opening FIRST INPUT file: </source>
-        <translation>Kombiniere Dateien: Fehler beim Öffnen der ersten INPUT Datei: </translation>
+        <source>Join Files: Error opening FIRST INPUT file: </source>
+        <translation>Kombiniere Dateien: Fehler beim Öffnen der ERSTEN INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="92"/>
-        <source>Join Files created Error opening SECOND INPUT file: </source>
-        <translation>Kombiniere Dateien: Fehler beim Öffnen derzweiten INPUT Datei: </translation>
+        <source>Join Files: Error opening SECOND INPUT file: </source>
+        <translation>Kombiniere Dateien: Fehler beim Öffnen der ZWEITEN INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="96"/>
-        <source>Join Files created Error opening OUTPUT file: </source>
-        <translation>Kombiniere Dateien: Fehler beim Öffnen der OUTPUT Datei: </translation>
+        <source>Join Files: Error opening OUTPUT file: </source>
+        <translation>Kombiniere Dateien: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="122"/>
-        <source>Join Files can not join files with different hashes.</source>
-        <translation>Kombiniere Dateien: Dateien haben unterschiedliche Hashwerte und können nicht kombiniert werden.</translation>
+        <source>Join Files: Files with different hash types cannot be joined.</source>
+        <translation>Kombiniere Dateien: Dateien mit unterschiedlichen Hash-Typen können nicht kombiniert werden.</translation>
     </message>
     <message>
         <location filename="dialogjoinfiles.cpp" line="135"/>
-        <source>Join Files detected untypical input files.</source>
-        <translation>Kombiniere Dateien: Fehler aufgrund des untypischen Dateiformates.</translation>
+        <source>Join Files: The input files have an unexpected format.</source>
+        <translation>Kombiniere Dateien: Die Input-Dateien haben ein unerwartetes Format.</translation>
     </message>
 </context>
 <context>
@@ -584,7 +661,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogmanual.ui" line="14"/>
         <source>Manual</source>
-        <translation>Manual</translation>
+        <translation>Handbuch</translation>
     </message>
 </context>
 <context>
@@ -596,13 +673,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="27"/>
-        <source>This worker modifies the path information of the provided file:</source>
-        <translation>Dieses Tool modifiziert den Inhalt der Input Datei und speichert das Ergebnis in der Output Datei:</translation>
+        <source>This tool modifies the path information of the provided file:</source>
+        <translation>Dieses Tool ändert die Pfadinformationen der angegebenen Datei:</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="37"/>
         <source>Select Input File for Modification:</source>
-        <translation>Wähle Input Datei für Modifikation aus:</translation>
+        <translation>Wähle Input-Datei für die Änderung aus:</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="49"/>
@@ -613,12 +690,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogmodifypath.ui" line="58"/>
         <source>Text to REMOVE within the path:</source>
-        <translation>Text der im Pfad ENTFERNT werden soll:</translation>
+        <translation>Text, der im Pfad ENTFERNT werden soll:</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="68"/>
         <source>Text to ADD on the left side of the path:</source>
-        <translation>Text der im Pfad HINZUGEFÜGT werden soll:</translation>
+        <translation>Text, der links im Pfad HINZUGEFÜGT werden soll:</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="78"/>
@@ -632,7 +709,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="94"/>
-        <source>Change &quot;/ &quot; to &quot;\&quot;</source>
+        <source>Change &quot;/&quot; to &quot;\&quot;</source>
         <translation>Ändere &quot;/&quot; zu &quot;\&quot;</translation>
     </message>
     <message>
@@ -643,22 +720,22 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogmodifypath.ui" line="113"/>
         <source>Sort Output</source>
-        <translation>Sortiere Resultate</translation>
+        <translation>Sortiere Ergebnisse</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.ui" line="136"/>
         <source>Save Results in Output File:</source>
-        <translation></translation>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="56"/>
         <source>Select a File</source>
-        <translation>Wähle neue Datei</translation>
+        <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="57"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="65"/>
@@ -668,101 +745,27 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogmodifypath.cpp" line="66"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="84"/>
-        <source>Path Modification created Error opening INPUT file: </source>
-        <translation>Ändere Pfad: Fehler beim Öffnen der INPUT Datei: </translation>
+        <source>Modify Path: Error opening INPUT file: </source>
+        <translation>Ändere Pfad: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="88"/>
-        <source>Path Modification created Error opening OUTPUT file: </source>
-        <translation>Ändere Pfad: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <source>Modify Path: Error opening OUTPUT file: </source>
+        <translation>Ändere Pfad: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="133"/>
-        <source>Path Modification was unabe to remove &quot;</source>
+        <source>Modify Path: Unable to remove &quot;</source>
         <translation>Ändere Pfad: &quot;</translation>
     </message>
     <message>
         <location filename="dialogmodifypath.cpp" line="135"/>
-        <source>&quot; at: </source>
-        <translation>&quot; konnte nicht entfernt werden in: </translation>
-    </message>
-</context>
-<context>
-    <name>DialogNegMatch</name>
-    <message>
-        <location filename="dialognegmatch.ui" line="14"/>
-        <source>Negative Matching</source>
-        <translation>Negativvergleich</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="27"/>
-        <source>Negative Matching: Only the file information of files will be written into the output file if the hash is NOT present in the input file.</source>
-        <translation>Negativvergleich: Nur die Informationen der Dateien werden in die Output Datei geschieben wenn der Hash NICHT in der Input Datei vorhanden ist.</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="50"/>
-        <source>Select Directory to hash:</source>
-        <translation>Wähle Ordner zur Berechnung der Hashes aus:</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="62"/>
-        <source>Select Dir</source>
-        <translation>Wähle Ordner</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="71"/>
-        <source>Select Input File for Matching:</source>
-        <translation>Wähle Input Datei zum Vergleich aus:</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="83"/>
-        <location filename="dialognegmatch.ui" line="151"/>
-        <source>Select File</source>
-        <translation>Wähle Datei</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="94"/>
-        <source>Hash Subdirectories (Recusive)</source>
-        <translation>Inklusive Unterordner (Recursive)</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="117"/>
-        <source>Use Relative Path in Output File</source>
-        <translation>Benutze relative Pfade in Output Datei</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.ui" line="139"/>
-        <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.cpp" line="45"/>
-        <source>Select Directory to Hash</source>
-        <translation>Wähle Verzeichnis zur Berechnung der Hashes aus</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.cpp" line="59"/>
-        <source>Select a File</source>
-        <translation>Wähle Datei</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.cpp" line="60"/>
-        <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.cpp" line="68"/>
-        <source>Select a new File</source>
-        <translation>Wähle neue Datei</translation>
-    </message>
-    <message>
-        <location filename="dialognegmatch.cpp" line="69"/>
-        <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <source>&quot; from: </source>
+        <translation>&quot; konnte nicht entfernt werden aus: </translation>
     </message>
 </context>
 <context>
@@ -774,13 +777,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="27"/>
-        <source>Negative Matching: Only information of files will be written into the output file if the hash is present in the Test-file and NOT present in the Hash-file.</source>
-        <translation>Negative Hashberechnung: Nur die Informationen der Dateien werden in die Output Datei geschieben wenn der Hash in der Test Datei vorhanden ist aber NICHT in der Hash Datei.</translation>
+        <source>Negative Matching: Only files of the Test-File whose hash is NOT present in the Hash-File will be written to the output file.</source>
+        <translation>Negative Hashberechnung: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash NICHT in der Hash-Datei vorkommt.</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="37"/>
         <source>Select Test-File with file information to test:</source>
-        <translation>Wähle eine TEST Datei mit den Daten aus:</translation>
+        <translation>Wähle eine TEST-Datei mit den Daten aus:</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="49"/>
@@ -817,24 +820,24 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialognegativehashing.ui" line="100"/>
         <source>Select Hash-File with the HASH-values for Matching:</source>
-        <translation>Wähle eine HASH Datei mit den Hashwerten aus:</translation>
+        <translation>Wähle eine HASH-Datei mit den Hashwerten aus:</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="134"/>
         <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
+        <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="55"/>
         <location filename="dialognegativehashing.cpp" line="64"/>
         <source>Select a File</source>
-        <translation>Wähle neue Datei</translation>
+        <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="56"/>
         <location filename="dialognegativehashing.cpp" line="65"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="74"/>
@@ -844,150 +847,68 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialognegativehashing.cpp" line="75"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="108"/>
-        <source>Positive Hashing: Error opening HASH file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der HASH Datei:</translation>
+        <source>Negative Hashing: Error opening HASH file: </source>
+        <translation>Negative Hashberechnung: Fehler beim Öffnen der HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="120"/>
-        <source>Positive Hashing: Selected HASH not existent in HASH file: </source>
-        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in HASH Datei:</translation>
+        <source>Negative Hashing: Selected HASH does not exist in HASH file: </source>
+        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="168"/>
-        <source>Positive Hashing: Error opening INPUT file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der INPUT Datei: </translation>
+        <source>Negative Hashing: Error opening INPUT file: </source>
+        <translation>Negative Hashberechnung: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="172"/>
-        <source>Positive Hashing: Error opening OUTPUT file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <source>Negative Hashing: Error opening OUTPUT file: </source>
+        <translation>Negative Hashberechnung: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="187"/>
-        <source>Positive Hashing: Selected HASH not existent in INPUT file: </source>
-        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in INPUT Datei:</translation>
+        <source>Negative Hashing: Selected HASH does not exist in INPUT file: </source>
+        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
 </context>
 <context>
-    <name>DialogOptionen</name>
+    <name>DialogOptions</name>
     <message>
-        <location filename="dialogoptionen.ui" line="14"/>
+        <location filename="dialogoptions.ui" line="14"/>
         <source>Options</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="dialogoptionen.ui" line="25"/>
-        <source>Path to hasdeep binary:</source>
-        <translation>Pfad zu dem hasdeep Programm:</translation>
+        <location filename="dialogoptions.ui" line="25"/>
+        <source>Path to hashdeep binary:</source>
+        <translation>Pfad zum Programm hashdeep:</translation>
     </message>
     <message>
-        <location filename="dialogoptionen.ui" line="37"/>
-        <location filename="dialogoptionen.ui" line="63"/>
-        <location filename="dialogoptionen.ui" line="89"/>
+        <location filename="dialogoptions.ui" line="37"/>
+        <location filename="dialogoptions.ui" line="63"/>
         <source>Select Executable</source>
         <translation>Wähle Programm</translation>
     </message>
     <message>
-        <location filename="dialogoptionen.ui" line="51"/>
-        <source>Path to Rsync binary:</source>
-        <translation>Pfad zu dem rsync Programm:</translation>
-    </message>
-    <message>
-        <location filename="dialogoptionen.ui" line="77"/>
+        <location filename="dialogoptions.ui" line="51"/>
         <source>Path to Diff binary:</source>
-        <translation>Pfad zu dem diff Programm:</translation>
+        <translation>Pfad zum Vergleichsprogramm:</translation>
     </message>
     <message>
-        <location filename="dialogoptionen.cpp" line="61"/>
-        <location filename="dialogoptionen.cpp" line="70"/>
-        <location filename="dialogoptionen.cpp" line="79"/>
-        <source>Select an Executables</source>
+        <location filename="dialogoptions.cpp" line="55"/>
+        <location filename="dialogoptions.cpp" line="64"/>
+        <source>Select an Executable</source>
         <translation>Wähle ein Programm</translation>
     </message>
     <message>
-        <location filename="dialogoptionen.cpp" line="62"/>
-        <location filename="dialogoptionen.cpp" line="71"/>
-        <location filename="dialogoptionen.cpp" line="80"/>
+        <location filename="dialogoptions.cpp" line="56"/>
+        <location filename="dialogoptions.cpp" line="65"/>
         <source>Executables (*.exe);;All Files (*.*)</source>
-        <translation>Ausführbare Programme (*.exe);;Alle Dateien (*.*)</translation>
-    </message>
-</context>
-<context>
-    <name>DialogPosMatch</name>
-    <message>
-        <location filename="dialogposmatch.ui" line="14"/>
-        <source>Positive Matching</source>
-        <translation>Positivvergleich</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="27"/>
-        <source>Positive Matching: Only the file information of files will be written into the output file if the hash IS present in the input file. </source>
-        <translation>Positivvergleich: Nur die Informationen der Dateien werden in die Output Datei geschieben wenn der Hash in der Input Datei vorhanden ist.</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="50"/>
-        <source>Select Directory to hash:</source>
-        <translation>Wähle Ordner zur Berechnung der Hashes aus:</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="62"/>
-        <source>Select Dir</source>
-        <translation>Wähle Ordner</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="71"/>
-        <source>Select Input File for Matching:</source>
-        <translation>Wähle Input Datei zum Vergleich aus:</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="83"/>
-        <location filename="dialogposmatch.ui" line="151"/>
-        <source>Select File</source>
-        <translation>Wähle Datei</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="94"/>
-        <source>Hash Subdirectories (Recusive)</source>
-        <translation>Inklusive Unterordner (Recursive)</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="117"/>
-        <source>Use Relative Path in Output File</source>
-        <translation>Benutze relative Pfade in Output Datei</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.ui" line="139"/>
-        <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.cpp" line="45"/>
-        <source>Select Directory to Hash</source>
-        <translation>Wähle Verzeichnis zur Berechnung der Hashes aus</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.cpp" line="59"/>
-        <source>Select a File</source>
-        <translation>Wähle Datei</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.cpp" line="60"/>
-        <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.cpp" line="68"/>
-        <source>Select a new File</source>
-        <translation>Wähle neue Datei</translation>
-    </message>
-    <message>
-        <location filename="dialogposmatch.cpp" line="69"/>
-        <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Programme (*.exe);;Alle Dateien (*.*)</translation>
     </message>
 </context>
 <context>
@@ -999,13 +920,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="27"/>
-        <source>Positive Matching: Only  information of files will be written into the output file if their hash is present in both files. </source>
-        <translation>Positivvergleich: Nur die Informationen der Dateien werden in die Output Datei geschieben wenn der Hash in beiden Datei vorhanden ist.</translation>
+        <source>Positive Matching: Only files of the Test-File whose hash IS present in the Hash-File will be written to the output file.</source>
+        <translation>Positive Hashberechnung: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash in der Hash-Datei VORKOMMT.</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="37"/>
         <source>Select Test-File with file information to test:</source>
-        <translation>Wähle eine TEST Datei mit den Daten aus:</translation>
+        <translation>Wähle eine TEST-Datei mit den Daten aus:</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="49"/>
@@ -1042,12 +963,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogpositivehashing.ui" line="100"/>
         <source>Select Hash-File with the HASH-values for Matching:</source>
-        <translation>Wähle eine HASH Datei mit den Hashwerten aus:</translation>
+        <translation>Wähle eine HASH-Datei mit den Hashwerten aus:</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="134"/>
         <source>Save Hash Information in Output File:</source>
-        <translation>Speichere Hashwerte in Output Datei:</translation>
+        <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="55"/>
@@ -1059,7 +980,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
         <location filename="dialogpositivehashing.cpp" line="56"/>
         <location filename="dialogpositivehashing.cpp" line="65"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="74"/>
@@ -1069,32 +990,32 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogpositivehashing.cpp" line="75"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="108"/>
         <source>Positive Hashing: Error opening HASH file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der HASH Datei:</translation>
+        <translation>Positive Hashberechnung: Fehler beim Öffnen der HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="120"/>
-        <source>Positive Hashing: Selected HASH not existent in HASH file: </source>
-        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in HASH Datei:</translation>
+        <source>Positive Hashing: Selected HASH does not exist in HASH file: </source>
+        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="168"/>
         <source>Positive Hashing: Error opening INPUT file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der INPUT Datei: </translation>
+        <translation>Positive Hashberechnung: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="172"/>
         <source>Positive Hashing: Error opening OUTPUT file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <translation>Positive Hashberechnung: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="187"/>
-        <source>Positive Hashing: Selected HASH not existent in INPUT file: </source>
-        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in INPUT Datei:</translation>
+        <source>Positive Hashing: Selected HASH does not exist in INPUT file: </source>
+        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -1106,13 +1027,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogremovepath.ui" line="27"/>
-        <source>This worker removes all files of a given path in the provided file:</source>
+        <source>This tool removes all files of a given path from the provided file:</source>
         <translation>Dieses Tool entfernt alle Dateien eines gegebenen Pfades aus einer Datei:</translation>
     </message>
     <message>
         <location filename="dialogremovepath.ui" line="37"/>
         <source>Select Input File for Modification:</source>
-        <translation>Wähle Input Datei für Modifikation aus:</translation>
+        <translation>Wähle Input-Datei für die Änderung aus:</translation>
     </message>
     <message>
         <location filename="dialogremovepath.ui" line="49"/>
@@ -1128,7 +1049,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogremovepath.ui" line="68"/>
         <source>Save Results in Output File:</source>
-        <translation>Speichere Ergebnisse in Output Datei:</translation>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
     </message>
     <message>
         <location filename="dialogremovepath.cpp" line="55"/>
@@ -1138,7 +1059,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogremovepath.cpp" line="56"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
         <location filename="dialogremovepath.cpp" line="64"/>
@@ -1148,34 +1069,34 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogremovepath.cpp" line="65"/>
         <source>Text Files (*.txt)</source>
-        <translation>Text Datei (*.txt)</translation>
+        <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
         <location filename="dialogremovepath.cpp" line="80"/>
-        <source>Path Modification created Error opening INPUT file: </source>
-        <translation>Entferne Pfad: Fehler beim Öffnen der INPUT Datei: </translation>
+        <source>Remove Path: Error opening INPUT file: </source>
+        <translation>Entferne Pfad: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogremovepath.cpp" line="84"/>
-        <source>Path Modification created Error opening OUTPUT file: </source>
-        <translation>Entferne Pfad: Fehler beim Öffnen der OUTPUT Datei:</translation>
+        <source>Remove Path: Error opening OUTPUT file: </source>
+        <translation>Entferne Pfad: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
 </context>
 <context>
     <name>DialogRsync</name>
     <message>
         <location filename="dialogrsync.ui" line="14"/>
-        <source>Rsync Folders</source>
-        <translation>Synchonisiere Ordner mit rsync</translation>
+        <source>Sync Directories</source>
+        <translation>Synchronisiere Ordner</translation>
     </message>
     <message>
         <location filename="dialogrsync.ui" line="20"/>
-        <source>rsync - synchronise files in source directory to files in target directory</source>
-        <translation>rsync - Synchronisiere Dateien aus dem QUELL-Ordner mit den Dateien im ZIEL-Ordner.</translation>
+        <source>Sync: Copy new and changed files from the source directory to the target directory.</source>
+        <translation>Synchronisieren: Kopiere neue und geänderte Dateien aus dem QUELL-Ordner in den ZIEL-Ordner.</translation>
     </message>
     <message>
         <location filename="dialogrsync.ui" line="43"/>
-        <source>Source ( FROM where files will be read ):</source>
+        <source>Source (files are read FROM here):</source>
         <translation>QUELL-Ordner (von hier werden die Dateien gelesen):</translation>
     </message>
     <message>
@@ -1186,18 +1107,13 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogrsync.ui" line="64"/>
-        <source>Target ( TO where files will be copied ):</source>
-        <translation>ZIEL-Ordner (in diesem werden die Dateien abgeglichen und geändert):</translation>
+        <source>Target (files are copied TO here):</source>
+        <translation>ZIEL-Ordner (hierhin werden die Dateien kopiert):</translation>
     </message>
     <message>
         <location filename="dialogrsync.ui" line="87"/>
-        <source>Delete Files absent in Source also in Target</source>
-        <translation>Lösche Dateien die in QUELLE fehlen auch in ZIEL</translation>
-    </message>
-    <message>
-        <location filename="dialogrsync.ui" line="110"/>
-        <source>Use no superuser rights</source>
-        <translation>Nutze keine Superuserrechte</translation>
+        <source>Delete Files in Target that are absent in Source</source>
+        <translation>Lösche Dateien in ZIEL, die in QUELLE fehlen</translation>
     </message>
     <message>
         <location filename="dialogrsync.cpp" line="47"/>
@@ -1211,29 +1127,29 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
 </context>
 <context>
-    <name>DialogRunHasDeep</name>
+    <name>DialogRunHashDeep</name>
     <message>
-        <location filename="dialogrunhasdeep.ui" line="14"/>
-        <source>Hashdeep Running...</source>
-        <translation>Hashdeep läuft...</translation>
+        <location filename="dialogrunhashdeep.ui" line="14"/>
+        <source>HashDeep Running...</source>
+        <translation>HashDeep läuft...</translation>
     </message>
     <message>
-        <location filename="dialogrunhasdeep.ui" line="20"/>
-        <source>HasDeep is running and will terminate once finished.
+        <location filename="dialogrunhashdeep.ui" line="20"/>
+        <source>HashDeep is running and will stop by itself when it is finished.
 
-To calculate the hashes all files have to be read.
+To calculate the hashes, all files have to be read.
 
-Depending on file size and file numbers it may take several hours.</source>
-        <translation>Hasdeep läuft und beendet sich selbst wenn die Berechnung abgeschlossen ist.
+Depending on the size and number of the files, this may take several hours.</source>
+        <translation>HashDeep läuft und beendet sich selbst, wenn die Berechnung abgeschlossen ist.
 
-Damit Hashwerte berechnet werden können, müssen alle Dateien komplett gelesen werden.
+Um die Hashwerte zu berechnen, müssen alle Dateien komplett gelesen werden.
 
-Äbhängig von der Dateigröße und der Dateizahl kann das mehrere Stunden dauern.</translation>
+Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</translation>
     </message>
     <message>
-        <location filename="dialogrunhasdeep.ui" line="55"/>
-        <source>Kill HashDeep (not recommendet)</source>
-        <translation>Beende hashdeep (nicht empfohlen)</translation>
+        <location filename="dialogrunhashdeep.ui" line="55"/>
+        <source>Kill HashDeep (not recommended)</source>
+        <translation>Beende HashDeep (nicht empfohlen)</translation>
     </message>
 </context>
 <context>
@@ -1245,23 +1161,23 @@ Damit Hashwerte berechnet werden können, müssen alle Dateien komplett gelesen 
     </message>
     <message>
         <location filename="dialogrunrsync.ui" line="31"/>
-        <source>Kill rsync (not recommendet)</source>
+        <source>Kill rsync (not recommended)</source>
         <translation>Beende rsync (nicht empfohlen)</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="88"/>
+        <location filename="dialogrunrsync.cpp" line="96"/>
         <source>rsync crashed</source>
-        <translation>rsync crashed</translation>
+        <translation>rsync ist abgestürzt</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="90"/>
-        <source>rsync terminated in an unusual way</source>
-        <translation>rsync wurde auf einem unüblichen Weg beendet</translation>
+        <location filename="dialogrunrsync.cpp" line="98"/>
+        <source>rsync terminated unexpectedly</source>
+        <translation>rsync wurde unerwartet beendet</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="100"/>
-        <source>rsync Binary not found</source>
-        <translation>Das rsync Programm wurde nicht gefunden</translation>
+        <location filename="dialogrunrsync.cpp" line="108"/>
+        <source>rsync binary not found</source>
+        <translation>Das Programm rsync wurde nicht gefunden</translation>
     </message>
 </context>
 <context>
@@ -1282,191 +1198,169 @@ Damit Hashwerte berechnet werden können, müssen alle Dateien komplett gelesen 
         <translation>hashDeep</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="67"/>
+        <location filename="mainwindow.ui" line="65"/>
         <source>Dangerous Tools</source>
         <translation>Gefährliche Werkzeuge</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="76"/>
+        <location filename="mainwindow.ui" line="74"/>
         <source>Help</source>
         <translation>Hilfe</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="80"/>
+        <location filename="mainwindow.ui" line="78"/>
         <source>Required Software</source>
         <translation>Benötigte Software</translation>
     </message>
     <message>
-        <source>Fileworker</source>
-        <translation type="vanished">Dateiarbeiter</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="95"/>
+        <location filename="mainwindow.ui" line="92"/>
         <source>Collection</source>
         <translation>Collection</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="120"/>
+        <location filename="mainwindow.ui" line="118"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="125"/>
+        <location filename="mainwindow.ui" line="123"/>
         <source>Calculate Hashes</source>
         <translation>Berechne Hashes</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="130"/>
+        <location filename="mainwindow.ui" line="128"/>
         <source>Exit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="135"/>
+        <location filename="mainwindow.ui" line="133"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="140"/>
+        <location filename="mainwindow.ui" line="138"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="145"/>
-        <source>Positive Matching</source>
-        <translation>Positivvergleich</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="150"/>
-        <source>Negative Matching</source>
-        <translation>Negativvergleich</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="155"/>
-        <source>Rsync Directories</source>
-        <translation>Rsync Ordner</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="160"/>
+        <location filename="mainwindow.ui" line="148"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <source>Tutorials</source>
-        <translation type="vanished">Anleitungen</translation>
+        <location filename="mainwindow.ui" line="143"/>
+        <source>Sync Directories</source>
+        <translation>Synchronisiere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="165"/>
+        <location filename="mainwindow.ui" line="153"/>
         <source>Modify Path</source>
         <translation>Ändere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="170"/>
+        <location filename="mainwindow.ui" line="158"/>
         <source>Remove Path</source>
         <translation>Entferne Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="175"/>
+        <location filename="mainwindow.ui" line="163"/>
         <source>Join Files</source>
         <translation>Kombiniere Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="180"/>
+        <location filename="mainwindow.ui" line="168"/>
         <source>Extract Path</source>
         <translation>Extrahiere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="185"/>
+        <location filename="mainwindow.ui" line="173"/>
         <source>Compare Files</source>
         <translation>Vergleiche zwei Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="190"/>
+        <location filename="mainwindow.ui" line="178"/>
         <source>Positive Hashing</source>
         <translation>Positive Hashberechnung</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="195"/>
+        <location filename="mainwindow.ui" line="183"/>
         <source>Negative Hashing</source>
         <translation>Negative Hashberechnung</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="200"/>
+        <location filename="mainwindow.ui" line="188"/>
         <source>Find Duplicates</source>
         <translation>Finde Duplikate</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="205"/>
+        <location filename="mainwindow.ui" line="193"/>
         <source>Delete Files from List</source>
         <translation>Lösche Dateien nach Listeneinträgen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="210"/>
+        <location filename="mainwindow.ui" line="198"/>
         <source>Delete Empty Directories</source>
         <translation>Lösche leere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="215"/>
+        <location filename="mainwindow.ui" line="203"/>
         <source>Hashdeep</source>
         <translation>HashDeep</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="220"/>
-        <source>Rsync</source>
-        <translation>Rsync</translation>
+        <location filename="mainwindow.ui" line="223"/>
+        <source>Filecalibur on GitHub</source>
+        <translation>Filecalibur auf GitHub</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="225"/>
+        <location filename="mainwindow.ui" line="233"/>
+        <source>Find Long Names</source>
+        <translation>Finde lange Namen</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="208"/>
         <source>WinMerge</source>
-        <translation>Merge</translation>
+        <translation>WinMerge</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="230"/>
+        <location filename="mainwindow.ui" line="213"/>
         <source>Check for Updates</source>
         <translation>Nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="235"/>
+        <location filename="mainwindow.ui" line="218"/>
         <source>Manual Online</source>
-        <translation>Manual Online</translation>
+        <translation>Handbuch online</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="240"/>
-        <source>Filecalibur at Souceforge</source>
-        <translation>Filecalibur bei Souceforge</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.ui" line="245"/>
+        <location filename="mainwindow.ui" line="228"/>
         <source>Manual</source>
-        <translation>Manual</translation>
-    </message>
-    <message>
-        <source>Support</source>
-        <translation type="vanished">Support</translation>
+        <translation>Handbuch</translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="85"/>
-        <source>HashDeep created error:</source>
-        <translation>HashDeep verursachte Fehler:</translation>
+        <source>HashDeep reported an error: </source>
+        <translation>HashDeep meldet einen Fehler: </translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="92"/>
         <source>HashDeep crashed</source>
-        <translation>HashDeep crashed</translation>
+        <translation>HashDeep ist abgestürzt</translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="94"/>
-        <source>HashDeep terminated in an unusual way</source>
-        <translation>HashDeep wurde auf einem unüblichen Weg beendet</translation>
+        <source>HashDeep terminated unexpectedly</source>
+        <translation>HashDeep wurde unerwartet beendet</translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="104"/>
-        <source>Hashdeep Binary not found</source>
-        <translation>Das hashdeep Programm wurde nicht gefunden</translation>
+        <source>HashDeep binary not found</source>
+        <translation>Das Programm hashdeep wurde nicht gefunden</translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="145"/>
         <source>Error opening results file: </source>
-        <translation>Fehler beim Öffnen der Datei: </translation>
+        <translation>Fehler beim Öffnen der Ergebnisdatei: </translation>
     </message>
     <message>
         <location filename="mainwindow.cpp" line="179"/>
@@ -1481,7 +1375,7 @@ Damit Hashwerte berechnet werden können, müssen alle Dateien komplett gelesen 
     <message>
         <location filename="mainwindow.cpp" line="196"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
-        <translation>Text Datei (*.txt);;Alle Dateien (*.*)</translation>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
 </context>
 </TS>

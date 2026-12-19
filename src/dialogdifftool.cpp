@@ -95,7 +95,7 @@ void DialogDiffTool::diffUpdateError()
 void DialogDiffTool::diffError(QProcess::ProcessError err)
 {
     if(err == QProcess::FailedToStart) {
-        error->newErr(tr("Diff Binary not found"));
+        error->newErr(tr("Diff binary not found"));
         error->checkForErrors();
     }
 }

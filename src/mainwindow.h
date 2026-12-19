@@ -28,10 +28,10 @@
 
 #include "dialogabout.h"
 #include "dialogmanual.h"
-#include "dialogoptionen.h"
+#include "dialogoptions.h"
 #include "dialogerrormessage.h"
 #include "dialogcalchash.h"
-#include "dialogrunhasdeep.h"
+#include "dialogrunhashdeep.h"
 #include "dialogmodifypath.h"
 #include "dialogextractpath.h"
 #include "dialogremovepath.h"
@@ -43,7 +43,7 @@
 #include "dialogdifftool.h"
 #include "dialogrsync.h"
 #include "dialogdeletefiles.h"
-#include "dialogdelemptdir.h"
+#include "dialogdelemptydir.h"
 #include "filedatamodel.h"
 
 #include <QProcess>
@@ -104,19 +104,19 @@ private slots:
     void on_actionExit_triggered();
     void on_actionAbout_triggered();
     void on_tableView_doubleClicked(const QModelIndex &index);
-    void on_actionFilecalibur_at_Souceforge_triggered();
+    void on_actionFilecalibur_on_GitHub_triggered();
     void on_actionManual_triggered();
 
     void on_actionFind_Long_Names_triggered();
 
 private:
     Ui::MainWindow *ui;
-    DialogOptionen *optionen;
+    DialogOptions *options;
     DialogErrorMessage *error;
     DialogCalcHash *hashIt;
     DialogDiffTool *diffTool;
     DialogModifyPath *modifyPath;
-    DialogRunHasDeep *hashRun;
+    DialogRunHashDeep *hashRun;
     DialogRemovePath *removePath;
     DialogExtractPath *extractPath;
     DialogJoinFiles *joinFiles;
@@ -125,7 +125,7 @@ private:
     DialogFindDuplicates *findDuplicates;
     DialogFindLongName *findLongName;
     DialogDeleteFiles *deleteFiles;
-    DialogDelEmptDir *delEmptDir;
+    DialogDelEmptyDir *delEmptyDir;
 
     QString  hashdeep_saveFile;
 

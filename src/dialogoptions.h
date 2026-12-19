@@ -20,46 +20,32 @@
 **
 ****************************************************************************/
 
-#ifndef DIALOGDELEMPTDIR_H
-#define DIALOGDELEMPTDIR_H
+#ifndef DIALOGOPTIONS_H
+#define DIALOGOPTIONS_H
 
 #include <QDialog>
 #include <QFileDialog>
 #include <QSettings>
-#include <QFile>
-#include <QDir>
-#include <QFileInfo>
-#include <QFileInfoList>
-
-#include "dialogerrormessage.h"
 
 namespace Ui {
-class DialogDelEmptDir;
+class DialogOptions;
 }
 
-class DialogDelEmptDir : public QDialog
+class DialogOptions : public QDialog
 {
     Q_OBJECT
     
 public:
-    explicit DialogDelEmptDir(QWidget *parent = 0);
-    ~DialogDelEmptDir();
+    explicit DialogOptions(QWidget *parent = 0);
+    ~DialogOptions();
     
-    void setErrDB(DialogErrorMessage *err);
-
 private slots:
-    void on_pushButtonDir_clicked();
-    void on_pushButtonSaveFile_clicked();
+    void on_pushButtonHashdeep_clicked();
+    void on_pushButtonDiff_clicked();
     void on_buttonBox_accepted();
 
 private:
-    void travelDirs(QString dirCurr);
-
-    DialogErrorMessage *error;
-
-    QStringList logData;
-
-    Ui::DialogDelEmptDir *ui;
+    Ui::DialogOptions *ui;
 };
 
-#endif // DIALOGDELEMPTDIR_H
+#endif // DIALOGOPTIONS_H

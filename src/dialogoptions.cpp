@@ -20,12 +20,12 @@
 **
 ****************************************************************************/
 
-#include "dialogoptionen.h"
-#include "ui_dialogoptionen.h"
+#include "dialogoptions.h"
+#include "ui_dialogoptions.h"
 
-DialogOptionen::DialogOptionen(QWidget *parent) :
+DialogOptions::DialogOptions(QWidget *parent) :
     QDialog(parent),
-    ui(new Ui::DialogOptionen)
+    ui(new Ui::DialogOptions)
 {
     ui->setupUi(this);
 
@@ -44,30 +44,30 @@ DialogOptionen::DialogOptionen(QWidget *parent) :
     }
 }
 
-DialogOptionen::~DialogOptionen()
+DialogOptions::~DialogOptions()
 {
     delete ui;
 }
 
-void DialogOptionen::on_pushButtonHashdeep_clicked()
+void DialogOptions::on_pushButtonHashdeep_clicked()
 {
     QString hashprog = QFileDialog::getOpenFileName
-                    (this, tr("Select an Executables"),
+                    (this, tr("Select an Executable"),
                      ui->lineEditHashdeep->text(), tr("Executables (*.exe);;All Files (*.*)"));
     hashprog.replace(QString("/"),QString("\\"));
     ui->lineEditHashdeep->setText(hashprog);
 }
 
-void DialogOptionen::on_pushButtonDiff_clicked()
+void DialogOptions::on_pushButtonDiff_clicked()
 {
     QString diffprog = QFileDialog::getOpenFileName
-                    (this, tr("Select an Executables"),
+                    (this, tr("Select an Executable"),
                      ui->lineEditDiff->text(), tr("Executables (*.exe);;All Files (*.*)"));
     diffprog.replace(QString("/"),QString("\\"));
     ui->lineEditDiff->setText(diffprog);
 }
 
-void DialogOptionen::on_buttonBox_accepted()
+void DialogOptions::on_buttonBox_accepted()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
 

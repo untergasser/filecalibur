@@ -90,7 +90,7 @@
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
      <item>
-      <widget class="QCheckBox" name="checkRecusive">
+      <widget class="QCheckBox" name="checkRecursive">
        <property name="text">
         <string>Hash Subdirectories (Recursive)</string>
        </property>

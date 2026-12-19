@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>This worker extracts all files of a given path in the provided file:</string>
+      <string>This tool extracts all files of a given path from the provided file:</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

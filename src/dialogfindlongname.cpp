@@ -82,7 +82,7 @@ void DialogFindLongName::on_buttonBox_accepted()
                 }
                 QString linStr = QString::fromLocal8Bit(line);
 
-                // Now add the selected line to the file table
+                // Now write the selected line to the output file
                 if (ui->checkBoxPathIncl->isChecked() == false) {
                     int dirLast = linStr.lastIndexOf('/');
                     if (dirLast < linStr.lastIndexOf('\\')) {

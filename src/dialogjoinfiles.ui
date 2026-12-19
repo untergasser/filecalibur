@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>This worker joins two files and saves the result in the output file:</string>
+      <string>This tool joins two files and saves the result in the output file:</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

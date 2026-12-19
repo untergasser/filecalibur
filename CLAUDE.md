@@ -58,7 +58,7 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 
 ## Rules
 
-- All text files have LF line endings, set in `.gitattributes`. `README.md` is Latin-1, not UTF-8. Keep this when editing.
+- All text files are ASCII or UTF-8 and have LF line endings (set in `.gitattributes`).
 - Slots are connected by object name (`on_<object>_<signal>`) or with `SIGNAL()`/`SLOT()` strings. A wrong name still compiles and only fails at runtime.
 - "Delete Files from List" may only delete files inside the folder the user entered. Keep that check in front of every deletion.
 - `robocopy` exit codes below 8 mean success, so a non-zero code is not always an error.

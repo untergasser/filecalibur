@@ -78,11 +78,11 @@ void DialogExtractPath::on_buttonBox_accepted()
     QFile sFile(ui->lineEditSaveFile->text());
 
     if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Path Modification created Error opening INPUT file: "));
+        error->newErr(tr("Extract Path: Error opening INPUT file: "));
         error->addLast(ui->lineEditLoadFile->text());
     } else {
         if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Path Modification created Error opening OUTPUT file: "));
+            error->newErr(tr("Extract Path: Error opening OUTPUT file: "));
             error->addLast(ui->lineEditSaveFile->text());
         } else {
             QSettings settings("A. Untergasser", "Filecalibur");

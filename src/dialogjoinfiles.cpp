@@ -85,15 +85,15 @@ void DialogJoinFiles::on_buttonBox_accepted()
     QFile lFile_2(ui->lineEditLoadFile_2->text());
     QFile sFile(ui->lineEditSaveFile->text());
     if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Join Files created Error opening FIRST INPUT file: "));
+        error->newErr(tr("Join Files: Error opening FIRST INPUT file: "));
         error->addLast(ui->lineEditLoadFile->text());
     } else {
         if (!lFile_2.open(QIODevice::ReadOnly | QIODevice::Text)){
-            error->newErr(tr("Join Files created Error opening SECOND INPUT file: "));
+            error->newErr(tr("Join Files: Error opening SECOND INPUT file: "));
             error->addLast(ui->lineEditLoadFile_2->text());
         } else {
             if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-                error->newErr(tr("Join Files created Error opening OUTPUT file: "));
+                error->newErr(tr("Join Files: Error opening OUTPUT file: "));
                 error->addLast(ui->lineEditSaveFile->text());
             } else {
                 QSettings settings("A. Untergasser", "Filecalibur");
@@ -102,7 +102,7 @@ void DialogJoinFiles::on_buttonBox_accepted()
                 QByteArray line;
                 QByteArray line_2;
                 if (!lFile.atEnd()) {
-                    // Copy over the first line;
+                    // Copy the first line
                     sFile.write(lFile.readLine());
                 }
                 if (!lFile.atEnd()) {
@@ -110,16 +110,16 @@ void DialogJoinFiles::on_buttonBox_accepted()
                     sFile.write(line);
                 }
                 if (!lFile_2.atEnd()) {
-                    // Trash first line of File 2;
+                    // Skip the first line of file 2
                     lFile_2.readLine();
                 }
                 if (!lFile_2.atEnd()) {
-                    // Required so both files have identical hases;
+                    // Both files must have the same hashes
                     line_2 = lFile_2.readLine();
                     QString linStr = QString::fromLocal8Bit(line);
                     QString linStr_2 = QString::fromLocal8Bit(line_2);
                     if (linStr != linStr_2) {
-                        error->newErr(tr("Join Files can not join files with different hashes."));
+                        error->newErr(tr("Join Files: Files with different hash types cannot be joined."));
                         error->checkForErrors();
                         sFile.close();
                         lFile_2.close();
@@ -132,7 +132,7 @@ void DialogJoinFiles::on_buttonBox_accepted()
                 line = lFile.readLine();
                 line_2 = lFile_2.readLine();
                 if ((line.at(0) == '%') or (line_2.at(0) == '%')) {
-                    error->newErr(tr("Join Files detected untypical input files."));
+                    error->newErr(tr("Join Files: The input files have an unexpected format."));
                     error->checkForErrors();
                     sFile.close();
                     lFile_2.close();

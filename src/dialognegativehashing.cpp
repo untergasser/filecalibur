@@ -105,7 +105,7 @@ void DialogNegativeHashing::on_buttonBox_accepted()
 
     QFile hashFile(ui->lineEditLoadHash->text());
     if (!hashFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Positive Hashing: Error opening HASH file: "));
+        error->newErr(tr("Negative Hashing: Error opening HASH file: "));
         error->addLast(ui->lineEditLoadFile->text());
         error->checkForErrors();
         return;
@@ -117,7 +117,7 @@ void DialogNegativeHashing::on_buttonBox_accepted()
             QByteArray line = hashFile.readLine();
             QString linStr = QString::fromLocal8Bit(line);
             if (linStr.contains(hashToUse) == false) {
-                error->newErr(tr("Positive Hashing: Selected HASH not existent in HASH file: "));
+                error->newErr(tr("Negative Hashing: Selected HASH does not exist in HASH file: "));
                 error->addLast(ui->lineEditLoadFile->text());
                 hashFile.close();
                 error->checkForErrors();
@@ -135,7 +135,7 @@ void DialogNegativeHashing::on_buttonBox_accepted()
                 }
             }
         }
-        // Read the file to the hash
+        // Read the file into the hash table
         while (!hashFile.atEnd()) {
             QByteArray line = hashFile.readLine();
             if ((line.at(0) == '#') or (line.at(0) == '%')) {
@@ -165,11 +165,11 @@ void DialogNegativeHashing::on_buttonBox_accepted()
     QFile lFile(ui->lineEditLoadFile->text());
     QFile sFile(ui->lineEditSaveFile->text());
     if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Positive Hashing: Error opening INPUT file: "));
+        error->newErr(tr("Negative Hashing: Error opening INPUT file: "));
         error->addLast(ui->lineEditLoadFile->text());
     } else {
         if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Positive Hashing: Error opening OUTPUT file: "));
+            error->newErr(tr("Negative Hashing: Error opening OUTPUT file: "));
             error->addLast(ui->lineEditSaveFile->text());
         } else {
             QSettings settings("A. Untergasser", "Filecalibur");
@@ -184,7 +184,7 @@ void DialogNegativeHashing::on_buttonBox_accepted()
                 sFile.write(line);
                 QString linStr = QString::fromLocal8Bit(line);
                 if (linStr.contains(hashToUse) == false) {
-                    error->newErr(tr("Positive Hashing: Selected HASH not existent in INPUT file: "));
+                    error->newErr(tr("Negative Hashing: Selected HASH does not exist in INPUT file: "));
                     error->addLast(ui->lineEditLoadFile->text());
                     sFile.close();
                     lFile.close();
@@ -225,7 +225,7 @@ void DialogNegativeHashing::on_buttonBox_accepted()
                         rightPos = pos;
                     }
                 }
-                // Now add the selected line to the file table
+                // Now write the selected line to the output file
                 result = hash[linStr.mid(leftPos + 1, rightPos - leftPos -1)];
                 if (result == 0) {
                     sFile.write(line);

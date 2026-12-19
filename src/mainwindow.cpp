@@ -56,8 +56,8 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_actionSettings_triggered()
 {
-    optionen = new DialogOptionen(this);
-    optionen->show();
+    options = new DialogOptions(this);
+    options->show();
 }
 
 void MainWindow::run_hashdeep(QStringList command, QString saFi)
@@ -70,7 +70,7 @@ void MainWindow::run_hashdeep(QStringList command, QString saFi)
     hashdeep_bin.start(hashDeep_binPath, command);
     hashdeep_bin.closeWriteChannel();
 
-    hashRun = new DialogRunHasDeep(this);
+    hashRun = new DialogRunHashDeep(this);
     hashRun->show();
 }
 
@@ -82,7 +82,7 @@ void MainWindow::killHashDeep()
 void MainWindow::hashDeepUpdateError()
 {
     QByteArray newData = hashdeep_bin.readAllStandardError();
-    error->newErr(tr("HashDeep created error:"));
+    error->newErr(tr("HashDeep reported an error: "));
     error->addLast(QString::fromLocal8Bit(newData));
 }
 
@@ -91,7 +91,7 @@ void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
     if (exitStatus == QProcess::CrashExit) {
         error->newErr(tr("HashDeep crashed"));
     } else if (exitCode != 0) {
-        error->newErr(tr("HashDeep terminated in an unusual way"));
+        error->newErr(tr("HashDeep terminated unexpectedly"));
     }
     hashRun->reject();
     updateTable();
@@ -101,7 +101,7 @@ void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
 void MainWindow::hashDeepError(QProcess::ProcessError err)
 {
     if(err == QProcess::FailedToStart) {
-        error->newErr(tr("Hashdeep Binary not found"));
+        error->newErr(tr("HashDeep binary not found"));
     }
 }
 
@@ -298,9 +298,9 @@ void MainWindow::on_actionDelete_Files_from_List_triggered()
 
 void MainWindow::on_actionDelete_Empty_Directories_triggered()
 {
-    delEmptDir = new DialogDelEmptDir(this);
-    delEmptDir->setErrDB(error);
-    delEmptDir->show();
+    delEmptyDir = new DialogDelEmptyDir(this);
+    delEmptyDir->setErrDB(error);
+    delEmptyDir->show();
 }
 
 void MainWindow::on_actionSupport_triggered()
@@ -321,7 +321,7 @@ void MainWindow::on_actionWinmerge_triggered()
     QDesktopServices::openUrl(urlLink);
 }
 
-void MainWindow::on_actionFilecalibur_at_Souceforge_triggered()
+void MainWindow::on_actionFilecalibur_on_GitHub_triggered()
 {
     QUrl urlLink("https://github.com/untergasser/filecalibur/");
     QDesktopServices::openUrl(urlLink);

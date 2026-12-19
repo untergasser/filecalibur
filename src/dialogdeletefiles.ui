@@ -56,7 +56,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>For Security: Provide the Path were Filecalibur is allowed to remove files:</string>
+      <string>For Safety: Provide the Path where Filecalibur is allowed to remove files:</string>
      </property>
     </widget>
    </item>
@@ -90,7 +90,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
    <item>
     <widget class="QLabel" name="label_6">
      <property name="text">
-      <string>Optional: Save Success of each Operation in Protocol File:</string>
+      <string>Optional: Save the Result of each Operation in a Log File:</string>
      </property>
     </widget>
    </item>

@@ -20,25 +20,25 @@
 **
 ****************************************************************************/
 
-#ifndef DIALOGRUNHASDEEP_H
-#define DIALOGRUNHASDEEP_H
+#ifndef DIALOGRUNHASHDEEP_H
+#define DIALOGRUNHASHDEEP_H
 
 #include <QDialog>
 
 namespace Ui {
-class DialogRunHasDeep;
+class DialogRunHashDeep;
 }
 
-class DialogRunHasDeep : public QDialog
+class DialogRunHashDeep : public QDialog
 {
     Q_OBJECT
     
 public:
-    explicit DialogRunHasDeep(QWidget *parent = 0);
-    ~DialogRunHasDeep();
+    explicit DialogRunHashDeep(QWidget *parent = 0);
+    ~DialogRunHashDeep();
     
 private:
-    Ui::DialogRunHasDeep *ui;
+    Ui::DialogRunHashDeep *ui;
 };
 
-#endif // DIALOGRUNHASDEEP_H
+#endif // DIALOGRUNHASHDEEP_H

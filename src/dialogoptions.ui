@@ -1,67 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>DialogDelEmptDir</class>
- <widget class="QDialog" name="DialogDelEmptDir">
+ <class>DialogOptions</class>
+ <widget class="QDialog" name="DialogOptions">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>250</height>
+    <height>159</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Delete Empty Directories</string>
+   <string>Options</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QLabel" name="label_4">
+    <widget class="QLabel" name="label">
      <property name="font">
       <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
+       <pointsize>8</pointsize>
       </font>
      </property>
      <property name="text">
-      <string>This tool will recursively delete all empty directories below the given PATH. 
-WARNING: This tool changes the content of the disk and there is no undo for this function!</string>
-     </property>
-     <property name="wordWrap">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QLabel" name="label_2">
-     <property name="text">
-      <string>Provide the Path below Filecalibur will remove all empty directories:</string>
+      <string>Path to hashdeep binary:</string>
      </property>
     </widget>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_3">
      <item>
-      <widget class="QLineEdit" name="lineEditPath"/>
+      <widget class="QLineEdit" name="lineEditHashdeep"/>
      </item>
      <item>
-      <widget class="QPushButton" name="pushButtonDir">
+      <widget class="QPushButton" name="pushButtonHashdeep">
        <property name="text">
-        <string>Select Dir</string>
+        <string>Select Executable</string>
        </property>
       </widget>
      </item>
     </layout>
    </item>
    <item>
-    <widget class="QCheckBox" name="checkBoxSimulate">
-     <property name="text">
-      <string>Simulation (No Directories are removed)</string>
+    <widget class="QLabel" name="label_3">
+     <property name="font">
+      <font>
+       <pointsize>8</pointsize>
+      </font>
      </property>
-     <property name="checked">
-      <bool>true</bool>
+     <property name="text">
+      <string>Path to Diff binary:</string>
      </property>
     </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_5">
+     <item>
+      <widget class="QLineEdit" name="lineEditDiff"/>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonDiff">
+       <property name="text">
+        <string>Select Executable</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
    <item>
     <spacer name="verticalSpacer">
@@ -71,41 +74,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
      <property name="sizeHint" stdset="0">
       <size>
        <width>20</width>
-       <height>19</height>
-      </size>
-     </property>
-    </spacer>
-   </item>
-   <item>
-    <widget class="QLabel" name="label_6">
-     <property name="text">
-      <string>Optional: Save Success of each Operation in Protocol File:</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
-     <item>
-      <widget class="QLineEdit" name="lineEditSaveFile"/>
-     </item>
-     <item>
-      <widget class="QPushButton" name="pushButtonSaveFile">
-       <property name="text">
-        <string>Select File</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <spacer name="verticalSpacer_2">
-     <property name="orientation">
-      <enum>Qt::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>20</width>
-       <height>18</height>
+       <height>40</height>
       </size>
      </property>
     </spacer>
@@ -127,7 +96,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
   <connection>
    <sender>buttonBox</sender>
    <signal>accepted()</signal>
-   <receiver>DialogDelEmptDir</receiver>
+   <receiver>DialogOptions</receiver>
    <slot>accept()</slot>
    <hints>
     <hint type="sourcelabel">
@@ -143,7 +112,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
-   <receiver>DialogDelEmptDir</receiver>
+   <receiver>DialogOptions</receiver>
    <slot>reject()</slot>
    <hints>
     <hint type="sourcelabel">

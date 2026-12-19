@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>This worker modifies the path information of the provided file:</string>
+      <string>This tool modifies the path information of the provided file:</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -91,7 +91,7 @@
      <item>
       <widget class="QRadioButton" name="rb_for_back">
        <property name="text">
-        <string>Change &quot;/ &quot; to &quot;\&quot;</string>
+        <string>Change &quot;/&quot; to &quot;\&quot;</string>
        </property>
       </widget>
      </item>

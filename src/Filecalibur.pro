@@ -26,20 +26,20 @@ SOURCES += main.cpp\
     dialogcalchash.cpp \
     dialogerrormessage.cpp \
     filedatamodel.cpp \
-    dialogrunhasdeep.cpp \
+    dialogrunhashdeep.cpp \
     dialogrsync.cpp \
     dialogrunrsync.cpp \
     dialogmodifypath.cpp \
     dialogremovepath.cpp \
     dialogextractpath.cpp \
     dialogjoinfiles.cpp \
-    dialogoptionen.cpp \
+    dialogoptions.cpp \
     dialogpositivehashing.cpp \
     dialognegativehashing.cpp \
     dialogfindduplicates.cpp \
     dialogdifftool.cpp \
     dialogdeletefiles.cpp \
-    dialogdelemptdir.cpp \
+    dialogdelemptydir.cpp \
     dialogabout.cpp \
     dialogmanual.cpp \
     dialogfindlongname.cpp
@@ -48,20 +48,20 @@ HEADERS  += mainwindow.h \
     dialogcalchash.h \
     dialogerrormessage.h \
     filedatamodel.h \
-    dialogrunhasdeep.h \
+    dialogrunhashdeep.h \
     dialogrsync.h \
     dialogrunrsync.h \
     dialogmodifypath.h \
     dialogremovepath.h \
     dialogextractpath.h \
     dialogjoinfiles.h \
-    dialogoptionen.h \
+    dialogoptions.h \
     dialogpositivehashing.h \
     dialognegativehashing.h \
     dialogfindduplicates.h \
     dialogdifftool.h \
     dialogdeletefiles.h \
-    dialogdelemptdir.h \
+    dialogdelemptydir.h \
     dialogabout.h \
     dialogmanual.h \
     dialogfindlongname.h
@@ -69,20 +69,20 @@ HEADERS  += mainwindow.h \
 FORMS    += mainwindow.ui \
     dialogcalchash.ui \
     dialogerrormessage.ui \
-    dialogrunhasdeep.ui \
+    dialogrunhashdeep.ui \
     dialogrsync.ui \
     dialogrunrsync.ui \
     dialogmodifypath.ui \
     dialogremovepath.ui \
     dialogextractpath.ui \
     dialogjoinfiles.ui \
-    dialogoptionen.ui \
+    dialogoptions.ui \
     dialogpositivehashing.ui \
     dialognegativehashing.ui \
     dialogfindduplicates.ui \
     dialogdifftool.ui \
     dialogdeletefiles.ui \
-    dialogdelemptdir.ui \
+    dialogdelemptydir.ui \
     dialogabout.ui \
     dialogmanual.ui \
     dialogfindlongname.ui

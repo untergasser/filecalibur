@@ -134,7 +134,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Filecalibur links to third party software for hash calculation, file synchonisation and comparison:</string>
+      <string>Filecalibur uses third-party software for hash calculation, file synchronisation and comparison:</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
