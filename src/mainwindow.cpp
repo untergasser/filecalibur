@@ -322,6 +322,22 @@ void MainWindow::on_actionExtract_Path_triggered()
     extractPath->show();
 }
 
+void MainWindow::on_actionRemove_Files_triggered()
+{
+    removeFiles = new DialogRemoveFiles(this);
+    removeFiles->setErrDB(error);
+    removeFiles->setLoadFile(hashdeep_saveFile);
+    removeFiles->show();
+}
+
+void MainWindow::on_actionAdd_Files_triggered()
+{
+    addFiles = new DialogAddFiles(this);
+    addFiles->setErrDB(error);
+    addFiles->setLoadFile(hashdeep_saveFile);
+    addFiles->show();
+}
+
 void MainWindow::on_actionJoin_Files_triggered()
 {
     joinFiles = new DialogJoinFiles(this);

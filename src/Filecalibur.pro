@@ -34,6 +34,8 @@ SOURCES += main.cpp\
     dialogmodifypath.cpp \
     dialogremovepath.cpp \
     dialogextractpath.cpp \
+    dialogremovefiles.cpp \
+    dialogaddfiles.cpp \
     dialogjoinfiles.cpp \
     dialogoptions.cpp \
     dialogpositivehashing.cpp \
@@ -58,6 +60,8 @@ HEADERS  += mainwindow.h \
     dialogmodifypath.h \
     dialogremovepath.h \
     dialogextractpath.h \
+    dialogremovefiles.h \
+    dialogaddfiles.h \
     dialogjoinfiles.h \
     dialogoptions.h \
     dialogpositivehashing.h \
@@ -79,6 +83,8 @@ FORMS    += mainwindow.ui \
     dialogmodifypath.ui \
     dialogremovepath.ui \
     dialogextractpath.ui \
+    dialogremovefiles.ui \
+    dialogaddfiles.ui \
     dialogjoinfiles.ui \
     dialogoptions.ui \
     dialogpositivehashing.ui \

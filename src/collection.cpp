@@ -320,6 +320,55 @@ bool isFullPath(QByteArray path)
     return (path.startsWith("/") == true) or (isWindowsPath(path) == true);
 }
 
+PathStyle::PathStyle()
+{
+    hasFull = false;
+    hasRelative = false;
+    hasSlash = false;
+    hasBackslash = false;
+}
+
+void PathStyle::add(QByteArray path)
+{
+    if ((isFullPath(path) == true) or (path.startsWith("\\") == true)) {
+        hasFull = true;
+    } else {
+        hasRelative = true;
+    }
+    if (isWindowsPath(path) == true) {
+        // Here comparablePath() takes care of the slashes
+        return;
+    }
+    if (path.contains('/') == true) {
+        hasSlash = true;
+    }
+    if (path.contains('\\') == true) {
+        hasBackslash = true;
+    }
+}
+
+bool PathStyle::fitsTo(const PathStyle &other) const
+{
+    if ((hasFull == true) and (other.hasRelative == true)) {
+        return false;
+    }
+    if ((hasRelative == true) and (other.hasFull == true)) {
+        return false;
+    }
+    // On Linux a name can contain a backslash, but such a list has slashes as well
+    bool onlySlash = (hasSlash == true) and (hasBackslash == false);
+    bool onlyBackslash = (hasBackslash == true) and (hasSlash == false);
+    bool otherOnlySlash = (other.hasSlash == true) and (other.hasBackslash == false);
+    bool otherOnlyBackslash = (other.hasBackslash == true) and (other.hasSlash == false);
+    if ((onlySlash == true) and (otherOnlyBackslash == true)) {
+        return false;
+    }
+    if ((onlyBackslash == true) and (otherOnlySlash == true)) {
+        return false;
+    }
+    return true;
+}
+
 bool isSameFile(QString first, QString second)
 {
     QString realFirst = QFileInfo(first).canonicalFilePath();

@@ -96,6 +96,9 @@
     <addaction name="actionRemove_Path"/>
     <addaction name="actionExtract_Path"/>
     <addaction name="separator"/>
+    <addaction name="actionRemove_Files"/>
+    <addaction name="actionAdd_Files"/>
+    <addaction name="separator"/>
     <addaction name="actionJoin_Files"/>
     <addaction name="separator"/>
     <addaction name="actionPositive_Hashing"/>
@@ -166,6 +169,16 @@
   <action name="actionExtract_Path">
    <property name="text">
     <string>Extract Path</string>
+   </property>
+  </action>
+  <action name="actionRemove_Files">
+   <property name="text">
+    <string>Remove Files</string>
+   </property>
+  </action>
+  <action name="actionAdd_Files">
+   <property name="text">
+    <string>Add Files</string>
    </property>
   </action>
   <action name="actionCompare_Files">

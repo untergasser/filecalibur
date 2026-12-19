@@ -107,6 +107,22 @@ bool isBelowPath(QByteArray path, QByteArray folder);
 QByteArray comparablePath(QByteArray path);
 bool isFullPath(QByteArray path);
 
+// How the paths of a list are written. If two lists differ in this, the same file
+// has different paths in them and they cannot be compared by path.
+class PathStyle
+{
+public:
+    PathStyle();
+    void add(QByteArray path);
+    bool fitsTo(const PathStyle &other) const;
+
+private:
+    bool hasFull;
+    bool hasRelative;
+    bool hasSlash;
+    bool hasBackslash;
+};
+
 bool isSameFile(QString first, QString second);
 
 #endif // COLLECTION_H

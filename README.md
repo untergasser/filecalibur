@@ -247,6 +247,39 @@ saved in the new collection, and all others are discarded.
 This is useful to extract only one subfolder into a new 
 collection.
 
+Collection - Remove Files
+-------------------------
+Select Collection » Remove Files from the menu. In the 
+dialog window, you have to provide File A with the original 
+list, which is usually prefilled with the current file. 
+Second, you have to provide File B with the files to remove. 
+Last, you have to provide the file where the new collection 
+will be saved. All files of File A whose path is also in 
+File B are removed, and only the others are saved in the new 
+collection. The hashes are not compared, and nothing is 
+deleted on the disk. This is useful to take the copies you 
+want to keep out of a list of duplicates, before the rest is 
+deleted (see Dangerous Tools - Delete Files from List). File 
+B has to contain at least one copy of each duplicate file, 
+otherwise all copies of it will be deleted.
+
+Collection - Add Files
+----------------------
+Select Collection » Add Files from the menu. In the dialog 
+window, you have to provide File A with the original list, 
+which is usually prefilled with the current file. Second, 
+you have to provide File B with the files to add. Last, you 
+have to provide the file where the new collection will be 
+saved. All files of File A are saved in the new collection, 
+and the files of File B whose path is not present in File A. 
+In contrast to Join Files, a file of File B that is already 
+in File A is not listed twice. This is useful to add a new 
+folder to a collection without calculating all hashes again. 
+If the size or the hash of a file differs in File A and File 
+B, one of the lists is outdated and nothing is saved. To use 
+the entries of File B, remove these files from File A first 
+(see Collection - Remove Files) and add File B afterwards.
+
 Collection - Join Files
 -----------------------
 Select Collection » Join Files from the menu. In the dialog 

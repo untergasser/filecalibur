@@ -36,6 +36,8 @@
 #include "dialogmodifypath.h"
 #include "dialogextractpath.h"
 #include "dialogremovepath.h"
+#include "dialogremovefiles.h"
+#include "dialogaddfiles.h"
 #include "dialogjoinfiles.h"
 #include "dialogpositivehashing.h"
 #include "dialognegativehashing.h"
@@ -90,6 +92,8 @@ private slots:
     void on_actionModify_Path_triggered();
     void on_actionRemove_Path_triggered();
     void on_actionExtract_Path_triggered();
+    void on_actionRemove_Files_triggered();
+    void on_actionAdd_Files_triggered();
     void on_actionJoin_Files_triggered();
     void on_actionPositive_Hashing_triggered();
     void on_actionNegative_Hashing_triggered();
@@ -126,6 +130,8 @@ private:
     DialogRunHashDeep *hashRun;
     DialogRemovePath *removePath;
     DialogExtractPath *extractPath;
+    DialogRemoveFiles *removeFiles;
+    DialogAddFiles *addFiles;
     DialogJoinFiles *joinFiles;
     DialogPositiveHashing *positiveHashing;
     DialogNegativeHashing *negativeHashing;

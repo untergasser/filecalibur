@@ -92,6 +92,92 @@
     </message>
 </context>
 <context>
+    <name>DialogAddFiles</name>
+    <message>
+        <location filename="dialogaddfiles.ui" line="14"/>
+        <source>Add Files</source>
+        <translation>Füge Dateien hinzu</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.ui" line="27"/>
+        <source>Add Files: All files of File A and the files of File B whose path is NOT present in File A will be written to the output file.</source>
+        <translation>Füge Dateien hinzu: In die Output-Datei werden alle Dateien aus Datei A geschrieben und die Dateien aus Datei B, deren Pfad NICHT in Datei A vorkommt.</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.ui" line="37"/>
+        <source>Select File A with the original list:</source>
+        <translation>Wähle Datei A mit der Ausgangsliste:</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.ui" line="49"/>
+        <location filename="dialogaddfiles.ui" line="70"/>
+        <location filename="dialogaddfiles.ui" line="104"/>
+        <source>Select File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.ui" line="58"/>
+        <source>Select File B with the files to ADD:</source>
+        <translation>Wähle Datei B mit den Dateien, die HINZUGEFÜGT werden sollen:</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.ui" line="92"/>
+        <source>Save Results in Output File:</source>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="58"/>
+        <location filename="dialogaddfiles.cpp" line="66"/>
+        <source>Select a File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="59"/>
+        <location filename="dialogaddfiles.cpp" line="67"/>
+        <source>Text Files (*.txt);;All Files (*.*)</source>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="74"/>
+        <source>Select a new File</source>
+        <translation>Wähle neue Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="75"/>
+        <source>Text Files (*.txt)</source>
+        <translation>Textdateien (*.txt)</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="86"/>
+        <source>Add Files: File A and File B are the same file.</source>
+        <translation>Füge Dateien hinzu: Datei A und Datei B sind dieselbe Datei.</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="96"/>
+        <source>Add Files: Files with different hash types cannot be joined.</source>
+        <translation>Füge Dateien hinzu: Dateien mit unterschiedlichen Hash-Typen können nicht kombiniert werden.</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="150"/>
+        <location filename="dialogaddfiles.cpp" line="154"/>
+        <location filename="dialogaddfiles.cpp" line="174"/>
+        <source>Add Files: </source>
+        <translation>Füge Dateien hinzu: </translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="159"/>
+        <source>Add Files: The paths in File A and File B are written differently (full or relative, / or \). Adapt them with Modify Path first.</source>
+        <translation>Füge Dateien hinzu: Die Pfade in Datei A und Datei B sind unterschiedlich geschrieben (vollständig oder relativ, / oder \). Passe sie zuerst mit Ändere Pfad an.</translation>
+    </message>
+    <message>
+        <location filename="dialogaddfiles.cpp" line="168"/>
+        <source>Add Files: %1 files have a different size or hash in File A and File B. No result was written, remove them from the outdated list first:
+%2</source>
+        <translation>Füge Dateien hinzu: %1 Dateien haben in Datei A und Datei B eine andere Größe oder einen anderen Hash. Es wurde kein Ergebnis geschrieben, entferne sie zuerst aus der veralteten Liste:
+%2</translation>
+    </message>
+</context>
+<context>
     <name>DialogCalcHash</name>
     <message>
         <location filename="dialogcalchash.ui" line="14"/>
@@ -1064,6 +1150,84 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
 </context>
 <context>
+    <name>DialogRemoveFiles</name>
+    <message>
+        <location filename="dialogremovefiles.ui" line="14"/>
+        <source>Remove Files</source>
+        <translation>Entferne Dateien</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.ui" line="27"/>
+        <source>Remove Files: Only files of File A whose path is NOT present in File B will be written to the output file. Only the list changes, no file is deleted.</source>
+        <translation>Entferne Dateien: In die Output-Datei werden nur Dateien aus Datei A geschrieben, deren Pfad NICHT in Datei B vorkommt. Nur die Liste ändert sich, es wird keine Datei gelöscht.</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.ui" line="37"/>
+        <source>Select File A with the original list:</source>
+        <translation>Wähle Datei A mit der Ausgangsliste:</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.ui" line="49"/>
+        <location filename="dialogremovefiles.ui" line="70"/>
+        <location filename="dialogremovefiles.ui" line="104"/>
+        <source>Select File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.ui" line="58"/>
+        <source>Select File B with the files to REMOVE:</source>
+        <translation>Wähle Datei B mit den Dateien, die ENTFERNT werden sollen:</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.ui" line="92"/>
+        <source>Save Results in Output File:</source>
+        <translation>Speichere Ergebnisse in Output-Datei:</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="58"/>
+        <location filename="dialogremovefiles.cpp" line="66"/>
+        <source>Select a File</source>
+        <translation>Wähle Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="59"/>
+        <location filename="dialogremovefiles.cpp" line="67"/>
+        <source>Text Files (*.txt);;All Files (*.*)</source>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="74"/>
+        <source>Select a new File</source>
+        <translation>Wähle neue Datei</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="75"/>
+        <source>Text Files (*.txt)</source>
+        <translation>Textdateien (*.txt)</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="86"/>
+        <source>Remove Files: File A and File B are the same file.</source>
+        <translation>Entferne Dateien: Datei A und Datei B sind dieselbe Datei.</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="103"/>
+        <location filename="dialogremovefiles.cpp" line="133"/>
+        <source>Remove Files: </source>
+        <translation>Entferne Dateien: </translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="129"/>
+        <source>Remove Files: The paths in File A and File B are written differently (full or relative, / or \). Adapt them with Modify Path first.</source>
+        <translation>Entferne Dateien: Die Pfade in Datei A und Datei B sind unterschiedlich geschrieben (vollständig oder relativ, / oder \). Passe sie zuerst mit Ändere Pfad an.</translation>
+    </message>
+    <message>
+        <location filename="dialogremovefiles.cpp" line="139"/>
+        <source>Remove Files: No path of File B was found in File A, nothing was removed.</source>
+        <translation>Entferne Dateien: Kein Pfad aus Datei B kommt in Datei A vor, es wurde nichts entfernt.</translation>
+    </message>
+</context>
+<context>
     <name>DialogRemovePath</name>
     <message>
         <location filename="dialogremovepath.ui" line="14"/>
@@ -1324,122 +1488,132 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
         <translation>Collection</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="118"/>
+        <location filename="mainwindow.ui" line="121"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="123"/>
+        <location filename="mainwindow.ui" line="126"/>
         <source>Calculate Hashes</source>
         <translation>Berechne Hashes</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="128"/>
+        <location filename="mainwindow.ui" line="131"/>
         <source>Exit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="133"/>
+        <location filename="mainwindow.ui" line="136"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="138"/>
+        <location filename="mainwindow.ui" line="141"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="148"/>
+        <location filename="mainwindow.ui" line="151"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="143"/>
+        <location filename="mainwindow.ui" line="146"/>
         <source>Sync Directories</source>
         <translation>Synchronisiere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="153"/>
+        <location filename="mainwindow.ui" line="156"/>
         <source>Modify Path</source>
         <translation>Ändere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="158"/>
+        <location filename="mainwindow.ui" line="161"/>
         <source>Remove Path</source>
         <translation>Entferne Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="163"/>
+        <location filename="mainwindow.ui" line="166"/>
         <source>Join Files</source>
         <translation>Kombiniere Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="168"/>
+        <location filename="mainwindow.ui" line="171"/>
         <source>Extract Path</source>
         <translation>Extrahiere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="173"/>
+        <location filename="mainwindow.ui" line="176"/>
+        <source>Remove Files</source>
+        <translation>Entferne Dateien</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="181"/>
+        <source>Add Files</source>
+        <translation>Füge Dateien hinzu</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="186"/>
         <source>Compare Files</source>
         <translation>Vergleiche zwei Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="178"/>
+        <location filename="mainwindow.ui" line="191"/>
         <source>Positive Hashing</source>
         <translation>Positiver Hashvergleich</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="183"/>
+        <location filename="mainwindow.ui" line="196"/>
         <source>Negative Hashing</source>
         <translation>Negativer Hashvergleich</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="188"/>
+        <location filename="mainwindow.ui" line="201"/>
         <source>Find Duplicates</source>
         <translation>Finde Duplikate</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="193"/>
+        <location filename="mainwindow.ui" line="206"/>
         <source>Delete Files from List</source>
         <translation>Lösche Dateien nach Listeneinträgen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="198"/>
+        <location filename="mainwindow.ui" line="211"/>
         <source>Delete Empty Directories</source>
         <translation>Lösche leere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="203"/>
+        <location filename="mainwindow.ui" line="216"/>
         <source>Hashdeep</source>
         <translation>HashDeep</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="223"/>
+        <location filename="mainwindow.ui" line="236"/>
         <source>Filecalibur on GitHub</source>
         <translation>Filecalibur auf GitHub</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="233"/>
+        <location filename="mainwindow.ui" line="246"/>
         <source>Find Long Names</source>
         <translation>Finde lange Namen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="208"/>
+        <location filename="mainwindow.ui" line="221"/>
         <source>WinMerge</source>
         <translation>WinMerge</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="213"/>
+        <location filename="mainwindow.ui" line="226"/>
         <source>Check for Updates</source>
         <translation>Nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="218"/>
+        <location filename="mainwindow.ui" line="231"/>
         <source>Manual Online</source>
         <translation>Handbuch online</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="228"/>
+        <location filename="mainwindow.ui" line="241"/>
         <source>Manual</source>
         <translation>Handbuch</translation>
     </message>
