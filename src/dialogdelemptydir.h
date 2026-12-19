@@ -53,7 +53,7 @@ private slots:
     void on_buttonBox_accepted();
 
 private:
-    void traverseDirs(QString dirCurr);
+    bool traverseDirs(QString dirCurr, bool isChosenDir);
 
     DialogErrorMessage *error;
 

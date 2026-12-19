@@ -22,6 +22,8 @@
 
 #include "dialogmodifypath.h"
 #include "ui_dialogmodifypath.h"
+#include "dialoghelper.h"
+#include "collection.h"
 
 DialogModifyPath::DialogModifyPath(QWidget *parent) :
     QDialog(parent),
@@ -51,8 +53,7 @@ void DialogModifyPath::setLoadFile(QString suggestion)
 void DialogModifyPath::on_pushButtonLoadFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -60,8 +61,7 @@ void DialogModifyPath::on_pushButtonLoadFile_clicked()
 void DialogModifyPath::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -69,102 +69,76 @@ void DialogModifyPath::on_pushButtonSaveFile_clicked()
 void DialogModifyPath::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() || ui->lineEditSaveFile->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
 
-    int toPathCols = 0;
-    QMultiMap<QString, QString> map;
+    bool sort = ui->checkBoxSortOutput->isChecked();
+    QMultiMap<QByteArray, QByteArray> map;
 
-    bool sort = false;
-    sort = ui->checkBoxSortOutput->isChecked();
+    CollectionReader input;
+    CollectionWriter output;
+    input.open(ui->lineEditLoadFile->text());
+    output.open(ui->lineEditSaveFile->text(), input);
 
-    QFile lFile(ui->lineEditLoadFile->text());
-    QFile sFile(ui->lineEditSaveFile->text());
-    if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Modify Path: Error opening INPUT file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-    } else {
-        if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Modify Path: Error opening OUTPUT file: "));
-            error->addLast(ui->lineEditSaveFile->text());
-        } else {
-            QSettings settings("A. Untergasser", "Filecalibur");
-            settings.setValue("dataPlace", ui->lineEditSaveFile->text());
-
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                sFile.write(line);
-            }
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                toPathCols = line.count(",") + 1;
-                sFile.write(line);
-            }
-            while (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                    sFile.write(line);
-                    continue;
-                }
-                QString linStr = QString::fromLocal8Bit(line);
-                QString delStr = ui->lineEditTextRemove->text();
-                QString completeLine = "";
-                QString oldFileName = "";
-                QString fileName = "";
-                int pos = 0;
-                for (int i = 1; i < toPathCols; i++){
-                    pos = linStr.indexOf(",", pos + 1);
-                }
-                pos++;
-
-                completeLine.append(linStr.left(pos));
-
-                if (ui->checkBoxReplace->isChecked() == false) {
-                    fileName.append(ui->lineEditTextAdd->text());
-                }
-
-                oldFileName.append(linStr.right((linStr.length() - pos)));
-                if (oldFileName.startsWith(delStr) == true) {
-                    if (ui->checkBoxReplace->isChecked() == true) {
-                        fileName.append(ui->lineEditTextAdd->text());
-                    }
-                    oldFileName.remove(0, delStr.length());
-                } else {
-                    error->newErr(tr("Modify Path: Unable to remove \""));
-                    error->addLast(delStr);
-                    error->addLast(tr("\" from: "));
-                    error->addLast(oldFileName);
-                }
-
-                if (ui->rB_back_for->isChecked() == true) {
-                    oldFileName.replace(QString("\\"),QString("/"));
-                }
-                if (ui->rb_for_back->isChecked() == true) {
-                    oldFileName.replace(QString("/"),QString("\\"));
-                }
-
-                fileName.append(oldFileName);
-                completeLine.append(fileName);
-
-                if (sort == true) {
-                    map.insert(fileName, completeLine);
-                } else {
-                    //resStr.append("\n");
-                    sFile.write(completeLine.toLocal8Bit());
-                }
-            }
-            // Sort the array if required and then save it
-            if (sort == true) {
-                for (const QString &ret : map) {
-                    sFile.write(ret.toLocal8Bit());
-                }
-            }
-            sFile.close();
+    while (input.readLine() == true) {
+        if (input.isComment() == true) {
+            output.writeLine(input.line());
+            continue;
         }
-        lFile.close();
+
+        // The bytes are changed directly, so that names with unusual signs stay as they are
+        QByteArray oldPath = input.path();
+        QByteArray delText = collectionBytes(ui->lineEditTextRemove->text(), oldPath);
+        QByteArray addText = collectionBytes(ui->lineEditTextAdd->text(), oldPath);
+        QByteArray newPath = "";
+
+        if (ui->checkBoxReplace->isChecked() == false) {
+            newPath.append(addText);
+        }
+        if (oldPath.startsWith(delText) == true) {
+            if (ui->checkBoxReplace->isChecked() == true) {
+                newPath.append(addText);
+            }
+            oldPath.remove(0, delText.size());
+        } else {
+            error->newErr(tr("Modify Path: Unable to remove \""));
+            error->addLast(ui->lineEditTextRemove->text());
+            error->addLast(tr("\" from: "));
+            error->addLast(collectionText(oldPath));
+        }
+
+        if (ui->rB_back_for->isChecked() == true) {
+            oldPath.replace('\\', '/');
+        }
+        if (ui->rb_for_back->isChecked() == true) {
+            oldPath.replace('/', '\\');
+        }
+        newPath.append(oldPath);
+
+        if (newPath.isEmpty() == true) {
+            error->report(tr("Modify Path: Nothing would be left of this path: ") + collectionText(input.path()));
+            return;
+        }
+        if (sort == true) {
+            map.insert(newPath, input.beforePath() + newPath);
+        } else {
+            output.writeLine(input.beforePath() + newPath);
+        }
     }
+
+    // Only filled if the output is sorted
+    for (const QByteArray &line : map) {
+        output.writeLine(line);
+    }
+
+    if (output.finish(input) == false) {
+        error->report(tr("Modify Path: ") + output.errorText());
+        return;
+    }
+    QSettings settings("A. Untergasser", "Filecalibur");
+    settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());
-    return;
 }
 

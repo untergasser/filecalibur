@@ -22,6 +22,8 @@
 
 #include "dialogjoinfiles.h"
 #include "ui_dialogjoinfiles.h"
+#include "dialoghelper.h"
+#include "collection.h"
 
 DialogJoinFiles::DialogJoinFiles(QWidget *parent) :
     QDialog(parent),
@@ -50,8 +52,7 @@ void DialogJoinFiles::setLoadFile(QString suggestion)
 void DialogJoinFiles::on_pushButtonLoadFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -59,8 +60,7 @@ void DialogJoinFiles::on_pushButtonLoadFile_clicked()
 void DialogJoinFiles::on_pushButtonLoadFile_2_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile_2->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile_2, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -68,8 +68,7 @@ void DialogJoinFiles::on_pushButtonLoadFile_2_clicked()
 void DialogJoinFiles::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -78,107 +77,57 @@ void DialogJoinFiles::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() ||
         ui->lineEditLoadFile_2->text().isEmpty() || ui->lineEditSaveFile->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
 
-    QFile lFile(ui->lineEditLoadFile->text());
-    QFile lFile_2(ui->lineEditLoadFile_2->text());
-    QFile sFile(ui->lineEditSaveFile->text());
-    if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Join Files: Error opening FIRST INPUT file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-    } else {
-        if (!lFile_2.open(QIODevice::ReadOnly | QIODevice::Text)){
-            error->newErr(tr("Join Files: Error opening SECOND INPUT file: "));
-            error->addLast(ui->lineEditLoadFile_2->text());
-        } else {
-            if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-                error->newErr(tr("Join Files: Error opening OUTPUT file: "));
-                error->addLast(ui->lineEditSaveFile->text());
-            } else {
-                QSettings settings("A. Untergasser", "Filecalibur");
-                settings.setValue("dataPlace", ui->lineEditSaveFile->text());
-
-                QByteArray line;
-                QByteArray line_2;
-                if (!lFile.atEnd()) {
-                    // Copy the first line
-                    sFile.write(lFile.readLine());
-                }
-                if (!lFile.atEnd()) {
-                    line = lFile.readLine();
-                    sFile.write(line);
-                }
-                if (!lFile_2.atEnd()) {
-                    // Skip the first line of file 2
-                    lFile_2.readLine();
-                }
-                if (!lFile_2.atEnd()) {
-                    // Both files must have the same hashes
-                    line_2 = lFile_2.readLine();
-                    QString linStr = QString::fromLocal8Bit(line);
-                    QString linStr_2 = QString::fromLocal8Bit(line_2);
-                    if (linStr != linStr_2) {
-                        error->newErr(tr("Join Files: Files with different hash types cannot be joined."));
-                        error->checkForErrors();
-                        sFile.close();
-                        lFile_2.close();
-                        lFile.close();
-                        return;
-                    }
-
-                }
-                // Just in case:
-                line = lFile.readLine();
-                line_2 = lFile_2.readLine();
-                if ((line.at(0) == '%') or (line_2.at(0) == '%')) {
-                    error->newErr(tr("Join Files: The input files have an unexpected format."));
-                    error->checkForErrors();
-                    sFile.close();
-                    lFile_2.close();
-                    lFile.close();
-                    return;
-                }
-                sFile.write("## Joined two files:\n");
-                bool run = true;
-                while ((line.at(0) == '#') and (run == true)) {
-                    QString linStr = QString::fromLocal8Bit(line);
-                    if (linStr != "## \n") {
-                        sFile.write(line);
-                    }
-                    if (!lFile.atEnd()) {
-                        line = lFile.readLine();
-                    } else {
-                        run = false;
-                    }
-                }
-                run = true;
-                while ((line_2.at(0) == '#') and (run == true)) {
-                    sFile.write(line_2);
-                    if (!lFile_2.atEnd()) {
-                        line_2 = lFile_2.readLine();
-                    } else {
-                        run = false;
-                    }
-                }
-
-                sFile.write(line);
-                while (!lFile.atEnd()) {
-                    sFile.write(lFile.readLine());
-                }
-
-                sFile.write(line_2);
-                while (!lFile_2.atEnd()) {
-                    sFile.write(lFile_2.readLine());
-                }
-
-                sFile.close();
-            }
-            lFile_2.close();
-        }
-        lFile.close();
+    CollectionReader input;
+    CollectionReader input_2;
+    CollectionWriter output;
+    input.open(ui->lineEditLoadFile->text());
+    input_2.open(ui->lineEditLoadFile_2->text());
+    if (input.errorText().isEmpty() && input_2.errorText().isEmpty() && input.columnLine() != input_2.columnLine()) {
+        error->report(tr("Join Files: Files with different hash types cannot be joined."));
+        return;
     }
+    output.open(ui->lineEditSaveFile->text(), input);
+
+    // First the comments of both files
+    output.writeLine("## Joined two files:");
+    bool hasLine = input.readLine();
+    while ((hasLine == true) and (input.isComment() == true)) {
+        if (input.line() != "## ") {
+            output.writeLine(input.line());
+        }
+        hasLine = input.readLine();
+    }
+    bool hasLine_2 = input_2.readLine();
+    while ((hasLine_2 == true) and (input_2.isComment() == true)) {
+        output.writeLine(input_2.line());
+        hasLine_2 = input_2.readLine();
+    }
+
+    // Then all entries
+    while (hasLine == true) {
+        output.writeLine(input.line());
+        hasLine = input.readLine();
+    }
+    while (hasLine_2 == true) {
+        output.writeLine(input_2.line());
+        hasLine_2 = input_2.readLine();
+    }
+
+    if (input_2.errorText().isEmpty() == false) {
+        error->report(tr("Join Files: ") + input_2.errorText());
+        return;
+    }
+
+    if (output.finish(input) == false) {
+        error->report(tr("Join Files: ") + output.errorText());
+        return;
+    }
+    QSettings settings("A. Untergasser", "Filecalibur");
+    settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());
-    return;
 }

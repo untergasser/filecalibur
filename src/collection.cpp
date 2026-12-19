@@ -1,0 +1,328 @@
+/****************************************************************************
+**
+**  (c) Copyright 2014 by Dr. Andreas Untergasser
+**      All rights reserved.
+**
+**  This file is part of Filecalibur.
+**
+**  Filecalibur is free software: you can redistribute it and/or modify
+**  it under the terms of the GNU General Public License as published by
+**  the Free Software Foundation, either version 3 of the License, or
+**  (at your option) any later version.
+**
+**  Filecalibur is distributed in the hope that it will be useful,
+**  but WITHOUT ANY WARRANTY; without even the implied warranty of
+**  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**  GNU General Public License for more details.
+**
+**  You should have received a copy of the GNU General Public License
+**  along with Filecalibur.  If not, see <http://www.gnu.org/licenses/>.
+**
+****************************************************************************/
+
+#include "collection.h"
+
+#include <QFileInfo>
+
+static bool isNumber(QByteArray value)
+{
+    for (char sign : value) {
+        if ((sign < '0') or (sign > '9')) {
+            return false;
+        }
+    }
+    return value.isEmpty() == false;
+}
+
+static bool isHash(QByteArray type, QByteArray value)
+{
+    int length = 0;
+    if (type == "md5") {
+        length = 32;
+    } else if (type == "sha1") {
+        length = 40;
+    } else if (type == "sha256") {
+        length = 64;
+    } else if (type == "tiger") {
+        length = 48;
+    } else if (type == "whirlpool") {
+        length = 128;
+    }
+
+    if (value.isEmpty() == true) {
+        return false;
+    }
+    if ((length != 0) and (value.size() != length)) {
+        return false;
+    }
+    for (char sign : value) {
+        bool isDigit = (sign >= '0') and (sign <= '9');
+        bool isLetter = ((sign >= 'a') and (sign <= 'f')) or ((sign >= 'A') and (sign <= 'F'));
+        if ((isDigit == false) and (isLetter == false)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+CollectionReader::CollectionReader()
+{
+    windowsLineEnds = false;
+    lineNumber = 0;
+    entrySize = 0;
+}
+
+bool CollectionReader::fail(QString text)
+{
+    problem = text;
+    file.close();
+    return false;
+}
+
+bool CollectionReader::open(QString fileName)
+{
+    file.setFileName(fileName);
+    if (file.open(QIODevice::ReadOnly) == false) {
+        return fail(tr("Error opening file: %1 (%2)").arg(fileName, file.errorString()));
+    }
+
+    if (readRawLine() == true) {
+        // The first line shows how all lines end, a \r can also be part of a file name
+        if (current.endsWith("\r") == true) {
+            windowsLineEnds = true;
+            current.chop(1);
+        }
+        title = current;
+    }
+    if (title.startsWith("%%%% HASHDEEP-") == false) {
+        return fail(tr("This is not a hashdeep list: %1").arg(fileName));
+    }
+
+    if (readRawLine() == true) {
+        columnNames = current;
+    }
+    columns = columnNames.mid(5).split(',');
+    if ((columnNames.startsWith("%%%% size,") == false) or (columns.size() < 3) or (columns.last() != "filename")) {
+        return fail(tr("This is not a hashdeep list: %1").arg(fileName));
+    }
+    return true;
+}
+
+bool CollectionReader::readRawLine()
+{
+    if ((file.isOpen() == false) or (file.atEnd() == true)) {
+        file.close();
+        return false;
+    }
+    current = file.readLine();
+    lineNumber++;
+    if (file.error() != QFileDevice::NoError) {
+        return fail(tr("Error reading file: %1 (%2)").arg(file.fileName(), file.errorString()));
+    }
+    if (current.endsWith("\n") == false) {
+        return fail(tr("The last line is incomplete, the list may be cut off: %1").arg(file.fileName()));
+    }
+    current.chop(1);
+    if ((windowsLineEnds == true) and (current.endsWith("\r") == true)) {
+        current.chop(1);
+    }
+    return true;
+}
+
+bool CollectionReader::readLine()
+{
+    if ((problem.isEmpty() == false) or (readRawLine() == false)) {
+        return false;
+    }
+    if (isComment() == true) {
+        return true;
+    }
+    if (checkEntry() == false) {
+        return fail(tr("Line %1 is damaged or belongs to a file name with a line break: %2")
+                    .arg(QString::number(lineNumber), file.fileName()));
+    }
+    return true;
+}
+
+bool CollectionReader::checkEntry()
+{
+    fields.clear();
+    int start = 0;
+    // The file name is the last column and can contain commas itself
+    for (int i = 1; i < columns.size(); i++) {
+        int comma = current.indexOf(',', start);
+        if (comma < 0) {
+            return false;
+        }
+        fields << current.mid(start, comma - start);
+        start = comma + 1;
+    }
+    entryPath = current.mid(start);
+
+    bool isInRange = false;
+    entrySize = fields.first().toLongLong(&isInRange);
+    if ((isNumber(fields.first()) == false) or (isInRange == false)) {
+        return false;
+    }
+    // No file name contains a zero byte, it would cut off the name
+    if ((entryPath.isEmpty() == true) or (entryPath.contains('\0') == true)) {
+        return false;
+    }
+    for (int i = 1; i < fields.size(); i++) {
+        if (isHash(columns.at(i), fields.at(i)) == false) {
+            return false;
+        }
+    }
+    return true;
+}
+
+QString CollectionReader::errorText() const
+{
+    return problem;
+}
+
+QByteArray CollectionReader::titleLine() const
+{
+    return title;
+}
+
+QByteArray CollectionReader::columnLine() const
+{
+    return columnNames;
+}
+
+bool CollectionReader::hasHash(QString type) const
+{
+    return columns.indexOf(type.toLatin1()) > 0;
+}
+
+QByteArray CollectionReader::line() const
+{
+    return current;
+}
+
+bool CollectionReader::isComment() const
+{
+    return current.startsWith("#");
+}
+
+qint64 CollectionReader::fileSize() const
+{
+    return entrySize;
+}
+
+QByteArray CollectionReader::hash(QString type) const
+{
+    return fields.value(columns.indexOf(type.toLatin1())).toLower();
+}
+
+QByteArray CollectionReader::path() const
+{
+    return entryPath;
+}
+
+QByteArray CollectionReader::beforePath() const
+{
+    return current.left(current.size() - entryPath.size());
+}
+
+bool CollectionWriter::open(QString fileName, const CollectionReader &input)
+{
+    file.setFileName(fileName);
+    if (file.open(QIODevice::WriteOnly | QIODevice::Text) == false) {
+        problem = tr("Error opening file for writing: %1 (%2)").arg(fileName, file.errorString());
+        return false;
+    }
+    writeLine(input.titleLine());
+    writeLine(input.columnLine());
+    return true;
+}
+
+void CollectionWriter::writeLine(QByteArray line)
+{
+    if (problem.isEmpty() == true) {
+        // Errors are remembered by the file and reported in finish()
+        file.write(line + "\n");
+    }
+}
+
+bool CollectionWriter::finish(const CollectionReader &input)
+{
+    if (input.errorText().isEmpty() == false) {
+        problem = input.errorText();
+    }
+    if ((problem.isEmpty() == true) and (file.commit() == false)) {
+        problem = tr("Error writing file, the result was not saved: %1 (%2)").arg(file.fileName(), file.errorString());
+    }
+    return problem.isEmpty();
+}
+
+QString CollectionWriter::errorText() const
+{
+    return problem;
+}
+
+static bool isUtf8(QByteArray bytes)
+{
+    return QString::fromUtf8(bytes).toUtf8() == bytes;
+}
+
+QString collectionText(QByteArray bytes)
+{
+    // Hashdeep writes UTF-8 on all systems, only other or older lists can differ
+    if (isUtf8(bytes) == true) {
+        return QString::fromUtf8(bytes);
+    }
+    return QString::fromLocal8Bit(bytes);
+}
+
+QByteArray collectionBytes(QString text, QByteArray example)
+{
+    if (isUtf8(example) == true) {
+        return text.toUtf8();
+    }
+    return text.toLocal8Bit();
+}
+
+bool isBelowPath(QByteArray path, QByteArray folder)
+{
+    if (path.startsWith(folder) == false) {
+        return false;
+    }
+    if ((folder.endsWith("/") == true) or (folder.endsWith("\\") == true)) {
+        return true;
+    }
+    if (path.size() == folder.size()) {
+        return true;
+    }
+    char next = path.at(folder.size());
+    return (next == '/') or (next == '\\');
+}
+
+static bool isWindowsPath(QByteArray path)
+{
+    if (path.startsWith("\\\\") == true) {
+        return true;
+    }
+    return (path.size() > 1) and (path.at(1) == ':');
+}
+
+QByteArray comparablePath(QByteArray path)
+{
+    if (isWindowsPath(path) == true) {
+        return path.toLower().replace('\\', '/');
+    }
+    return path;
+}
+
+bool isFullPath(QByteArray path)
+{
+    return (path.startsWith("/") == true) or (isWindowsPath(path) == true);
+}
+
+bool isSameFile(QString first, QString second)
+{
+    QString realFirst = QFileInfo(first).canonicalFilePath();
+    QString realSecond = QFileInfo(second).canonicalFilePath();
+    return (realFirst.isEmpty() == false) and (realFirst == realSecond);
+}

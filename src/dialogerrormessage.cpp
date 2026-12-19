@@ -28,6 +28,7 @@ DialogErrorMessage::DialogErrorMessage(QWidget *parent) :
     ui(new Ui::DialogErrorMessage)
 {
     ui->setupUi(this);
+    shownErrors = 0;
 }
 
 DialogErrorMessage::~DialogErrorMessage()
@@ -61,18 +62,35 @@ void DialogErrorMessage::addLast(int err)
 void DialogErrorMessage::checkForErrors()
 {
     if (error.size() != 0) {
-        ui->plainTextEdit->clear();
+        // An open window keeps its messages, a closed one starts empty
+        if (this->isVisible() == false) {
+            ui->plainTextEdit->clear();
+            shownErrors = 0;
+        }
         for (int i = 0; i < error.size(); ++i) {
             QString ErrText;
             QString number;
             ErrText = "Error ";
-            number.setNum(i + 1);
+            number.setNum(shownErrors + i + 1);
             ErrText.append(number);
             ErrText.append(":\n");
-            ErrText.append(error.at(i).toLocal8Bit().constData());
+            ErrText.append(error.at(i));
             ErrText.append("\n");
             ui->plainTextEdit->appendPlainText(ErrText);
         }
+        shownErrors += error.size();
+        error.clear();
         this->show();
     }
+}
+
+void DialogErrorMessage::report(QString err)
+{
+    newErr(err);
+    checkForErrors();
+}
+
+void DialogErrorMessage::reportEmptyField()
+{
+    report(tr("Nothing was done, because a required field is empty."));
 }

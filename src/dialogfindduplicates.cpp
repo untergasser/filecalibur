@@ -22,6 +22,10 @@
 
 #include "dialogfindduplicates.h"
 #include "ui_dialogfindduplicates.h"
+#include "dialoghelper.h"
+#include "collection.h"
+
+#include <QSet>
 
 DialogFindDuplicates::DialogFindDuplicates(QWidget *parent) :
     QDialog(parent),
@@ -50,8 +54,7 @@ void DialogFindDuplicates::setLoadFile(QString suggestion)
 void DialogFindDuplicates::on_pushButtonLoadFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -59,8 +62,7 @@ void DialogFindDuplicates::on_pushButtonLoadFile_clicked()
 void DialogFindDuplicates::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -68,13 +70,9 @@ void DialogFindDuplicates::on_pushButtonSaveFile_clicked()
 void DialogFindDuplicates::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() || ui->lineEditSaveFile->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
-
-    QHash<QString, int> hash;
-    int comma = 0;
-    bool run = true;
-    bool skipFirst = false;
 
     QString hashToUse = "XXX";
     if (ui->radioMD5->isChecked()) {
@@ -92,149 +90,59 @@ void DialogFindDuplicates::on_buttonBox_accepted()
     if (ui->radioWHIRLPOOL->isChecked()) {
         hashToUse = "whirlpool";
     }
-    if (ui->checkSkipFirst->isChecked()) {
-        skipFirst = true;
-    }
 
-    QFile hashFile(ui->lineEditLoadFile->text());
-    if (!hashFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Find Duplicates: Error opening file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-        error->checkForErrors();
+    bool skipFirst = ui->checkSkipFirst->isChecked();
+
+    // Find the hashes that belong to more than one file. The same path twice
+    // is the same file and no duplicate, its only copy must never be listed.
+    QHash<QByteArray, QByteArray> firstPaths;
+    QSet<QByteArray> duplicates;
+    CollectionReader counter;
+    counter.open(ui->lineEditLoadFile->text());
+    if (counter.errorText().isEmpty() && counter.hasHash(hashToUse) == false) {
+        error->report(tr("Find Duplicates: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
         return;
-    } else {
-        if (!hashFile.atEnd()) {
-            hashFile.readLine();
+    }
+    while (counter.readLine() == true) {
+        if (counter.isComment() == true) {
+            continue;
         }
-        if (!hashFile.atEnd()) {
-            QByteArray line = hashFile.readLine();
-            QString linStr = QString::fromLocal8Bit(line);
-            if (linStr.contains(hashToUse) == false) {
-                error->newErr(tr("Find Duplicates: Selected HASH does not exist in file: "));
-                error->addLast(ui->lineEditLoadFile->text());
-                hashFile.close();
-                error->checkForErrors();
-                return;
-            }
-            QString Result;
-            // Find which column contains our hash
-            int pos = 0;
-            for (int i = 1;((i < 10) and (run == true)); i++){
-                pos = linStr.indexOf(",", pos + 1);
-                Result = linStr.right(linStr.length() - pos - 1);
-                if (Result.startsWith(hashToUse) == true ) {
-                    comma = i;
-                    run = false;
-                }
-            }
+        QByteArray hash = counter.hash(hashToUse);
+        QByteArray path = comparablePath(counter.path());
+        if (firstPaths.contains(hash) == false) {
+            firstPaths.insert(hash, path);
+        } else if (firstPaths.value(hash) != path) {
+            duplicates.insert(hash);
         }
-        // Read the file into the hash table
-        while (!hashFile.atEnd()) {
-            QByteArray line = hashFile.readLine();
-            if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                continue;
-            }
-            QString linStr = QString::fromLocal8Bit(line);
-
-            int leftPos = 0;
-            int rightPos = 0;
-            int pos = 0;
-            for (int i = 0; i <= comma; i++){
-                pos = linStr.indexOf(",", pos + 1);
-                if (i == (comma-1)) {
-                    leftPos = pos;
-                }
-                if (i == comma) {
-                    rightPos = pos;
-                }
-            }
-            // Now add the selected hash value to the hash table and count how often it occurs
-            QString keyVal = linStr.mid(leftPos + 1, rightPos - leftPos - 1);
-            if(skipFirst == false) {
-                hash.insert(keyVal, 1 + hash[keyVal]);
-            } else {
-                hash.insert(keyVal, 1);
-            }
-        }
-        hashFile.close();
     }
 
     // Now we really process the file
-    QFile lFile(ui->lineEditLoadFile->text());
-    QFile sFile(ui->lineEditSaveFile->text());
-    if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Find Duplicates: Error opening INPUT file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-    } else {
-        if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Find Duplicates: Error opening OUTPUT file: "));
-            error->addLast(ui->lineEditSaveFile->text());
-        } else {
-            QSettings settings("A. Untergasser", "Filecalibur");
-            settings.setValue("dataPlace", ui->lineEditSaveFile->text());
+    CollectionReader input;
+    CollectionWriter output;
+    input.open(ui->lineEditLoadFile->text());
+    output.open(ui->lineEditSaveFile->text(), input);
 
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                sFile.write(line);
-            }
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                sFile.write(line);
-                QString linStr = QString::fromLocal8Bit(line);
-                if (linStr.contains(hashToUse) == false) {
-                    error->newErr(tr("Find Duplicates: Selected HASH does not exist in INPUT file: "));
-                    error->addLast(ui->lineEditLoadFile->text());
-                    sFile.close();
-                    lFile.close();
-                    error->checkForErrors();
-                    return;
-                }
-                QString Result;
-                // Find which column contains our hash
-                int pos = 0;
-                for (int i = 1;((i < 10) and (run == true)); i++){
-                    pos = linStr.indexOf(",", pos + 1);
-                    Result = linStr.right(linStr.length() - pos - 1);
-                    if (Result.startsWith(hashToUse) == true ) {
-                        comma = i;
-                        run = false;
-                    }
-                }
-            }
-            // Compare the content
-            int result;
-            while (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                    sFile.write(line);
-                    continue;
-                }
-                QString linStr = QString::fromLocal8Bit(line);
-
-                int leftPos = 0;
-                int rightPos = 0;
-                int pos = 0;
-                for (int i = 0; i <= comma; i++){
-                    pos = linStr.indexOf(",", pos + 1);
-                    if (i == (comma-1)) {
-                        leftPos = pos;
-                    }
-                    if (i == comma) {
-                        rightPos = pos;
-                    }
-                }
-                // Now write the selected line to the output file
-                result = hash[linStr.mid(leftPos + 1, rightPos - leftPos -1)];
-                if (result > 1) {
-                    sFile.write(line);
-                }
-                hash[linStr.mid(leftPos + 1, rightPos - leftPos -1)] = result + 1;
-            }
-            sFile.close();
+    while (input.readLine() == true) {
+        if (input.isComment() == true) {
+            output.writeLine(input.line());
+            continue;
         }
-        lFile.close();
+        QByteArray hash = input.hash(hashToUse);
+        if (duplicates.contains(hash) == false) {
+            continue;
+        }
+        if ((skipFirst == true) and (firstPaths.value(hash) == comparablePath(input.path()))) {
+            continue;
+        }
+        output.writeLine(input.line());
     }
+
+    if (output.finish(input) == false) {
+        error->report(tr("Find Duplicates: ") + output.errorText());
+        return;
+    }
+    QSettings settings("A. Untergasser", "Filecalibur");
+    settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());
-    return;
 }

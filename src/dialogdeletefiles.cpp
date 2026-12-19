@@ -22,6 +22,54 @@
 
 #include "dialogdeletefiles.h"
 #include "ui_dialogdeletefiles.h"
+#include "dialoghelper.h"
+
+#include "collection.h"
+
+#include <QDir>
+#include <QFileInfo>
+
+static QString withSlash(QString path)
+{
+    if (path.endsWith("/") == false) {
+        path.append("/");
+    }
+    return path;
+}
+
+static QString comparable(QString path)
+{
+    // On a Mac the same umlaut can be stored in two ways
+    path = path.normalized(QString::NormalizationForm_C);
+#ifdef Q_OS_WIN
+    path = path.toLower();
+#endif
+    return path;
+}
+
+// For the folder "foo" this is false for "foobar", for "foo/.." and for everything behind a link in "foo".
+// A file behind a link can be somewhere else, or be the only copy of a file that is listed without the link.
+static bool isInFolder(QString fileName, QString folder)
+{
+    QString cleanFolder = withSlash(QDir::cleanPath(folder));
+    QString cleanFile = QDir::cleanPath(fileName);
+    if (cleanFile.startsWith(cleanFolder) == false) {
+        return false;
+    }
+
+    QString realPlace = QFileInfo(fileName).dir().canonicalPath();
+    if (realPlace.isEmpty() == true) {
+        // The place does not exist, deleting will report it
+        return true;
+    }
+    QString realFolder = QDir(folder).canonicalPath();
+    if (realFolder.isEmpty() == true) {
+        return false;
+    }
+    QString wayToFile = QFileInfo(cleanFile.mid(cleanFolder.size())).path();
+    QString expectedPlace = QDir::cleanPath(withSlash(realFolder) + wayToFile);
+    return comparable(realPlace) == comparable(expectedPlace);
+}
 
 DialogDeleteFiles::DialogDeleteFiles(QWidget *parent) :
     QDialog(parent),
@@ -48,8 +96,7 @@ void DialogDeleteFiles::setLoadFile(QString suggestion)
 void DialogDeleteFiles::on_pushButtonLoadFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -57,8 +104,7 @@ void DialogDeleteFiles::on_pushButtonLoadFile_clicked()
 void DialogDeleteFiles::on_pushButtonDir_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditPath->setText(
-                QFileDialog::getExistingDirectory
+    setChosen(ui->lineEditPath, QFileDialog::getExistingDirectory
                     (this, tr("Select Directory"),
                      settings.value("workPlace").toString(), QFileDialog::ShowDirsOnly));
 }
@@ -66,8 +112,7 @@ void DialogDeleteFiles::on_pushButtonDir_clicked()
 void DialogDeleteFiles::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -75,86 +120,93 @@ void DialogDeleteFiles::on_pushButtonSaveFile_clicked()
 void DialogDeleteFiles::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() || ui->lineEditPath->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
 
-    int toPathCols = 0;
-    bool saveLog = false;
-
-    QFile lFile(ui->lineEditLoadFile->text());
-    QFile sFile(ui->lineEditSaveFile->text());
+    QString listName = ui->lineEditLoadFile->text();
+    QString folder = ui->lineEditPath->text();
+    QString logName = ui->lineEditSaveFile->text();
+    bool saveLog = (logName.isEmpty() == false);
 
     QSettings settings("A. Untergasser", "Filecalibur");
-    settings.setValue("workPlace", ui->lineEditPath->text());
+    settings.setValue("workPlace", folder);
 
-    if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Delete Files: Error opening INPUT file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-    } else {
-        if (ui->lineEditSaveFile->text().isEmpty() == false) {
-            if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-                error->newErr(tr("Delete Files: Error opening OUTPUT file: "));
-                error->addLast(ui->lineEditSaveFile->text());
-            } else {
-                settings.setValue("dataPlace", ui->lineEditSaveFile->text());
-                saveLog = true;
+    // Nothing is deleted before the whole list was read without an error
+    CollectionReader input;
+    input.open(listName);
+    QList<ListedFile> files;
+    while (input.readLine() == true) {
+        if (input.isComment() == true) {
+            continue;
+        }
+        ListedFile listed;
+        listed.path = collectionText(input.path());
+        listed.size = input.fileSize();
+        files << listed;
+    }
+    if (input.errorText().isEmpty() == false) {
+        error->report(tr("Delete Files: ") + input.errorText());
+        return;
+    }
+    if (QDir::isAbsolutePath(folder) == false) {
+        error->report(tr("Delete Files: The folder must be given as a full path: ") + folder);
+        return;
+    }
+
+    QFile log(logName);
+    if (saveLog == true) {
+        if (isSameFile(logName, listName) == true) {
+            error->report(tr("Delete Files: The log file and the list are the same file."));
+            return;
+        }
+        if (log.open(QIODevice::WriteOnly | QIODevice::Text) == false) {
+            error->report(tr("Delete Files: Nothing was deleted, error opening log file: ") + logName);
+            return;
+        }
+        settings.setValue("dataPlace", logName);
+    }
+
+    for (int i = 0; i < files.size(); ++i) {
+        const ListedFile &listed = files.at(i);
+        QString problem = whyNotDelete(listed, folder);
+        if (problem.isEmpty() == true) {
+            QFile fileToDel(listed.path);
+            if (fileToDel.remove() == false) {
+                problem = tr("Delete Files: Error deleting file: ") + listed.path + " (" + fileToDel.errorString() + ")";
             }
         }
-        if (!lFile.atEnd()) {
-            lFile.readLine();
-        }
-        if (!lFile.atEnd()) {
-            QByteArray line = lFile.readLine();
-            toPathCols = line.count(",") + 1;
-        }
-        while (!lFile.atEnd()) {
-            QByteArray line = lFile.readLine();
-            if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                continue;
-            }
-            QString linStr = QString::fromLocal8Bit(line);
-            QString authDir = ui->lineEditPath->text();
-            QString fileName = "";
-            int pos = 0;
-            for (int i = 1; i < toPathCols; i++){
-                pos = linStr.indexOf(",", pos + 1);
-            }
-            pos++;
-
-            fileName.append(linStr.right((linStr.length() - pos)));
-
-            if (fileName.startsWith(authDir) == false) {
-                error->newErr(tr("Delete Files: file outside authorized folder: "));
-                error->addLast(fileName);
-                continue;
-            }
-
-            QString trimFileName = fileName.trimmed();
-
-            QFile fileToDel(trimFileName.toLocal8Bit());
-
-            if (fileToDel.remove() == true) {
-                if (saveLog == true) {
-                    fileName.prepend("Deleted - ");
-                    sFile.write(fileName.toLocal8Bit());
-                }
-            } else {
-                if (saveLog == true) {
-                    error->newErr(tr("Delete Files: Error deleting file: "));
-                    error->addLast(fileName);
-                    error->addLast(fileToDel.errorString());
-
-                    fileName.prepend("Error Deleting - ");
-                    sFile.write(fileName.toLocal8Bit());
-                }
-            }
+        QString logLine = "Deleted - ";
+        if (problem.isEmpty() == false) {
+            error->newErr(problem);
+            logLine = "Error Deleting - ";
         }
         if (saveLog == true) {
-            sFile.close();
+            logLine.append(listed.path + "\n");
+            log.write(logLine.toUtf8());
+            if (log.flush() == false) {
+                error->newErr(tr("Delete Files: Stopped, error writing log file: ") + logName);
+                break;
+            }
         }
-        lFile.close();
     }
     error->checkForErrors();
-    return;
 }
 
+// Returns an empty text if the file is in the folder and has the size from the list
+QString DialogDeleteFiles::whyNotDelete(const ListedFile &listed, QString folder)
+{
+    if (isInFolder(listed.path, folder) == false) {
+        return tr("Delete Files: Not deleted, the file is outside the authorized folder or behind a link: ") + listed.path;
+    }
+
+    QFileInfo info(listed.path);
+    if ((info.exists() == false) and (info.isSymLink() == false)) {
+        // Deleting will report it
+        return "";
+    }
+    if (info.size() != listed.size) {
+        return tr("Delete Files: Not deleted, the file size differs from the list: ") + listed.path;
+    }
+    return "";
+}

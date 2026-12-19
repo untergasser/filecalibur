@@ -42,10 +42,13 @@ public:
     void addLast(QString err);
     void addLast(int err);
     void checkForErrors();
+    void report(QString err);
+    void reportEmptyField();
 
 private:
     Ui::DialogErrorMessage *ui;
     QStringList error;
+    int shownErrors;
 };
 
 #endif // DIALOGERRORMESSAGE_H

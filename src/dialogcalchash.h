@@ -27,6 +27,8 @@
 #include <QFileDialog>
 #include <QSettings>
 
+#include "dialogerrormessage.h"
+
 namespace Ui {
 class DialogCalcHash;
 }
@@ -39,6 +41,8 @@ public:
     explicit DialogCalcHash(QWidget *parent = 0);
     ~DialogCalcHash();
 
+    void setErrDB(DialogErrorMessage *err);
+
 signals:
     void runHashDeep(QStringList com, QString saFi);
     
@@ -48,6 +52,8 @@ private slots:
     void on_buttonBox_accepted();
 
 private:
+    DialogErrorMessage *error;
+
     Ui::DialogCalcHash *ui;
 };
 

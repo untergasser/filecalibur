@@ -22,6 +22,59 @@
 
 #include "dialogrsync.h"
 #include "ui_dialogrsync.h"
+#include "dialoghelper.h"
+
+#include <QDir>
+#include <QMessageBox>
+#include <QSet>
+
+static QString realFolder(QString folder)
+{
+    QString real = QDir(folder).canonicalPath();
+    if (real.isEmpty() == true) {
+        real = QDir::cleanPath(QDir(folder).absolutePath());
+    }
+#ifdef Q_OS_WIN
+    real = real.toLower();
+#endif
+    if (real.endsWith("/") == false) {
+        real.append("/");
+    }
+    return real;
+}
+
+static bool isEmptyFolder(QString folder)
+{
+    QDir dir(folder);
+    if (dir.exists() == false) {
+        return false;
+    }
+    return dir.entryList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot).isEmpty();
+}
+
+// The entries that a sync with deleting would remove from a target that was probably chosen by
+// mistake, like the directory above: it has nothing in common with the source, or contains a
+// directory with the name of the source. Empty if the target looks right.
+static QStringList suspiciousEntries(QString source, QString target)
+{
+    QDir::Filters all = QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
+    QStringList sourceList = QDir(source).entryList(all);
+    QSet<QString> sourceNames(sourceList.begin(), sourceList.end());
+    QStringList targetNames = QDir(target).entryList(all);
+
+    QStringList absent;
+    for (const QString &name : targetNames) {
+        if (sourceNames.contains(name) == false) {
+            absent << name;
+        }
+    }
+    bool nothingInCommon = (absent.size() == targetNames.size());
+    bool containsSource = absent.contains(QDir(source).dirName());
+    if ((nothingInCommon == false) and (containsSource == false)) {
+        absent.clear();
+    }
+    return absent;
+}
 
 DialogRsync::DialogRsync(QWidget *parent) :
     QDialog(parent),
@@ -42,15 +95,13 @@ void DialogRsync::setErrDB(DialogErrorMessage *err)
 
 void DialogRsync::on_pushButtonDirSource_clicked()
 {
-    ui->lineEditPathSource->setText(
-                QFileDialog::getExistingDirectory
+    setChosen(ui->lineEditPathSource, QFileDialog::getExistingDirectory
                     (this, tr("Select Source Directory"), ".", QFileDialog::ShowDirsOnly));
 }
 
 void DialogRsync::on_pushButtonDirTarget_clicked()
 {
-    ui->lineEditPathTarget->setText(
-                QFileDialog::getExistingDirectory
+    setChosen(ui->lineEditPathTarget, QFileDialog::getExistingDirectory
                     (this, tr("Select Target Directory"), ".", QFileDialog::ShowDirsOnly));
 }
 
@@ -58,28 +109,40 @@ void DialogRsync::on_pushButtonDirTarget_clicked()
 void DialogRsync::on_buttonBox_accepted()
 {
     if (ui->lineEditPathSource->text().isEmpty() || ui->lineEditPathTarget->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
 
     QStringList command;
-    QString source;
-    QString target;
-    QString source_out;
-    QString target_out;
+    QString source = ui->lineEditPathSource->text();
+    QString target = ui->lineEditPathTarget->text();
 
-    bool err = false;
+    QString realSource = realFolder(source);
+    QString realTarget = realFolder(target);
+    if ((realSource.startsWith(realTarget) == true) or (realTarget.startsWith(realSource) == true)) {
+        error->report(tr("Sync: Source and target are the same directory or one is inside the other."));
+        return;
+    }
+    if ((ui->checkDelete->isChecked() == true) and (isEmptyFolder(source) == true)) {
+        error->report(tr("Sync: The source directory is empty. Deleting absent files would empty the target as well."));
+        return;
+    }
 
-    if (ui->lineEditPathSource->text() == "") {
-        err = true;
+    if ((ui->checkDelete->isChecked() == true) and (QDir(source).exists() == true)) {
+        QStringList absent = suspiciousEntries(source, target);
+        if (absent.isEmpty() == false) {
+            QString names = absent.mid(0, 10).join("\n");
+            if (absent.size() > 10) {
+                names.append("\n...");
+            }
+            QString question = tr("These entries of the target are absent in the source and will be deleted:\n\n%1\n\nIs this the right target directory?").arg(names);
+            QMessageBox::StandardButton answer = QMessageBox::question(this, tr("Sync Directories"), question,
+                                                                       QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+            if (answer != QMessageBox::Yes) {
+                return;
+            }
+        }
     }
-    if (ui->lineEditPathTarget->text() == "") {
-        err = true;
-    }
-    if (ui->lineEditPathTarget->text() == ui->lineEditPathSource->text()) {
-        err = true;
-    }
-    source = ui->lineEditPathSource->text();
-    target = ui->lineEditPathTarget->text();
 
 #ifdef Q_OS_WIN
     command << source;
@@ -98,15 +161,17 @@ void DialogRsync::on_buttonBox_accepted()
     if (ui->checkDelete->isChecked() == true) {
         command << "--delete";
     }
+    if (source.endsWith("/") == false) {
+        // With the slash the content is copied into the target as robocopy does, not the directory itself
+        source.append("/");
+    }
     command << source;
     command << target;
 #endif
 
-    if (err == false) {
-        DialogRunRsync *runRsync = new DialogRunRsync();
-        runRsync->setErrDB(error);
-        runRsync->setCommand(command);
-        runRsync->show();
-        runRsync->runRsync();
-    }
+    DialogRunRsync *runRsync = new DialogRunRsync();
+    runRsync->setErrDB(error);
+    runRsync->setCommand(command);
+    runRsync->show();
+    runRsync->runRsync();
 }

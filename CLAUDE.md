@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Most important concept
+
+hashdeep writes a list of the files in a folder with their hashes. Filecalibur works only with these lists: it compares them by hash and writes the result to a new list. Only the Dangerous Tools change real files. In the end files are deleted based on these lists, so no step may lose an entry, change one unnoticed or work wrongly. This comes before speed and convenience.
+
+- Read lists only with `CollectionReader` and write them only with `CollectionWriter` (`src/collection.h`). The reader refuses a damaged list as a whole, the writer replaces a file only when everything is complete.
+- In doubt stop with a message and write no result. Never skip, repair or guess an entry, and never show an old file as the new result.
+- A file may be in a list only once, otherwise it looks like a duplicate of itself and its only copy gets deleted. That is why links are not hashed and the same path twice is no duplicate.
+- Real files are changed only in `DialogDeleteFiles`, `DialogDelEmptyDir` and `DialogRunRsync`. A file is deleted only if it really is inside the chosen folder (`isInFolder()`), not behind a link, and still has the size from the list (`whyNotDelete()`). Its content is not hashed again, on purpose.
+- Check every change to lists or deleting with dummy files: output over the input, damaged lists, a full disk, links, unusual names.
+
 ## Overview
 
 Filecalibur is a Qt 6 Widgets program in C++ that compares, cleans up and syncs folders by file hashes. It does not hash files itself: `hashdeep` writes a list of files with their hashes (a "collection"), and most menu entries turn one collection file into another. The README is the user manual. The main target is Windows; it also builds on Linux and Mac.
@@ -16,7 +26,7 @@ qmake6 ../src/Filecalibur.pro && make -j4
 ```
 
 - Without a display, start it with `QT_QPA_PLATFORM=offscreen`. For test runs set `XDG_CONFIG_HOME` to a temporary folder, otherwise they change the user's settings in `~/.config/A. Untergasser/`.
-- On Linux, enter program names without a path in the settings dialog (`hashdeep`, `meld`), because it turns every `/` into `\`.
+- On Linux, enter `hashdeep` and `meld` in the settings dialog at the first start, its defaults are Windows paths.
 - Translations: run `/usr/lib/qt6/bin/lupdate -no-recursive src -ts src/spreadsheet_de.ts`, translate the new texts in that file, then run `/usr/lib/qt6/bin/lrelease src/spreadsheet_de.ts`. The build does not generate the `.qm` file; it is checked in.
 - Windows installer: `makensis Filecalibur.nsi`. `QTPATH` and `BUILDPATH` at the top must point to the installed Qt and to Qt Creator's release build. hashdeep and the WinMerge setup belong in `progs/` (see the Readme files there).
 - Mac release: `Howto_Release_Mac.txt`.
@@ -35,9 +45,10 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 ## Architecture
 
 - Each `MainWindow` shows one collection. Its `on_action…_triggered()` slots create a dialog, pass it the error dialog (`setErrDB`) and the current file (`setLoadFile`), and show it.
-- The dialogs do the work themselves in `on_buttonBox_accepted()`: read the input file line by line, write the output file, emit `openResults(file)`. `MainWindow::updateTable(QString)` then shows the result, in a new `MainWindow` if the current one already has a table.
+- The dialogs do the work themselves in `on_buttonBox_accepted()`: read the input with `CollectionReader`, write the output with `CollectionWriter`, and only after success emit `openResults(file)`. `MainWindow::updateTable(QString)` then shows the result, in a new `MainWindow` if the current one already has a table.
 - A new operation needs a dialog (`.cpp`, `.h`, `.ui`), its three entries in `Filecalibur.pro`, an action in `mainwindow.ui` and a slot in `MainWindow`.
-- Errors are collected in `DialogErrorMessage` with `newErr()` and `addLast()`. Nothing is shown until `checkForErrors()` is called.
+- Errors are collected in `DialogErrorMessage` with `newErr()` and `addLast()`. Nothing is shown until `checkForErrors()` is called; `report()` does both.
+- hashdeep writes to `MainWindow`, which saves the list as `<name>.part` and renames it only when it is complete, because hashdeep reports success even if the disk was full.
 - External programs run through `QProcess`: hashdeep in `MainWindow::run_hashdeep()`, the diff tool in `DialogDiffTool`, the folder sync in `DialogRsync` and `DialogRunRsync`. The sync uses `robocopy` on Windows and `rsync` elsewhere, with different arguments.
 - Program paths and the last used folders are stored with `QSettings("A. Untergasser", "Filecalibur")`.
 
@@ -51,17 +62,17 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 ```
 
 - Line 2 names the columns. The hashes in it differ between files, so look up the hash column in each file.
-- The filename is the last column and may contain commas. Find it by counting the commas in line 2, not by splitting the row.
+- The filename is the last column and may contain commas. hashdeep writes it in UTF-8, also on Windows.
 - Operations copy the first two lines and the `##` lines into the output, so every result is a valid collection again.
-- There is no shared parser. The same code is repeated in the dialogs, in `MainWindow::readFileToMem()` and in `FileDataModel::data()`, so a change to the format handling has to be made in all of them.
-- `dialogpositivehashing.cpp` and `dialognegativehashing.cpp` are identical except for names and one comparison. Change them together.
+- `dialogpositivehashing.cpp` and `dialognegativehashing.cpp` are identical except for names, one comparison and the warning about files that are in both lists. Change them together.
 
 ## Rules
 
 - All text files are ASCII or UTF-8 and have LF line endings (set in `.gitattributes`).
 - Slots are connected by object name (`on_<object>_<signal>`) or with `SIGNAL()`/`SLOT()` strings. A wrong name still compiles and only fails at runtime.
-- "Delete Files from List" may only delete files inside the folder the user entered. Keep that check in front of every deletion.
+- "Delete Files from List" deletes every path of the list. Several files with the same content in it are the normal case, because this is how duplicates are removed. It does not ask about them and does not check the copy that stays.
+- "Sync Directories" makes the content of the target directory look like the content of the source directory, on all systems and whatever their names are. That is why `rsync` gets the source with a slash at the end.
 - `robocopy` exit codes below 8 mean success, so a non-zero code is not always an error.
 - The version number is set in `src/mainwindow.cpp` (`programVersion`) and in `Filecalibur.nsi` (`VERSION`).
-- The user manual exists three times: `README.md`, `src/files/manual_en.htm` and `src/files/manual_de.htm`. When it is changed on request, change all three. Only the README has the install sections.
+- The user manual exists three times: `README.md`, `src/files/manual_en.htm` and `src/files/manual_de.htm`. When it is changed on request, change all three. Only the README has the main concept and the install sections.
 - `Filecalibur.nsi` lists every file separately for install and uninstall. A new file needs both entries.

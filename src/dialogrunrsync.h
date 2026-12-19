@@ -43,24 +43,30 @@ public:
     void setCommand(QStringList com);
     void setErrDB(DialogErrorMessage *err);
     void runRsync();
+    void reject();
 
 public slots:
     void killRsync();
     void rsyncUpdateText();
     void rsyncUpdateError();
     void rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus);
-    void rsyncError(QProcess::ProcessError error);
+    void rsyncError(QProcess::ProcessError err);
 
 private:    
+    void showErrors();
+
     DialogErrorMessage *error;
 
     Ui::DialogRunRsync *ui;
     QStringList command;
 
+    QString rsync_binPath;
     bool rsync_running;
+    bool rsync_killed;
     QProcess rsync_bin;
     QByteArray rsync_data;
     QString ErrorMessage;
+    QStringList skippedLinks;
 
 };
 

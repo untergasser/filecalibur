@@ -52,6 +52,13 @@ private slots:
     void on_buttonBox_accepted();
 
 private:
+    struct ListedFile {
+        QString path;
+        qint64 size;
+    };
+
+    QString whyNotDelete(const ListedFile &listed, QString folder);
+
     DialogErrorMessage *error;
 
     Ui::DialogDeleteFiles *ui;

@@ -28,10 +28,12 @@ FileDataModel::FileDataModel(QObject *parent) : QAbstractTableModel(parent)
 
 void FileDataModel::setup(const int cols, const QStringList head, QStringList *data_in)
 {
+    beginResetModel();
     columns = cols;
     headers = head;
     data_link = data_in;
     rows = data_link->count();
+    endResetModel();
 }
 
 int FileDataModel::rowCount(const QModelIndex &parent) const

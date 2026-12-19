@@ -22,6 +22,7 @@
 
 #include "dialogdelemptydir.h"
 #include "ui_dialogdelemptydir.h"
+#include "dialoghelper.h"
 
 DialogDelEmptyDir::DialogDelEmptyDir(QWidget *parent) :
     QDialog(parent),
@@ -43,8 +44,7 @@ void DialogDelEmptyDir::setErrDB(DialogErrorMessage *err)
 void DialogDelEmptyDir::on_pushButtonDir_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditPath->setText(
-                QFileDialog::getExistingDirectory
+    setChosen(ui->lineEditPath, QFileDialog::getExistingDirectory
                     (this, tr("Select Directory"),
                      settings.value("workPlace").toString(), QFileDialog::ShowDirsOnly));
 }
@@ -52,8 +52,7 @@ void DialogDelEmptyDir::on_pushButtonDir_clicked()
 void DialogDelEmptyDir::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -61,74 +60,87 @@ void DialogDelEmptyDir::on_pushButtonSaveFile_clicked()
 void DialogDelEmptyDir::on_buttonBox_accepted()
 {
     if (ui->lineEditPath->text().isEmpty()) {
+        error->reportEmptyField();
         return;
     }
 
-    QFile sFile(ui->lineEditSaveFile->text());
-    bool saveLog = false;
+    QString folder = ui->lineEditPath->text();
+    QString logName = ui->lineEditSaveFile->text();
+    bool saveLog = (logName.isEmpty() == false);
 
     QSettings settings("A. Untergasser", "Filecalibur");
-    settings.setValue("workPlace", ui->lineEditPath->text());
+    settings.setValue("workPlace", folder);
 
-    if (ui->lineEditSaveFile->text().isEmpty() == false) {
-        if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Delete Empty Dirs: Error opening OUTPUT file: "));
-            error->addLast(ui->lineEditSaveFile->text());
-        } else {
-            settings.setValue("dataPlace", ui->lineEditSaveFile->text());
-            saveLog = true;
+    if ((QDir::isAbsolutePath(folder) == false) or (QDir(folder).exists() == false)) {
+        error->report(tr("Delete Empty Dirs: The folder must exist and be given as a full path: ") + folder);
+        return;
+    }
+
+    QFile log(logName);
+    if (saveLog == true) {
+        if (log.open(QIODevice::WriteOnly | QIODevice::Text) == false) {
+            error->report(tr("Delete Empty Dirs: Nothing was deleted, error opening log file: ") + logName);
+            return;
         }
+        settings.setValue("dataPlace", logName);
     }
 
     // Now we walk through the directories
-    traverseDirs(ui->lineEditPath->text());
+    traverseDirs(folder, true);
 
     if (saveLog == true) {
         QString strOut = logData.join("\n");
-        sFile.write(strOut.toLocal8Bit());
-        sFile.close();
+        log.write(strOut.toUtf8());
+        if (log.flush() == false) {
+            error->newErr(tr("Delete Empty Dirs: Error writing log file: ") + logName);
+        }
+        log.close();
     }
     error->checkForErrors();
-    return;
 }
 
-void DialogDelEmptyDir::traverseDirs(QString dirCurr)
+// Returns true if the directory was deleted, in a simulation if it would be deleted
+bool DialogDelEmptyDir::traverseDirs(QString dirCurr, bool isChosenDir)
 {
+    if (QFileInfo(dirCurr).isReadable() == false) {
+        error->newErr(tr("Delete Empty Dirs: The directory cannot be read: ") + dirCurr);
+        return false;
+    }
+
     QDir current(dirCurr);
     current.setSorting(QDir::Name);
-    current.setFilter(QDir::Dirs | QDir::NoDotAndDotDot);
+    current.setFilter(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot);
 
-    // First take care of the subdirectories
-    QFileInfoList dirOnly = current.entryInfoList();
-    for (int i = 0; i < dirOnly.size(); ++i) {
-        QFileInfo fileInfo = dirOnly.at(i);
-        traverseDirs(fileInfo.absoluteFilePath());
-    }
-
-    // Then take care of the folders
-    current.setFilter(QDir::Dirs | QDir::Files | QDir::Hidden | QDir::System | QDir::NoSymLinks | QDir::NoDotAndDotDot);
-    QFileInfoList completeDir = current.entryInfoList();
-    if (completeDir.size() == 0) {
-        QString message;
-
-        if (ui->checkBoxSimulate->isChecked() == false) {
-            if (current.rmdir(dirCurr) == true) {
-                message = "Deleted - ";
-                message.append(dirCurr);
-                logData << message;
-            } else {
-                message = "Error Deleting - ";
-                message.append(dirCurr);
-                logData << message;
-                message.prepend("Delete Empty Dirs: ");
-                error->newErr(message);
-            }
-        } else {
-            message = "Would Delete - ";
-            message.append(dirCurr);
-            logData << message;
+    // First take care of the subdirectories. Links lead out of the chosen directory
+    // and hidden directories belong to programs, both count as content.
+    bool isEmpty = true;
+    QFileInfoList content = current.entryInfoList();
+    for (int i = 0; i < content.size(); ++i) {
+        QFileInfo fileInfo = content.at(i);
+        bool isLink = (fileInfo.isSymLink() == true) or (fileInfo.isJunction() == true);
+        if ((fileInfo.isDir() == false) or (isLink == true) or (fileInfo.isHidden() == true)) {
+            isEmpty = false;
+            continue;
+        }
+        if (traverseDirs(fileInfo.absoluteFilePath(), false) == false) {
+            isEmpty = false;
         }
     }
+
+    // Then take care of the directory itself
+    if ((isEmpty == false) or (isChosenDir == true)) {
+        return false;
+    }
+    if (ui->checkBoxSimulate->isChecked() == true) {
+        logData << "Would Delete - " + dirCurr;
+        return true;
+    }
+    // Only works on empty directories
+    if (current.rmdir(dirCurr) == false) {
+        logData << "Error Deleting - " + dirCurr;
+        error->newErr(tr("Delete Empty Dirs: Error deleting directory: ") + dirCurr);
+        return false;
+    }
+    logData << "Deleted - " + dirCurr;
+    return true;
 }
-
-

@@ -46,10 +46,6 @@ public:
     void setLoadFile(QString suggestion);
     void setErrDB(DialogErrorMessage *err);
 
-public slots:
-    void diffUpdateError();
-    void diffError(QProcess::ProcessError err);
-
 private slots:
     void on_pushButtonLoadFile_clicked();
     void on_pushButtonLoadFile_2_clicked();
@@ -57,9 +53,6 @@ private slots:
 
 private:
     DialogErrorMessage *error;
-
-    QStringList command;
-    QProcess diff_bin;
 
     Ui::DialogDiffTool *ui;
 };

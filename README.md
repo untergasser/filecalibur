@@ -1,6 +1,31 @@
 Filecalibur
 -----------
 
+Main Concept
+------------
+1. hashDeep reads a folder and writes a list of all files 
+   with their size, hashes and path.
+2. Filecalibur works only with these lists. It compares, 
+   filters, joins and changes them and writes the result to a 
+   new list. Your files are not touched.
+3. Only the Dangerous Tools change real files: They delete the 
+   files of a list, remove empty folders and sync folders.
+
+In the end, files may be deleted based on these lists. So the 
+most important rule is: No step may lose an entry or work 
+wrongly. If anything is unclear, Filecalibur stops with a 
+message instead of guessing:
+
+- A damaged or incomplete list is refused as a whole, and a 
+  result is only saved if it is complete.
+- Links are not followed, so every file is listed only once.
+- A file is only deleted if it is inside the chosen folder and 
+  still has the size from the list.
+
+The lists show the folders at the time of hashing. If files 
+were changed, moved or deleted since then, make new lists 
+before you delete anything.
+
 Install on Windows
 ------------------
 Filecalibur needs Windows 10 (version 1809) or newer.

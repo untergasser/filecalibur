@@ -22,6 +22,7 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "collection.h"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -32,11 +33,14 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->setupUi(this);
 
     hashdeep_saveFile  = "";
+    hashdeep_killed    = false;
+    hashdeep_writeError = false;
     table_used         = false;
 
     error = new DialogErrorMessage(this);
 
     connect(&hashdeep_bin, SIGNAL(readyReadStandardError()), this, SLOT(hashDeepUpdateError()));
+    connect(&hashdeep_bin, SIGNAL(readyReadStandardOutput()), this, SLOT(hashDeepUpdateList()));
     connect(&hashdeep_bin, SIGNAL(finished(int,QProcess::ExitStatus)), this, SLOT(hashDeepFinished(int,QProcess::ExitStatus)));
     connect(&hashdeep_bin, SIGNAL(errorOccurred(QProcess::ProcessError)), this, SLOT(hashDeepError(QProcess::ProcessError)));
 
@@ -62,46 +66,133 @@ void MainWindow::on_actionSettings_triggered()
 
 void MainWindow::run_hashdeep(QStringList command, QString saFi)
 {
-    hashdeep_saveFile = saFi;
+    if (hashdeep_bin.state() != QProcess::NotRunning) {
+        error->report(tr("HashDeep is still running in this window, the new run was not started."));
+        return;
+    }
+
+    // hashdeep_saveFile stays the file shown in this window
+    hashdeep_resultFile = saFi;
+    hashdeep_killed = false;
+    hashdeep_writeError = false;
+
+    // An incomplete list looks like a complete one, so it gets its name only at the end.
+    // Hashdeep does not notice a full disk, therefore the list is written here.
+    hashdeep_partFile.setFileName(hashdeep_resultFile + ".part");
+    if (hashdeep_partFile.open(QIODevice::WriteOnly) == false) {
+        error->report(tr("Error opening file for writing: ") + hashdeep_partFile.fileName() + " (" + hashdeep_partFile.errorString() + ")");
+        return;
+    }
+
     QSettings settings("A. Untergasser", "Filecalibur");
     QString hashDeep_binPath = settings.value("hashdeep").toString();
 
-    hashdeep_bin.setStandardOutputFile(hashdeep_saveFile, QIODevice::Truncate);
-    hashdeep_bin.start(hashDeep_binPath, command);
-    hashdeep_bin.closeWriteChannel();
-
+    // Needed before the start, which can already report an error
     hashRun = new DialogRunHashDeep(this);
     hashRun->show();
+
+    hashdeep_bin.start(hashDeep_binPath, command);
+    hashdeep_bin.closeWriteChannel();
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    if (hashdeep_bin.state() != QProcess::NotRunning) {
+        error->report(tr("HashDeep is still running in this window. Wait until it is finished or stop it."));
+        event->ignore();
+        return;
+    }
+    event->accept();
 }
 
 void MainWindow::killHashDeep()
 {
+    hashdeep_killed = true;
     hashdeep_bin.kill();
 }
 
 void MainWindow::hashDeepUpdateError()
 {
     QByteArray newData = hashdeep_bin.readAllStandardError();
-    error->newErr(tr("HashDeep reported an error: "));
+    error->newErr(tr("HashDeep reported an error, files can be missing in the list: "));
     error->addLast(QString::fromLocal8Bit(newData));
 }
 
 void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
-    if (exitStatus == QProcess::CrashExit) {
-        error->newErr(tr("HashDeep crashed"));
-    } else if (exitCode != 0) {
-        error->newErr(tr("HashDeep terminated unexpectedly"));
-    }
+    hashDeepUpdateList();
+    hashdeep_partFile.close();
     hashRun->reject();
-    updateTable();
+
+    QString problem;
+    if (hashdeep_writeError == true) {
+        problem = tr("Error writing the list: ") + hashdeep_partFile.errorString();
+    } else if (hashdeep_killed == true) {
+        problem = tr("HashDeep was stopped.");
+    } else if (exitStatus == QProcess::CrashExit) {
+        problem = tr("HashDeep crashed.");
+    } else if (exitCode != 0) {
+        problem = tr("HashDeep terminated unexpectedly.");
+    } else {
+        problem = finishHashList();
+    }
+
+    if (problem.isEmpty() == true) {
+        updateTable(hashdeep_resultFile);
+    } else {
+        error->newErr(problem);
+        error->addLast(tr(" The list must not be used, it is saved as: ") + hashdeep_partFile.fileName());
+    }
     error->checkForErrors();
+}
+
+void MainWindow::hashDeepUpdateList()
+{
+    QByteArray newData = hashdeep_bin.readAllStandardOutput();
+    if ((hashdeep_writeError == true) or (newData.isEmpty() == true)) {
+        return;
+    }
+    if ((hashdeep_partFile.write(newData) != newData.size()) or (hashdeep_partFile.flush() == false)) {
+        hashdeep_writeError = true;
+        hashdeep_bin.kill();
+    }
+}
+
+// Checks the list and saves it with its name, returns an empty text if all went well
+QString MainWindow::finishHashList()
+{
+    QString partName = QFileInfo(hashdeep_partFile).fileName();
+    QString resultName = QFileInfo(hashdeep_resultFile).fileName();
+
+    CollectionReader list;
+    CollectionWriter output;
+    list.open(hashdeep_partFile.fileName());
+    output.open(hashdeep_resultFile, list);
+    while (list.readLine() == true) {
+        // In the hashed folder the list would contain itself, with the hash of an unfinished file
+        QString path = collectionText(list.path());
+        bool isListItself = false;
+        if ((list.isComment() == false) and (path.endsWith(partName) || path.endsWith(resultName))) {
+            isListItself = isSameFile(path, hashdeep_partFile.fileName()) || isSameFile(path, hashdeep_resultFile);
+        }
+        if (isListItself == false) {
+            output.writeLine(list.line());
+        }
+    }
+    if (output.finish(list) == false) {
+        return output.errorText();
+    }
+    hashdeep_partFile.remove();
+    return "";
 }
 
 void MainWindow::hashDeepError(QProcess::ProcessError err)
 {
     if(err == QProcess::FailedToStart) {
-        error->newErr(tr("HashDeep binary not found"));
+        hashdeep_partFile.close();
+        hashdeep_partFile.remove();
+        hashRun->reject();
+        error->report(tr("HashDeep could not be started: ") + hashdeep_bin.program() + " (" + hashdeep_bin.errorString() + ")");
     }
 }
 
@@ -137,38 +228,31 @@ void MainWindow::readFileToMem(QString fileSt)
     }
     hashdeep_saveFile = fileSt;
     table_cols = 0;
-    QString lineString;
     QString topText;
     QString title;
-    QFile file(hashdeep_saveFile);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Error opening results file: "));
-        error->addLast(hashdeep_saveFile);
-    } else {
-        if (!file.atEnd()) {
-            QByteArray line = file.readLine();
-            topText.append(QString::fromLocal8Bit(line));
-        }
-        if (!file.atEnd()) {
-            QByteArray line = file.readLine();
-            topText.append(QString::fromLocal8Bit(line));
-            table_cols = line.count(",") + 1;
-            line.remove(0,5);
-            lineString = QString::fromLocal8Bit(line);
-            table_headers = lineString.split(",");
-            table_headers.removeLast();
-            table_headers.prepend("filename");
-        }
-        while (!file.atEnd()) {
-            QByteArray line = file.readLine();
-
-            if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                topText.append(QString::fromLocal8Bit(line));
-                continue;
+    CollectionReader input;
+    if (input.open(hashdeep_saveFile) == true) {
+        topText.append(collectionText(input.titleLine()) + "\n");
+        topText.append(collectionText(input.columnLine()) + "\n");
+        table_headers = collectionText(input.columnLine().mid(5)).split(",");
+        table_cols = table_headers.size();
+        table_headers.removeLast();
+        table_headers.prepend("filename");
+        while (input.readLine() == true) {
+            if (input.isComment() == true) {
+                topText.append(collectionText(input.line()) + "\n");
+            } else {
+                table_content << collectionText(input.line());
             }
-            table_content << QString::fromLocal8Bit(line);
         }
-        file.close();
+    }
+    if (input.errorText().isEmpty() == false) {
+        // A damaged list is not shown, it would look complete
+        error->newErr(input.errorText());
+        table_content.clear();
+        table_headers.clear();
+        table_cols = 0;
+    } else {
         table_used = true;
         ui->plainTextEdit->appendPlainText(topText);
     }
@@ -191,18 +275,19 @@ void MainWindow::setFile(QString file_String)
 void MainWindow::on_actionOpen_triggered()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    hashdeep_saveFile = settings.value("dataPlace").toString();
+    QString openFile = settings.value("dataPlace").toString();
 
-    hashdeep_saveFile = QFileDialog::getOpenFileName(this, tr("Select a File"), hashdeep_saveFile, tr("Text Files (*.txt);;All Files (*.*)"));
-    if (hashdeep_saveFile.isEmpty() == false) {
-        settings.setValue("dataPlace", hashdeep_saveFile);
-        updateTable();
+    openFile = QFileDialog::getOpenFileName(this, tr("Select a File"), openFile, tr("Text Files (*.txt);;All Files (*.*)"));
+    if (openFile.isEmpty() == false) {
+        settings.setValue("dataPlace", openFile);
+        updateTable(openFile);
     }
 }
 
 void MainWindow::on_actionCalculate_Hashes_triggered()
 {
     hashIt = new DialogCalcHash(this);
+    hashIt->setErrDB(error);
     hashIt->show();
 }
 
@@ -384,11 +469,8 @@ void MainWindow::on_tableView_doubleClicked(const QModelIndex &index)
         return;
     }
     QString filePath = table_model.data(index, Qt::DisplayRole).toString();
-    filePath.chop(1);
     QFileInfo checkFile(filePath);
     if (checkFile.exists() && checkFile.isFile()) {
-        QString urlFile = "file:///";
-        urlFile.append(checkFile.canonicalFilePath());
-        QDesktopServices::openUrl(QUrl(urlFile, QUrl::TolerantMode));
+        QDesktopServices::openUrl(QUrl::fromLocalFile(checkFile.canonicalFilePath()));
     }
 }

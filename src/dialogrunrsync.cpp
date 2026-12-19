@@ -29,6 +29,7 @@ DialogRunRsync::DialogRunRsync(QWidget *parent) :
 {
     ui->setupUi(this);
     rsync_running = false;
+    rsync_killed = false;
     connect(&rsync_bin, SIGNAL(readyReadStandardOutput()), this, SLOT(rsyncUpdateText()));
     connect(&rsync_bin, SIGNAL(readyReadStandardError()), this, SLOT(rsyncUpdateError()));
     connect(&rsync_bin, SIGNAL(finished(int,QProcess::ExitStatus)), this, SLOT(rsyncFinished(int,QProcess::ExitStatus)));
@@ -54,11 +55,9 @@ void DialogRunRsync::setErrDB(DialogErrorMessage *err)
 void DialogRunRsync::runRsync()
 {
 #ifdef Q_OS_WIN
-    QString rsync_binPath = "robocopy";
-
-
+    rsync_binPath = "robocopy";
 #else
-    QString rsync_binPath = "rsync";
+    rsync_binPath = "rsync";
 #endif
 
     ui->plainTextEdit->appendPlainText("Command: ");
@@ -71,9 +70,18 @@ void DialogRunRsync::runRsync()
     rsync_bin.closeWriteChannel();
 }
 
+void DialogRunRsync::reject()
+{
+    // Only the button ends a running sync, not closing the window
+    if (rsync_running == false) {
+        QDialog::reject();
+    }
+}
+
 void DialogRunRsync::killRsync()
 {
     if (rsync_running == true){
+        rsync_killed = true;
         rsync_bin.kill();
     }
 }
@@ -88,25 +96,66 @@ void DialogRunRsync::rsyncUpdateText()
 {
     QByteArray newData = rsync_bin.readAllStandardOutput();
     ui->plainTextEdit->appendPlainText(QString::fromLocal8Bit(newData));
+
+    // Rsync only mentions skipped links here, a line can arrive in two parts
+    QByteArray skipped = "skipping non-regular file ";
+    rsync_data.append(newData);
+    QByteArrayList lines = rsync_data.split('\n');
+    rsync_data = lines.takeLast();
+    for (const QByteArray &line : lines) {
+        if (line.startsWith(skipped) == true) {
+            skippedLinks << QString::fromLocal8Bit(line.mid(skipped.size()));
+        }
+    }
 }
 
 void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
-    if (exitStatus == QProcess::CrashExit) {
-        ErrorMessage.append(tr("rsync crashed"));
-    } else if (exitCode != 0) {
-        ErrorMessage.append(tr("rsync terminated unexpectedly"));
+#ifdef Q_OS_WIN
+    // Robocopy reports success with the codes below 8
+    bool failed = (exitCode >= 8);
+#else
+    bool failed = (exitCode != 0);
+#endif
+
+    if (rsync_killed == true) {
+        // Stopped by the user, this is no error
+        ErrorMessage.clear();
+        skippedLinks.clear();
+    } else if (exitStatus == QProcess::CrashExit) {
+        ErrorMessage.append(tr("%1 crashed").arg(rsync_binPath));
+    } else if (failed == true) {
+        ErrorMessage.append(tr("%1 ended with error code %2, the target may be incomplete.").arg(rsync_binPath).arg(exitCode));
     }
     rsync_running = false;
     ui->pushButton->setText("Close Window");
-    error->checkForErrors();
+    showErrors();
 }
 
-void DialogRunRsync::rsyncError(QProcess::ProcessError error)
+void DialogRunRsync::rsyncError(QProcess::ProcessError err)
 {
-    if(error == QProcess::FailedToStart) {
-        ErrorMessage.append(tr("rsync binary not found"));
+    if(err == QProcess::FailedToStart) {
+        ErrorMessage.append(tr("%1 binary not found").arg(rsync_binPath));
         rsync_running = false;
         ui->pushButton->setText("Close Window");
+        showErrors();
     }
+}
+
+void DialogRunRsync::showErrors()
+{
+    if (ErrorMessage.isEmpty() == false) {
+        error->newErr(ErrorMessage);
+        ErrorMessage.clear();
+    }
+    if (skippedLinks.isEmpty() == false) {
+        QString names = skippedLinks.mid(0, 10).join("\n");
+        if (skippedLinks.size() > 10) {
+            names.append("\n...");
+        }
+        error->newErr(tr("Sync: %1 links or special files of the source were not copied:\n%2")
+                      .arg(QString::number(skippedLinks.size()), names));
+        skippedLinks.clear();
+    }
+    error->checkForErrors();
 }

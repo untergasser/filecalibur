@@ -22,6 +22,10 @@
 
 #include "dialognegativehashing.h"
 #include "ui_dialognegativehashing.h"
+#include "dialoghelper.h"
+#include "collection.h"
+
+#include <QSet>
 
 DialogNegativeHashing::DialogNegativeHashing(QWidget *parent) :
     QDialog(parent),
@@ -50,8 +54,7 @@ void DialogNegativeHashing::setLoadFile(QString suggestion)
 void DialogNegativeHashing::on_pushButtonLoadFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadFile->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadFile, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 }
@@ -59,8 +62,7 @@ void DialogNegativeHashing::on_pushButtonLoadFile_clicked()
 void DialogNegativeHashing::on_pushButtonLoadHash_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditLoadHash->setText(
-                QFileDialog::getOpenFileName
+    setChosen(ui->lineEditLoadHash, QFileDialog::getOpenFileName
                     (this, tr("Select a File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt);;All Files (*.*)")));
 
@@ -69,8 +71,7 @@ void DialogNegativeHashing::on_pushButtonLoadHash_clicked()
 void DialogNegativeHashing::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
-    ui->lineEditSaveFile->setText(
-                QFileDialog::getSaveFileName
+    setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
                     (this, tr("Select a new File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
@@ -79,13 +80,15 @@ void DialogNegativeHashing::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() ||
             ui->lineEditLoadHash->text().isEmpty() || ui->lineEditSaveFile->text().isEmpty()) {
+        error->reportEmptyField();
+        return;
+    }
+    if (isSameFile(ui->lineEditLoadFile->text(), ui->lineEditLoadHash->text()) == true) {
+        error->report(tr("Negative Hashing: INPUT file and HASH file are the same file."));
         return;
     }
 
-    QHash<QString, int> hash;
-    int comma = 0;
-    bool run = true;
-
+    QSet<QByteArray> hashes;
     QString hashToUse = "XXX";
     if (ui->radioMD5->isChecked()) {
         hashToUse = "md5";
@@ -103,139 +106,50 @@ void DialogNegativeHashing::on_buttonBox_accepted()
         hashToUse = "whirlpool";
     }
 
-    QFile hashFile(ui->lineEditLoadHash->text());
-    if (!hashFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Negative Hashing: Error opening HASH file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-        error->checkForErrors();
+    // Read the hashes of the library
+    CollectionReader library;
+    library.open(ui->lineEditLoadHash->text());
+    if (library.errorText().isEmpty() && library.hasHash(hashToUse) == false) {
+        error->report(tr("Negative Hashing: Selected HASH does not exist in HASH file: ") + ui->lineEditLoadHash->text());
         return;
-    } else {
-        if (!hashFile.atEnd()) {
-            hashFile.readLine();
+    }
+    while (library.readLine() == true) {
+        if (library.isComment() == true) {
+            continue;
         }
-        if (!hashFile.atEnd()) {
-            QByteArray line = hashFile.readLine();
-            QString linStr = QString::fromLocal8Bit(line);
-            if (linStr.contains(hashToUse) == false) {
-                error->newErr(tr("Negative Hashing: Selected HASH does not exist in HASH file: "));
-                error->addLast(ui->lineEditLoadFile->text());
-                hashFile.close();
-                error->checkForErrors();
-                return;
-            }
-            QString Result;
-            // Find which column contains our hash
-            int pos = 0;
-            for (int i = 1;((i < 10) and (run == true)); i++){
-                pos = linStr.indexOf(",", pos + 1);
-                Result = linStr.right(linStr.length() - pos - 1);
-                if (Result.startsWith(hashToUse) == true ) {
-                    comma = i;
-                    run = false;
-                }
-            }
-        }
-        // Read the file into the hash table
-        while (!hashFile.atEnd()) {
-            QByteArray line = hashFile.readLine();
-            if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                continue;
-            }
-            QString linStr = QString::fromLocal8Bit(line);
-
-            int leftPos = 0;
-            int rightPos = 0;
-            int pos = 0;
-            for (int i = 0; i <= comma; i++){
-                pos = linStr.indexOf(",", pos + 1);
-                if (i == (comma-1)) {
-                    leftPos = pos;
-                }
-                if (i == comma) {
-                    rightPos = pos;
-                }
-            }
-            // Now add the selected hash value to the hash table
-            hash.insert(linStr.mid(leftPos + 1, rightPos - leftPos -1), 1);
-        }
-        hashFile.close();
+        hashes.insert(library.hash(hashToUse));
+    }
+    if (library.errorText().isEmpty() == false) {
+        error->report(tr("Negative Hashing: ") + library.errorText());
+        return;
     }
 
     // Now we really process the file
-    QFile lFile(ui->lineEditLoadFile->text());
-    QFile sFile(ui->lineEditSaveFile->text());
-    if (!lFile.open(QIODevice::ReadOnly | QIODevice::Text)){
-        error->newErr(tr("Negative Hashing: Error opening INPUT file: "));
-        error->addLast(ui->lineEditLoadFile->text());
-    } else {
-        if (!sFile.open(QIODevice::WriteOnly | QIODevice::Text)){
-            error->newErr(tr("Negative Hashing: Error opening OUTPUT file: "));
-            error->addLast(ui->lineEditSaveFile->text());
-        } else {
-            QSettings settings("A. Untergasser", "Filecalibur");
-            settings.setValue("dataPlace", ui->lineEditSaveFile->text());
-
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                sFile.write(line);
-            }
-            if (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                sFile.write(line);
-                QString linStr = QString::fromLocal8Bit(line);
-                if (linStr.contains(hashToUse) == false) {
-                    error->newErr(tr("Negative Hashing: Selected HASH does not exist in INPUT file: "));
-                    error->addLast(ui->lineEditLoadFile->text());
-                    sFile.close();
-                    lFile.close();
-                    error->checkForErrors();
-                    return;
-                }
-                QString Result;
-                // Find which column contains our hash
-                int pos = 0;
-                for (int i = 1;((i < 10) and (run == true)); i++){
-                    pos = linStr.indexOf(",", pos + 1);
-                    Result = linStr.right(linStr.length() - pos - 1);
-                    if (Result.startsWith(hashToUse) == true ) {
-                        comma = i;
-                        run = false;
-                    }
-                }
-            }
-            // Compare the content
-            int result;
-            while (!lFile.atEnd()) {
-                QByteArray line = lFile.readLine();
-                if ((line.at(0) == '#') or (line.at(0) == '%')) {
-                    sFile.write(line);
-                    continue;
-                }
-                QString linStr = QString::fromLocal8Bit(line);
-
-                int leftPos = 0;
-                int rightPos = 0;
-                int pos = 0;
-                for (int i = 0; i <= comma; i++){
-                    pos = linStr.indexOf(",", pos + 1);
-                    if (i == (comma-1)) {
-                        leftPos = pos;
-                    }
-                    if (i == comma) {
-                        rightPos = pos;
-                    }
-                }
-                // Now write the selected line to the output file
-                result = hash[linStr.mid(leftPos + 1, rightPos - leftPos -1)];
-                if (result == 0) {
-                    sFile.write(line);
-                }
-            }
-            sFile.close();
-        }
-        lFile.close();
+    CollectionReader input;
+    CollectionWriter output;
+    input.open(ui->lineEditLoadFile->text());
+    if (input.errorText().isEmpty() && input.hasHash(hashToUse) == false) {
+        error->report(tr("Negative Hashing: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
+        return;
     }
+    output.open(ui->lineEditSaveFile->text(), input);
+
+    while (input.readLine() == true) {
+        if (input.isComment() == true) {
+            output.writeLine(input.line());
+            continue;
+        }
+        if (hashes.contains(input.hash(hashToUse)) == false) {
+            output.writeLine(input.line());
+        }
+    }
+
+    if (output.finish(input) == false) {
+        error->report(tr("Negative Hashing: ") + output.errorText());
+        return;
+    }
+    QSettings settings("A. Untergasser", "Filecalibur");
+    settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());
-    return;
 }

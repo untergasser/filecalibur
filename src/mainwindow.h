@@ -23,6 +23,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include <QCloseEvent>
 #include <QMainWindow>
 #include <QSettings>
 
@@ -67,6 +68,7 @@ public slots:
     void run_hashdeep(QStringList command, QString saFi);
     void killHashDeep();
     void hashDeepUpdateError();
+    void hashDeepUpdateList();
     void hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus);
     void hashDeepError(QProcess::ProcessError err);
     void updateTable(QString fileSt);
@@ -109,7 +111,12 @@ private slots:
 
     void on_actionFind_Long_Names_triggered();
 
+protected:
+    void closeEvent(QCloseEvent *event);
+
 private:
+    QString finishHashList();
+
     Ui::MainWindow *ui;
     DialogOptions *options;
     DialogErrorMessage *error;
@@ -128,6 +135,10 @@ private:
     DialogDelEmptyDir *delEmptyDir;
 
     QString  hashdeep_saveFile;
+    QString  hashdeep_resultFile;
+    QFile hashdeep_partFile;
+    bool hashdeep_killed;
+    bool hashdeep_writeError;
 
     QProcess hashdeep_bin;
     QByteArray hashdeep_data;

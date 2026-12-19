@@ -23,6 +23,8 @@ RESOURCES += resource.qrc
 
 SOURCES += main.cpp\
     mainwindow.cpp \
+    collection.cpp \
+    dialoghelper.cpp \
     dialogcalchash.cpp \
     dialogerrormessage.cpp \
     filedatamodel.cpp \
@@ -45,6 +47,8 @@ SOURCES += main.cpp\
     dialogfindlongname.cpp
 
 HEADERS  += mainwindow.h \
+    collection.h \
+    dialoghelper.h \
     dialogcalchash.h \
     dialogerrormessage.h \
     filedatamodel.h \

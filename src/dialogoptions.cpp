@@ -22,6 +22,9 @@
 
 #include "dialogoptions.h"
 #include "ui_dialogoptions.h"
+#include "dialoghelper.h"
+
+#include <QDir>
 
 DialogOptions::DialogOptions(QWidget *parent) :
     QDialog(parent),
@@ -54,8 +57,7 @@ void DialogOptions::on_pushButtonHashdeep_clicked()
     QString hashprog = QFileDialog::getOpenFileName
                     (this, tr("Select an Executable"),
                      ui->lineEditHashdeep->text(), tr("Executables (*.exe);;All Files (*.*)"));
-    hashprog.replace(QString("/"),QString("\\"));
-    ui->lineEditHashdeep->setText(hashprog);
+    setChosen(ui->lineEditHashdeep, QDir::toNativeSeparators(hashprog));
 }
 
 void DialogOptions::on_pushButtonDiff_clicked()
@@ -63,8 +65,7 @@ void DialogOptions::on_pushButtonDiff_clicked()
     QString diffprog = QFileDialog::getOpenFileName
                     (this, tr("Select an Executable"),
                      ui->lineEditDiff->text(), tr("Executables (*.exe);;All Files (*.*)"));
-    diffprog.replace(QString("/"),QString("\\"));
-    ui->lineEditDiff->setText(diffprog);
+    setChosen(ui->lineEditDiff, QDir::toNativeSeparators(diffprog));
 }
 
 void DialogOptions::on_buttonBox_accepted()
@@ -72,11 +73,11 @@ void DialogOptions::on_buttonBox_accepted()
     QSettings settings("A. Untergasser", "Filecalibur");
 
     QString hashprog = ui->lineEditHashdeep->text();
-    hashprog.replace(QString("/"),QString("\\"));
+    hashprog = QDir::toNativeSeparators(hashprog);
     settings.setValue("hashdeep", hashprog);
 
     QString diffprog = ui->lineEditDiff->text();
-    diffprog.replace(QString("/"),QString("\\"));
+    diffprog = QDir::toNativeSeparators(diffprog);
     settings.setValue("diff", diffprog);
 }
 
