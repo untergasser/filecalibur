@@ -76,11 +76,55 @@ static QStringList suspiciousEntries(QString source, QString target)
     return absent;
 }
 
+// The entries of comboOutput in their order
+enum OutputLevel {
+    SummaryOnly = 0,
+    ChangedFiles = 1,
+    AllFiles = 2
+};
+
+// How much robocopy or rsync report, never what they copy or delete
+static QStringList outputOptions(int level, bool percent)
+{
+    QStringList options;
+#ifdef Q_OS_WIN
+    if (level == SummaryOnly) {
+        options << "/NFL";
+        options << "/NDL";
+    } else if (level == AllFiles) {
+        options << "/V";
+    } else {
+        // New and deleted directories are still listed
+        options << "/NDL";
+        options << "/FP";
+    }
+    if ((level == SummaryOnly) or (percent == false)) {
+        options << "/NP";
+    }
+#else
+    if (level == SummaryOnly) {
+        options << "--stats";
+    } else if (level == AllFiles) {
+        options << "-vv";
+    } else {
+        options << "-v";
+    }
+    if ((level != SummaryOnly) and (percent == true)) {
+        options << "--progress";
+    }
+#endif
+    return options;
+}
+
 DialogRsync::DialogRsync(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogRsync)
 {
     ui->setupUi(this);
+
+    QSettings settings("A. Untergasser", "Filecalibur");
+    ui->comboOutput->setCurrentIndex(settings.value("syncOutput", ChangedFiles).toInt());
+    ui->checkPercent->setChecked(settings.value("syncPercent", false).toBool());
 }
 
 DialogRsync::~DialogRsync()
@@ -105,6 +149,10 @@ void DialogRsync::on_pushButtonDirTarget_clicked()
                     (this, tr("Select Target Directory"), ".", QFileDialog::ShowDirsOnly));
 }
 
+void DialogRsync::on_comboOutput_currentIndexChanged(int index)
+{
+    ui->checkPercent->setEnabled(index != SummaryOnly);
+}
 
 void DialogRsync::on_buttonBox_accepted()
 {
@@ -144,9 +192,18 @@ void DialogRsync::on_buttonBox_accepted()
         }
     }
 
+    QSettings settings("A. Untergasser", "Filecalibur");
+    settings.setValue("syncOutput", ui->comboOutput->currentIndex());
+    settings.setValue("syncPercent", ui->checkPercent->isChecked());
+
+    // The command is also shown for use in scripts, they start in other directories
+    source = QDir::current().absoluteFilePath(source);
+    target = QDir::current().absoluteFilePath(target);
+
 #ifdef Q_OS_WIN
-    command << source;
-    command << target;
+    // Robocopy takes a network path with slashes for an option
+    command << QDir::toNativeSeparators(QDir::cleanPath(source));
+    command << QDir::toNativeSeparators(QDir::cleanPath(target));
     command << "/E";
     if (ui->checkDelete->isChecked() == true) {
         command << "/PURGE";
@@ -155,9 +212,10 @@ void DialogRsync::on_buttonBox_accepted()
     command << "/DCOPY:DAT";
     command << "/R:3";
     command << "/W:3";
-    command << "/V";
+    command << outputOptions(ui->comboOutput->currentIndex(), ui->checkPercent->isChecked());
 #else
-    command << "-rtv";
+    command << "-rt";
+    command << outputOptions(ui->comboOutput->currentIndex(), ui->checkPercent->isChecked());
     if (ui->checkDelete->isChecked() == true) {
         command << "--delete";
     }

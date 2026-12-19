@@ -23,11 +23,40 @@
 #include "dialogrunrsync.h"
 #include "ui_dialogrunrsync.h"
 
+// The argument as it has to be written in a script
+static QString quoted(QString argument)
+{
+#ifdef Q_OS_WIN
+    QString harmless = "-_./:\\";
+#else
+    QString harmless = "-_./:";
+#endif
+    bool needsQuotes = false;
+    for (const QChar &letter : argument) {
+        if ((letter.isLetterOrNumber() == false) and (harmless.contains(letter) == false)) {
+            needsQuotes = true;
+        }
+    }
+    if (needsQuotes == false) {
+        return argument;
+    }
+#ifdef Q_OS_WIN
+    // Only a drive like D:\ ends with a backslash, and it needs no quotes. Before
+    // or behind the closing quote the backslash would change the command.
+    return "\"" + argument + "\"";
+#else
+    return "'" + argument.replace("'", "'\\''") + "'";
+#endif
+}
+
 DialogRunRsync::DialogRunRsync(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogRunRsync)
 {
     ui->setupUi(this);
+#ifndef Q_OS_WIN
+    ui->labelBatchInfo->hide();
+#endif
     rsync_running = false;
     rsync_killed = false;
     connect(&rsync_bin, SIGNAL(readyReadStandardOutput()), this, SLOT(rsyncUpdateText()));
@@ -60,10 +89,13 @@ void DialogRunRsync::runRsync()
     rsync_binPath = "rsync";
 #endif
 
-    ui->plainTextEdit->appendPlainText("Command: ");
-    ui->plainTextEdit->appendPlainText(rsync_binPath);
-    ui->plainTextEdit->appendPlainText(" ");
-    ui->plainTextEdit->appendPlainText(command.join(" "));
+    QStringList words;
+    words << rsync_binPath;
+    for (const QString &argument : command) {
+        words << quoted(argument);
+    }
+    ui->lineEditCommand->setText(words.join(" "));
+    ui->lineEditCommand->setCursorPosition(0);
 
     rsync_running = true;
     rsync_bin.start(rsync_binPath, command);

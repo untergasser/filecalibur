@@ -497,7 +497,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="49"/>
-        <location filename="dialogfindduplicates.ui" line="145"/>
+        <location filename="dialogfindduplicates.ui" line="125"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
@@ -528,11 +528,6 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="113"/>
-        <source>Skip first Duplicate in Output File</source>
-        <translation>Erstes Duplikat in der Output-Datei auslassen</translation>
-    </message>
-    <message>
-        <location filename="dialogfindduplicates.ui" line="133"/>
         <source>Save Hash Information in Output File:</source>
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
@@ -557,12 +552,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="141"/>
+        <location filename="dialogfindduplicates.cpp" line="136"/>
         <source>Find Duplicates: </source>
         <translation>Finde Duplikate: </translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="103"/>
+        <location filename="dialogfindduplicates.cpp" line="101"/>
         <source>Find Duplicates: Selected HASH does not exist in INPUT file: </source>
         <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
@@ -1131,7 +1126,7 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <name>DialogRsync</name>
     <message>
         <location filename="dialogrsync.ui" line="14"/>
-        <location filename="dialogrsync.cpp" line="139"/>
+        <location filename="dialogrsync.cpp" line="187"/>
         <source>Sync Directories</source>
         <translation>Synchronisiere Ordner</translation>
     </message>
@@ -1162,27 +1157,52 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
         <translation>Lösche Dateien in ZIEL, die in QUELLE fehlen</translation>
     </message>
     <message>
-        <location filename="dialogrsync.cpp" line="99"/>
+        <location filename="dialogrsync.ui" line="114"/>
+        <source>Show during sync:</source>
+        <translation>Beim Synchronisieren anzeigen:</translation>
+    </message>
+    <message>
+        <location filename="dialogrsync.ui" line="125"/>
+        <source>Summary only</source>
+        <translation>Nur Zusammenfassung</translation>
+    </message>
+    <message>
+        <location filename="dialogrsync.ui" line="130"/>
+        <source>Changed files</source>
+        <translation>Geänderte Dateien</translation>
+    </message>
+    <message>
+        <location filename="dialogrsync.ui" line="135"/>
+        <source>All files</source>
+        <translation>Alle Dateien</translation>
+    </message>
+    <message>
+        <location filename="dialogrsync.ui" line="143"/>
+        <source>Progress in percent</source>
+        <translation>Fortschritt in Prozent</translation>
+    </message>
+    <message>
+        <location filename="dialogrsync.cpp" line="143"/>
         <source>Select Source Directory</source>
         <translation>Wähle QUELL-Ordner</translation>
     </message>
     <message>
-        <location filename="dialogrsync.cpp" line="105"/>
+        <location filename="dialogrsync.cpp" line="149"/>
         <source>Select Target Directory</source>
         <translation>Wähle ZIEL-Ordner</translation>
     </message>
     <message>
-        <location filename="dialogrsync.cpp" line="123"/>
+        <location filename="dialogrsync.cpp" line="171"/>
         <source>Sync: Source and target are the same directory or one is inside the other.</source>
         <translation>Synchronisieren: Quelle und Ziel sind derselbe Ordner oder liegen ineinander.</translation>
     </message>
     <message>
-        <location filename="dialogrsync.cpp" line="127"/>
+        <location filename="dialogrsync.cpp" line="175"/>
         <source>Sync: The source directory is empty. Deleting absent files would empty the target as well.</source>
         <translation>Synchronisieren: Der QUELL-Ordner ist leer. Beim Löschen fehlender Dateien würde auch der ZIEL-Ordner geleert.</translation>
     </message>
     <message>
-        <location filename="dialogrsync.cpp" line="138"/>
+        <location filename="dialogrsync.cpp" line="186"/>
         <source>These entries of the target are absent in the source and will be deleted:
 
 %1
@@ -1229,27 +1249,37 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
         <translation>Synchronisation läuft...</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.ui" line="31"/>
+        <location filename="dialogrunrsync.ui" line="20"/>
+        <source>Command:</source>
+        <translation>Befehl:</translation>
+    </message>
+    <message>
+        <location filename="dialogrunrsync.ui" line="34"/>
+        <source>In a .bat file you have to double a % in a directory name. With umlauts the file has to start with chcp 65001 if it is saved as UTF-8.</source>
+        <translation>In einer .bat-Datei musst du ein % im Ordnernamen verdoppeln. Bei Umlauten gehört chcp 65001 an den Anfang, wenn die Datei als UTF-8 gespeichert ist.</translation>
+    </message>
+    <message>
+        <location filename="dialogrunrsync.ui" line="55"/>
         <source>Kill Sync (not recommended)</source>
         <translation>Beende Synchronisation (nicht empfohlen)</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="126"/>
+        <location filename="dialogrunrsync.cpp" line="158"/>
         <source>%1 crashed</source>
         <translation>%1 ist abgestürzt</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="128"/>
+        <location filename="dialogrunrsync.cpp" line="160"/>
         <source>%1 ended with error code %2, the target may be incomplete.</source>
         <translation>%1 endete mit Fehlercode %2, das Ziel ist eventuell unvollständig.</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="138"/>
+        <location filename="dialogrunrsync.cpp" line="170"/>
         <source>%1 binary not found</source>
         <translation>Das Programm %1 wurde nicht gefunden</translation>
     </message>
     <message>
-        <location filename="dialogrunrsync.cpp" line="156"/>
+        <location filename="dialogrunrsync.cpp" line="188"/>
         <source>Sync: %1 links or special files of the source were not copied:
 %2</source>
         <translation>Synchronisieren: %1 Links oder Spezialdateien der QUELLE wurden nicht kopiert:

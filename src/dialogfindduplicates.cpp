@@ -91,8 +91,6 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         hashToUse = "whirlpool";
     }
 
-    bool skipFirst = ui->checkSkipFirst->isChecked();
-
     // Find the hashes that belong to more than one file. The same path twice
     // is the same file and no duplicate, its only copy must never be listed.
     QHash<QByteArray, QByteArray> firstPaths;
@@ -129,9 +127,6 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         }
         QByteArray hash = input.hash(hashToUse);
         if (duplicates.contains(hash) == false) {
-            continue;
-        }
-        if ((skipFirst == true) and (firstPaths.value(hash) == comparablePath(input.path()))) {
             continue;
         }
         output.writeLine(input.line());
