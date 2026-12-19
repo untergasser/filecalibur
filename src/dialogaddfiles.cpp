@@ -23,9 +23,10 @@
 #include "dialogaddfiles.h"
 #include "ui_dialogaddfiles.h"
 #include "dialoghelper.h"
+#include "dialogpathconflicts.h"
 #include "collection.h"
 
-#include <QHash>
+#include <QSet>
 
 DialogAddFiles::DialogAddFiles(QWidget *parent) :
     QDialog(parent),
@@ -96,6 +97,15 @@ void DialogAddFiles::on_buttonBox_accepted()
         error->report(tr("Add Files: Files with different hash types cannot be joined."));
         return;
     }
+    // With different contents for the same path the user decides which entry is valid
+    PathConflicts conflicts;
+    QStringList fileNames;
+    fileNames << ui->lineEditLoadFile->text() << ui->lineEditLoadFile_2->text();
+    QStringList listNames;
+    listNames << tr("File A") << tr("File B");
+    if (DialogPathConflicts::solve(conflicts, fileNames, listNames, this->parentWidget()) == false) {
+        return;
+    }
     output.open(ui->lineEditSaveFile->text(), input);
 
     // First the comments of both files
@@ -113,35 +123,34 @@ void DialogAddFiles::on_buttonBox_accepted()
         hasLine_2 = input_2.readLine();
     }
 
-    // Then all entries of File A, their size and hashes are kept for each path
-    QHash<QByteArray, QByteArray> contents;
+    // Then all entries of File A
+    QSet<QByteArray> paths;
     PathStyle style;
     while (hasLine == true) {
-        output.writeLine(input.line());
-        if (input.isComment() == false) {
-            contents.insert(comparablePath(input.path()), input.beforePath().toLower());
+        if (input.isComment() == true) {
+            output.writeLine(input.line());
+        } else {
             style.add(input.path());
+            if (conflicts.isOutdated(input) == false) {
+                output.writeLine(input.line());
+                paths.insert(comparablePath(input.path()));
+            }
         }
         hasLine = input.readLine();
     }
 
     // Then the entries of File B with a new path
-    QStringList changedFiles;
     PathStyle style_2;
     while (hasLine_2 == true) {
         if (input_2.isComment() == true) {
             output.writeLine(input_2.line());
-            hasLine_2 = input_2.readLine();
-            continue;
-        }
-        style_2.add(input_2.path());
-        QByteArray path = comparablePath(input_2.path());
-        QByteArray content = input_2.beforePath().toLower();
-        if (contents.contains(path) == false) {
-            output.writeLine(input_2.line());
-            contents.insert(path, content);
-        } else if (contents.value(path) != content) {
-            changedFiles << collectionText(input_2.path());
+        } else {
+            style_2.add(input_2.path());
+            QByteArray path = comparablePath(input_2.path());
+            if ((conflicts.isOutdated(input_2) == false) and (paths.contains(path) == false)) {
+                output.writeLine(input_2.line());
+                paths.insert(path);
+            }
         }
         hasLine_2 = input_2.readLine();
     }
@@ -159,17 +168,6 @@ void DialogAddFiles::on_buttonBox_accepted()
         error->report(tr("Add Files: The paths in File A and File B are written differently (full or relative, / or \\). Adapt them with Modify Path first."));
         return;
     }
-    if (changedFiles.isEmpty() == false) {
-        // One of the two hashes is outdated, a file could be deleted because of a copy that does not exist
-        QString names = changedFiles.mid(0, 10).join("\n");
-        if (changedFiles.size() > 10) {
-            names.append("\n...");
-        }
-        error->report(tr("Add Files: %1 files have a different size or hash in File A and File B. No result was written, remove them from the outdated list first:\n%2")
-                      .arg(QString::number(changedFiles.size()), names));
-        return;
-    }
-
     if (output.finish(input) == false) {
         error->report(tr("Add Files: ") + output.errorText());
         return;

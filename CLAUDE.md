@@ -9,7 +9,9 @@ hashdeep writes a list of the files in a folder with their hashes. Filecalibur w
 - Read lists only with `CollectionReader` and write them only with `CollectionWriter` (`src/collection.h`). The reader refuses a damaged list as a whole, the writer replaces a file only when everything is complete.
 - In doubt stop with a message and write no result. Never skip, repair or guess an entry, and never show an old file as the new result.
 - A file may be in a list only once, otherwise it looks like a duplicate of itself and its only copy gets deleted. That is why links are not hashed and the same path twice is no duplicate.
-- Real files are changed only in `DialogDeleteFiles`, `DialogDelEmptyDir` and `DialogRunRsync`. A file is deleted only if it really is inside the chosen folder (`isInFolder()`), not behind a link, and still has the size from the list (`whyNotDelete()`). Its content is not hashed again, on purpose.
+- If a path is listed with different contents, the user decides which entry is valid: call `DialogPathConflicts::solve()` before comparing entries instead of stopping or choosing one.
+- Real files are changed only in `DialogDeleteFiles`, `DialogDelEmptyDir` and `DialogRunRsync`. A file is deleted only if it really is inside the chosen folder (`isInFolder()`), not behind a link, and still has the size from the list (`whyNotDelete()`). Its content is not hashed again, on purpose. By default it goes to the trash. If that fails, the file stays, it is never deleted instead.
+- Files in the trash are left out of new lists (`isInTrash()`). They would count as copies, and the real file could be deleted because of them.
 - Check every change to lists or deleting with dummy files: output over the input, damaged lists, a full disk, links, unusual names.
 
 ## Overview

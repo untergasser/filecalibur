@@ -109,9 +109,17 @@
     <addaction name="separator"/>
     <addaction name="actionCompare_Files"/>
    </widget>
+   <widget class="QMenu" name="menuDuplicates">
+    <property name="title">
+     <string>Duplicates</string>
+    </property>
+    <addaction name="actionFind_Duplicates"/>
+    <addaction name="actionFind_Duplicate_Directories"/>
+   </widget>
    <addaction name="menuFile"/>
    <addaction name="menuHashDeep"/>
    <addaction name="menuFileeditor"/>
+   <addaction name="menuDuplicates"/>
    <addaction name="menuRsync"/>
    <addaction name="menuHelp"/>
   </widget>
@@ -199,6 +207,11 @@
   <action name="actionFind_Duplicates">
    <property name="text">
     <string>Find Duplicates</string>
+   </property>
+  </action>
+  <action name="actionFind_Duplicate_Directories">
+   <property name="text">
+    <string>Find Duplicate Directories</string>
    </property>
   </action>
   <action name="actionDelete_Files_from_List">

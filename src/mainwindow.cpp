@@ -73,6 +73,8 @@ void MainWindow::run_hashdeep(QStringList command, QString saFi)
 
     // hashdeep_saveFile stays the file shown in this window
     hashdeep_resultFile = saFi;
+    hashdeep_folder = command.last();
+    hashdeep_trashFiles = 0;
     hashdeep_killed = false;
     hashdeep_writeError = false;
 
@@ -115,7 +117,8 @@ void MainWindow::hashDeepUpdateError()
 {
     QByteArray newData = hashdeep_bin.readAllStandardError();
     error->newErr(tr("HashDeep reported an error, files can be missing in the list: "));
-    error->addLast(QString::fromLocal8Bit(newData));
+    // Like the lists, hashdeep writes its messages in UTF-8 on all systems
+    error->addLast(collectionText(newData));
 }
 
 void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
@@ -139,6 +142,9 @@ void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
 
     if (problem.isEmpty() == true) {
         updateTable(hashdeep_resultFile);
+        if (hashdeep_trashFiles > 0) {
+            error->newErr(tr("%1 files are in the trash. They were left out of the list, because they do not count as copies.").arg(hashdeep_trashFiles));
+        }
     } else {
         error->newErr(problem);
         error->addLast(tr(" The list must not be used, it is saved as: ") + hashdeep_partFile.fileName());
@@ -168,7 +174,13 @@ QString MainWindow::finishHashList()
     CollectionWriter output;
     list.open(hashdeep_partFile.fileName());
     output.open(hashdeep_resultFile, list);
+    // A deleted file in the trash is no copy. Only if the trash itself was chosen, its files are wanted.
+    bool leaveOutTrash = (isInTrash(hashdeep_folder.toUtf8() + "/") == false);
     while (list.readLine() == true) {
+        if ((leaveOutTrash == true) and (list.isComment() == false) and (isInTrash(list.path()) == true)) {
+            hashdeep_trashFiles++;
+            continue;
+        }
         // In the hashed folder the list would contain itself, with the hash of an unfinished file
         QString path = collectionText(list.path());
         bool isListItself = false;
@@ -369,6 +381,14 @@ void MainWindow::on_actionFind_Duplicates_triggered()
     findDuplicates->setErrDB(error);
     findDuplicates->setLoadFile(hashdeep_saveFile);
     findDuplicates->show();
+}
+
+void MainWindow::on_actionFind_Duplicate_Directories_triggered()
+{
+    duplicateDirs = new DialogDuplicateDirs(this);
+    duplicateDirs->setErrDB(error);
+    duplicateDirs->setLoadFile(hashdeep_saveFile);
+    duplicateDirs->show();
 }
 
 

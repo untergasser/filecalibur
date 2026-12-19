@@ -199,9 +199,8 @@ files of File A are saved in the new collection, and the files of File B whose
 path is not present in File A. In contrast to Join Files, a file of File B that 
 is already in File A is not listed twice. This is useful to add a new folder to 
 a collection without calculating all hashes again. If the size or the hash of a 
-file differs in File A and File B, one of the lists is outdated and nothing is 
-saved. To use the entries of File B, remove these files from File A first (see 
-Collection - Remove Files) and add File B afterwards.<br>
+file differs in File A and File B, you decide which entry is valid (see Same 
+Path, different Contents).<br>
 </p>
 <h3 id="Collection - Join Files" style="text-decoration: underline;">Collection - Join Files</h3>
 <p>Select Collection &raquo; Join Files from the menu. In the dialog window, you 
@@ -234,13 +233,19 @@ hash library collection but not in the test collection are ignored. If these
 files are of interest, the collections have to be swapped.<br>
 </p>
 <h3 id="Collection - Find Duplicates" style="text-decoration: underline;">Collection - Find Duplicates</h3>
-<p>Select Collection &raquo; Find Duplicates from the menu. In the dialog window, 
-you have to provide the collection file, which is usually prefilled with the 
-current file. Last, you have to provide the file where the new collection will 
-be saved. The collection is checked hash by hash to see if a hash occurs more 
-than once. Only if the hash is present more than once, the file information is 
-written to the new collection. This is useful to identify duplicate files within 
-a collection.<br>
+<p>Select Collection &raquo; Find Duplicates or Duplicates &raquo; Find Duplicates 
+from the menu. In the dialog window, you have to provide the collection file, 
+which is usually prefilled with the current file. Last, you have to provide the 
+file where the new collection will be saved. The collection is checked hash by 
+hash to see if a hash occurs more than once. Only if the hash is present more 
+than once, the file information is written to the new collection. This is useful 
+to identify duplicate files within a collection.<br>
+You can choose if all equal files are written, only the first one of equal 
+files, or all except the first one. All except the first one is the list to 
+delete the surplus copies (see Dangerous Tools - Delete Files from List). The 
+first one is the one that comes first in the collection. As hashDeep writes the 
+files in random order, sort them by path first to control which copy stays. Be 
+aware that all empty files have the same hash and count as equal files.<br>
 </p>
 <h3 id="Collection - Compare Files" style="text-decoration: underline;">Collection - Compare Files</h3>
 <p>Select Collection &raquo; Compare Files from the menu. In the dialog window, you 
@@ -253,6 +258,41 @@ folders on different drives, first use the Modify Path function to turn the
 absolute paths, which differ, into relative paths. Also sort the files to have 
 the same order in both collections. Now the comparison is more informative.<br>
 </p>
+<h3 id="Duplicates - Find Duplicate Directories" style="text-decoration: underline;">Duplicates - Find Duplicate Directories</h3>
+<p>Select Duplicates &raquo; Find Duplicate Directories from the menu. This 
+function finds folders that contain the same files. Provide the collection file, 
+which is usually prefilled with the current file, and press Search. The folders 
+are shown in groups. The first folder of each group is kept, at the beginning 
+this is the one with the most files. For each of the other folders you see how 
+many files are duplicates, how many files of the kept folder are missing, how 
+many files are new, and how many have the same path but a different content. 
+Select a folder to see these files. The date is not part of the collection, it 
+is read from the disk if the file is still there.<br>
+With "Keep this Directory" you keep another folder of the group. If you remove 
+the tick of a folder, all its files stay. With "Reference Directories..." you 
+can tick folders whose files should stay in all groups, and you see the changes 
+before you confirm them.<br>
+Folders that were copied with their subfolders are shown as one folder, also if 
+single files differ. "Equal files at least" sets how many percent of the files 
+have to be equal. Without "Show only the top directory..." every folder is shown 
+alone.<br>
+At the end, two collections are saved: the files to keep and the files to 
+delete. Each file is in exactly one of them. A file is only on the list to 
+delete if the kept folder has a file with the same content. To really delete the 
+files, use this list with Dangerous Tools - Delete Files from List and then 
+Dangerous Tools - Delete Empty Directories.<br>
+</p>
+<h3 id="Same Path, different Contents" style="text-decoration: underline;">Same Path, different Contents</h3>
+<p>A file has only one content. If a collection contains the same path several 
+times with a different size or hash, at most one of these entries is right. This 
+happens if an old and a new collection of the same folder are joined. Add Files, 
+Positive Hashing, Negative Hashing, Find Duplicates and Find Duplicate 
+Directories then ask which entry is valid. The window shows all entries of each 
+file, and also the size and date of the file if it is still on the disk. Tick 
+the valid entry of each file, or use a button to decide for all files at once. 
+The other entries are left out of the result. Cancel stops the function without 
+a result.<br>
+</p>
 <h3 id="Dangerous Tools - Sync Directories" style="text-decoration: underline;">Dangerous Tools - Sync Directories</h3>
 <p>Select Dangerous Tools &raquo; Sync Directories from the menu. In the dialog 
 window, you have to provide a source folder and a target folder. Filecalibur 
@@ -260,7 +300,9 @@ will use <a href="http://rsync.samba.org/">rsync</a> (robocopy on Windows) to
 copy all files from the source folder to the target folder. If "Delete Files..." 
 is selected, all files that are absent in the source folder are deleted in the 
 target folder. This is useful to sync folders between backups. If only a few 
-files changed, syncing is much faster than copying the folders.<br>
+files changed, syncing is much faster than copying the folders. You can choose 
+how much is shown during the sync. The command is shown at the top of the window 
+and can be copied into a script.<br>
 Be extremely careful with this function: If you mix up the folders and sync an 
 empty folder (now source) to your backup (now target), all your backup data is 
 deleted! Both folders will be in sync, as both will be empty now!<br>
@@ -369,6 +411,10 @@ calculate the hashes of the folder where you expect duplicates in subfolders
 (see hashDeep - Calculate Hashes). Then keep only the files whose hash was found 
 more than once (see Collection - Find Duplicates). Now you can go through all 
 duplicates.<br>
+To remove the surplus copies, write all equal files except the first one and 
+delete the files of this list. If whole folders were copied, use Duplicates - 
+Find Duplicate Directories instead. It keeps the files of a folder together, and 
+you decide which folder stays.<br>
 </p>
 <h3 id="Find Changes" style="text-decoration: underline;">Find Changes</h3>
 <p>Sometimes you want to know if some files have changed. Maybe you want to see 

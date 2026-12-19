@@ -23,6 +23,24 @@
 #include "dialogrunrsync.h"
 #include "ui_dialogrunrsync.h"
 
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#endif
+
+// Robocopy writes in the code page of the console, it differs from the one of other programs on Windows
+static QString programText(QByteArray bytes)
+{
+#ifdef Q_OS_WIN
+    int size = int(bytes.size());
+    int length = MultiByteToWideChar(CP_OEMCP, 0, bytes.constData(), size, nullptr, 0);
+    QString text(length, QChar(' '));
+    MultiByteToWideChar(CP_OEMCP, 0, bytes.constData(), size, reinterpret_cast<wchar_t *>(text.data()), length);
+    return text;
+#else
+    return QString::fromLocal8Bit(bytes);
+#endif
+}
+
 // The argument as it has to be written in a script
 static QString quoted(QString argument)
 {
@@ -121,13 +139,13 @@ void DialogRunRsync::killRsync()
 void DialogRunRsync::rsyncUpdateError()
 {
     QByteArray newData = rsync_bin.readAllStandardError();
-    ErrorMessage.append(QString::fromLocal8Bit(newData));
+    ErrorMessage.append(programText(newData));
 }
 
 void DialogRunRsync::rsyncUpdateText()
 {
     QByteArray newData = rsync_bin.readAllStandardOutput();
-    ui->plainTextEdit->appendPlainText(QString::fromLocal8Bit(newData));
+    ui->plainTextEdit->appendPlainText(programText(newData));
 
     // Rsync only mentions skipped links here, a line can arrive in two parts
     QByteArray skipped = "skipping non-regular file ";
@@ -136,7 +154,7 @@ void DialogRunRsync::rsyncUpdateText()
     rsync_data = lines.takeLast();
     for (const QByteArray &line : lines) {
         if (line.startsWith(skipped) == true) {
-            skippedLinks << QString::fromLocal8Bit(line.mid(skipped.size()));
+            skippedLinks << programText(line.mid(skipped.size()));
         }
     }
 }

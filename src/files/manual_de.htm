@@ -220,10 +220,9 @@ aus Datei B, deren Pfad in Datei A nicht vorkommt. Anders als bei Kombiniere
 Dateien wird eine Datei aus Datei B, die schon in Datei A steht, nicht doppelt 
 aufgenommen. Das ist n&uuml;tzlich, um einen neuen Ordner zu einer Collection 
 hinzuzuf&uuml;gen, ohne alle Hashwerte neu zu berechnen. Unterscheidet sich die 
-Gr&ouml;&szlig;e oder der Hashwert einer Datei in Datei A und Datei B, ist eine 
-der Listen veraltet und es wird nichts gespeichert. Sollen die Eintr&auml;ge aus 
-Datei B gelten, entfernt man diese Dateien zuerst aus Datei A (siehe Collection 
-- Entferne Dateien) und f&uuml;gt Datei B danach hinzu.<br>
+Gr&ouml;&szlig;e oder der Hashwert einer Datei in Datei A und Datei B, 
+entscheidet man selbst, welcher Eintrag gilt (siehe Gleicher Pfad, verschiedener 
+Inhalt).<br>
 </p>
 <h3 id="Collection - Kombiniere Dateien" style="text-decoration: underline;">Collection - Kombiniere Dateien</h3>
 <p>Im Men&uuml; Collection &raquo; Kombiniere Dateien ausw&auml;hlen. Im 
@@ -262,13 +261,21 @@ Ergebniscollection. Sollen diese gefunden werden, muss man die Test-Collection
 und die Hash-Bibliothek vertauschen.<br>
 </p>
 <h3 id="Collection - Finde Duplikate" style="text-decoration: underline;">Collection - Finde Duplikate</h3>
-<p>
-Im Men&uuml; Collection &raquo; Finde Duplikate ausw&auml;hlen. Im Dialogfenster 
-muss die zu bearbeitende Collectiondatei angegeben werden, in der Regel ist 
-schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei angegeben 
-werden, in der das Ergebnis gespeichert wird. Der Inhalt der Collection wird auf 
-mehrfach vorhandene Hashwerte gepr&uuml;ft und nur diese in der neuen Collection 
+<p>Im Men&uuml; Collection &raquo; Finde Duplikate oder Duplikate &raquo; Finde 
+Duplikate ausw&auml;hlen. Im Dialogfenster muss die zu bearbeitende 
+Collectiondatei angegeben werden, in der Regel ist schon die aktuelle Datei 
+eingetragen. Zuletzt muss die Collectiondatei angegeben werden, in der das 
+Ergebnis gespeichert wird. Der Inhalt der Collection wird auf mehrfach 
+vorhandene Hashwerte gepr&uuml;ft und nur diese in der neuen Collection 
 gespeichert. Das ist n&uuml;tzlich, um Duplikate in einer Collection zu finden.<br>
+Man kann w&auml;hlen, ob alle gleichen Dateien geschrieben werden, nur die erste 
+von gleichen Dateien oder alle au&szlig;er der ersten. Alle au&szlig;er der 
+ersten ist die Liste, mit der man die &uuml;berz&auml;hligen Kopien l&ouml;schen 
+kann (siehe Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach 
+Listeneintr&auml;gen). Die erste ist die, die in der Collection zuerst kommt. Da 
+hashDeep die Dateien in zuf&auml;lliger Reihenfolge schreibt, sollte man sie 
+vorher nach Pfad sortieren, um zu bestimmen, welche Kopie bleibt. Achtung: Alle 
+leeren Dateien haben denselben Hashwert und gelten als gleich.<br>
 </p>
 <h3 id="Collection - Vergleiche zwei Dateien" style="text-decoration: underline;">Collection - Vergleiche zwei Dateien</h3>
 <p>
@@ -284,19 +291,60 @@ relative Pfade umzuwandeln. Die Collections sollten auch sortiert werden, damit
 die Dateien in beiden Collections die gleiche Reihenfolge haben. So ist der 
 Vergleich viel aussagekr&auml;ftiger.<br>
 </p>
+<h3 id="Duplikate - Finde doppelte Ordner" style="text-decoration: underline;">Duplikate - Finde doppelte Ordner</h3>
+<p>Im Men&uuml; Duplikate &raquo; Finde doppelte Ordner ausw&auml;hlen. Diese 
+Funktion findet Ordner, die die gleichen Dateien enthalten. Die Collectiondatei 
+muss angegeben werden, in der Regel ist schon die aktuelle Datei eingetragen, 
+dann auf Suchen klicken. Die Ordner werden in Gruppen angezeigt. Der erste 
+Ordner jeder Gruppe bleibt, am Anfang ist das der mit den meisten Dateien. Bei 
+den anderen Ordnern sieht man, wie viele Dateien doppelt sind, wie viele Dateien 
+des Behalten-Ordners fehlen, wie viele Dateien neu sind und wie viele bei 
+gleichem Pfad einen anderen Inhalt haben. W&auml;hlt man einen Ordner aus, 
+werden diese Dateien einzeln angezeigt. Das Datum steht nicht in der Collection, 
+es wird von der Festplatte gelesen, falls die Datei dort noch liegt.<br>
+Mit "Diesen Ordner behalten" bleibt ein anderer Ordner der Gruppe. Entfernt man 
+den Haken eines Ordners, bleiben alle seine Dateien. Mit "Referenzordner..." 
+kann man Ordner anhaken, deren Dateien in allen Gruppen bleiben sollen, und 
+sieht die &Auml;nderungen, bevor man sie best&auml;tigt.<br>
+Ordner, die mit ihren Unterordnern kopiert wurden, werden als ein Ordner 
+angezeigt, auch wenn einzelne Dateien abweichen. "Gleiche Dateien mindestens" 
+legt fest, wie viel Prozent der Dateien daf&uuml;r gleich sein m&uuml;ssen. Ohne 
+"... nur den obersten anzeigen" wird jeder Ordner einzeln angezeigt.<br>
+Am Ende werden zwei Collections gespeichert: die Dateien, die bleiben, und die 
+Dateien zum L&ouml;schen. Jede Datei steht in genau einer davon. Auf der 
+L&ouml;schliste steht eine Datei nur, wenn der Behalten-Ordner eine Datei mit 
+gleichem Inhalt hat. Um die Dateien wirklich zu l&ouml;schen, benutzt man diese 
+Liste mit Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach 
+Listeneintr&auml;gen und danach Gef&auml;hrliche Werkzeuge - L&ouml;sche leere 
+Ordner.<br>
+</p>
+<h3 id="Gleicher Pfad, verschiedener Inhalt" style="text-decoration: underline;">Gleicher Pfad, verschiedener Inhalt</h3>
+<p>Eine Datei hat nur einen Inhalt. Steht derselbe Pfad mehrfach mit anderer 
+Gr&ouml;&szlig;e oder anderem Hashwert in einer Collection, stimmt 
+h&ouml;chstens einer der Eintr&auml;ge. Das passiert, wenn eine alte und eine 
+neue Collection desselben Ordners kombiniert wurden. F&uuml;ge Dateien hinzu, 
+Positiver Hashvergleich, Negativer Hashvergleich, Finde Duplikate und Finde 
+doppelte Ordner fragen dann, welcher Eintrag gilt. Das Fenster zeigt alle 
+Eintr&auml;ge jeder Datei und dazu Gr&ouml;&szlig;e und Datum der Datei, falls 
+sie noch auf der Festplatte liegt. Hake bei jeder Datei den g&uuml;ltigen 
+Eintrag an oder entscheide mit einem Knopf f&uuml;r alle Dateien auf einmal. Die 
+anderen Eintr&auml;ge fehlen dann im Ergebnis. Cancel beendet die Funktion ohne 
+Ergebnis.<br>
+</p>
 <h3 id="Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner</h3>
-<p>
-Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Synchronisiere Ordner 
+<p>Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Synchronisiere Ordner 
 ausw&auml;hlen. Im Dialogfenster m&uuml;ssen ein Quellordner und ein Zielordner 
 angegeben werden. Filecalibur wird <a href="http://rsync.samba.org/">rsync</a> 
 (unter Windows robocopy) benutzen, um alle Dateien vom Quellordner in den 
 Zielordner zu kopieren. Wenn "L&ouml;sche Dateien..." ausgew&auml;hlt ist, so 
 werden alle Dateien, die im Quellordner fehlen, auch im Zielordner 
-gel&ouml;scht. Das ist n&uuml;tzlich, um den Inhalt zweier Ordner abzugleichen.<br>
+gel&ouml;scht. Das ist n&uuml;tzlich, um den Inhalt zweier Ordner abzugleichen. 
+Man kann w&auml;hlen, wie viel beim Synchronisieren angezeigt wird. Der Befehl 
+steht oben im Fenster und kann in ein Skript kopiert werden.<br>
 Achtung: Sei sehr vorsichtig mit dieser Funktion. Wenn die Ordner vertauscht 
 werden und ein leerer Ordner als Quellordner und der Originalordner als 
-Zielordner angegeben werden, l&ouml;scht 
-<a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) alles im 
+Zielordner angegeben werden, l&ouml;scht <a 
+href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) alles im 
 Zielordner! Danach sind beide Ordner leer und haben den gleichen Inhalt!<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen</h3>
@@ -420,6 +468,11 @@ Filecalibur finden. Dazu berechnen wir die Hashwerte des Ordners, in dessen
 Unterordnern wir Duplikate vermuten (siehe hashDeep - Berechne Hashes). Danach 
 behalten wir nur die Duplikate (siehe Collection - Finde Duplikate). Jetzt 
 k&ouml;nnen wir sie analysieren.<br>
+Um die &uuml;berz&auml;hligen Kopien zu l&ouml;schen, speichern wir alle 
+gleichen Dateien au&szlig;er der ersten und l&ouml;schen die Dateien dieser 
+Liste. Wurden ganze Ordner kopiert, ist Duplikate - Finde doppelte Ordner besser 
+geeignet. Damit bleiben die Dateien eines Ordners zusammen, und wir entscheiden, 
+welcher Ordner bleibt.<br>
 </p>
 <h3 id="Unterschiede auffinden" style="text-decoration: underline;">Unterschiede auffinden</h3>
 <p>Manchmal m&ouml;chte man wissen, ob sich Dateien ge&auml;ndert haben. Eventuell 

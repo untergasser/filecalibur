@@ -126,6 +126,8 @@ bool CollectionReader::readRawLine()
     if ((windowsLineEnds == true) and (current.endsWith("\r") == true)) {
         current.chop(1);
     }
+    // The line comes with a read buffer of several kilobytes, that is too much for saved lines
+    current.squeeze();
     return true;
 }
 
@@ -201,6 +203,11 @@ QByteArray CollectionReader::line() const
     return current;
 }
 
+int CollectionReader::currentLineNumber() const
+{
+    return lineNumber;
+}
+
 bool CollectionReader::isComment() const
 {
     return current.startsWith("#");
@@ -244,6 +251,14 @@ void CollectionWriter::writeLine(QByteArray line)
         // Errors are remembered by the file and reported in finish()
         file.write(line + "\n");
     }
+}
+
+bool CollectionWriter::flush()
+{
+    if ((problem.isEmpty() == true) and (file.flush() == false)) {
+        problem = tr("Error writing file, the result was not saved: %1 (%2)").arg(file.fileName(), file.errorString());
+    }
+    return problem.isEmpty();
 }
 
 bool CollectionWriter::finish(const CollectionReader &input)
@@ -299,7 +314,7 @@ bool isBelowPath(QByteArray path, QByteArray folder)
     return (next == '/') or (next == '\\');
 }
 
-static bool isWindowsPath(QByteArray path)
+bool isWindowsPath(QByteArray path)
 {
     if (path.startsWith("\\\\") == true) {
         return true;
@@ -374,4 +389,29 @@ bool isSameFile(QString first, QString second)
     QString realFirst = QFileInfo(first).canonicalFilePath();
     QString realSecond = QFileInfo(second).canonicalFilePath();
     return (realFirst.isEmpty() == false) and (realFirst == realSecond);
+}
+
+bool isInTrash(QByteArray path)
+{
+    // A relative path can start with the trash
+    path = "/" + path.toLower().replace('\\', '/');
+    if ((path.contains("/$recycle.bin/") == true) or (path.contains("/.local/share/trash/") == true)) {
+        return true;
+    }
+    if ((path.contains("/.trash/") == true) or (path.contains("/.trashes/") == true)) {
+        return true;
+    }
+    // On other drives of Linux it has the number of the user, like .Trash-1000
+    int start = path.indexOf("/.trash-");
+    while (start >= 0) {
+        int end = start + 8;
+        while ((end < path.size()) and (path.at(end) >= '0') and (path.at(end) <= '9')) {
+            end++;
+        }
+        if ((end > start + 8) and (end < path.size()) and (path.at(end) == '/')) {
+            return true;
+        }
+        start = path.indexOf("/.trash-", end);
+    }
+    return false;
 }

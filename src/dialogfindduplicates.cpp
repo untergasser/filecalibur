@@ -23,8 +23,10 @@
 #include "dialogfindduplicates.h"
 #include "ui_dialogfindduplicates.h"
 #include "dialoghelper.h"
+#include "dialogpathconflicts.h"
 #include "collection.h"
 
+#include <QMultiMap>
 #include <QSet>
 
 DialogFindDuplicates::DialogFindDuplicates(QWidget *parent) :
@@ -91,6 +93,8 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         hashToUse = "whirlpool";
     }
 
+    bool sort = ui->checkSort->isChecked();
+
     // Find the hashes that belong to more than one file. The same path twice
     // is the same file and no duplicate, its only copy must never be listed.
     QHash<QByteArray, QByteArray> firstPaths;
@@ -101,22 +105,33 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         error->report(tr("Find Duplicates: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
         return;
     }
+    // An outdated entry must not count as a copy
+    PathConflicts conflicts;
+    if (DialogPathConflicts::solve(conflicts, QStringList() << ui->lineEditLoadFile->text(), QStringList(), this->parentWidget()) == false) {
+        return;
+    }
     while (counter.readLine() == true) {
-        if (counter.isComment() == true) {
+        if ((counter.isComment() == true) or (conflicts.isOutdated(counter) == true)) {
             continue;
         }
         QByteArray hash = counter.hash(hashToUse);
-        QByteArray path = comparablePath(counter.path());
+        QByteArray path = counter.path();
         if (firstPaths.contains(hash) == false) {
             firstPaths.insert(hash, path);
-        } else if (firstPaths.value(hash) != path) {
+            continue;
+        }
+        if (comparablePath(firstPaths.value(hash)) != comparablePath(path)) {
             duplicates.insert(hash);
+        }
+        if ((sort == true) and (path < firstPaths.value(hash))) {
+            firstPaths.insert(hash, path);
         }
     }
 
     // Now we really process the file
     CollectionReader input;
     CollectionWriter output;
+    QMultiMap<QByteArray, QByteArray> sorted;
     input.open(ui->lineEditLoadFile->text());
     output.open(ui->lineEditSaveFile->text(), input);
 
@@ -125,11 +140,30 @@ void DialogFindDuplicates::on_buttonBox_accepted()
             output.writeLine(input.line());
             continue;
         }
+        if (conflicts.isOutdated(input) == true) {
+            continue;
+        }
         QByteArray hash = input.hash(hashToUse);
         if (duplicates.contains(hash) == false) {
             continue;
         }
-        output.writeLine(input.line());
+        bool isFirst = (comparablePath(firstPaths.value(hash)) == comparablePath(input.path()));
+        if ((ui->radioFirst->isChecked() == true) and (isFirst == false)) {
+            continue;
+        }
+        if ((ui->radioExceptFirst->isChecked() == true) and (isFirst == true)) {
+            continue;
+        }
+        if (sort == true) {
+            sorted.insert(input.path(), input.line());
+        } else {
+            output.writeLine(input.line());
+        }
+    }
+
+    // Only filled if the files are sorted
+    for (const QByteArray &line : sorted) {
+        output.writeLine(line);
     }
 
     if (output.finish(input) == false) {

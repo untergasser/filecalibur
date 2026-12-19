@@ -24,6 +24,8 @@ RESOURCES += resource.qrc
 SOURCES += main.cpp\
     mainwindow.cpp \
     collection.cpp \
+    duplicatedirs.cpp \
+    pathconflicts.cpp \
     dialoghelper.cpp \
     dialogcalchash.cpp \
     dialogerrormessage.cpp \
@@ -41,6 +43,9 @@ SOURCES += main.cpp\
     dialogpositivehashing.cpp \
     dialognegativehashing.cpp \
     dialogfindduplicates.cpp \
+    dialogduplicatedirs.cpp \
+    dialogreferencedirs.cpp \
+    dialogpathconflicts.cpp \
     dialogdifftool.cpp \
     dialogdeletefiles.cpp \
     dialogdelemptydir.cpp \
@@ -50,6 +55,8 @@ SOURCES += main.cpp\
 
 HEADERS  += mainwindow.h \
     collection.h \
+    duplicatedirs.h \
+    pathconflicts.h \
     dialoghelper.h \
     dialogcalchash.h \
     dialogerrormessage.h \
@@ -67,6 +74,9 @@ HEADERS  += mainwindow.h \
     dialogpositivehashing.h \
     dialognegativehashing.h \
     dialogfindduplicates.h \
+    dialogduplicatedirs.h \
+    dialogreferencedirs.h \
+    dialogpathconflicts.h \
     dialogdifftool.h \
     dialogdeletefiles.h \
     dialogdelemptydir.h \
@@ -90,6 +100,9 @@ FORMS    += mainwindow.ui \
     dialogpositivehashing.ui \
     dialognegativehashing.ui \
     dialogfindduplicates.ui \
+    dialogduplicatedirs.ui \
+    dialogreferencedirs.ui \
+    dialogpathconflicts.ui \
     dialogdifftool.ui \
     dialogdeletefiles.ui \
     dialogdelemptydir.ui \

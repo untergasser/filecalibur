@@ -23,6 +23,7 @@
 #include "dialogpositivehashing.h"
 #include "ui_dialogpositivehashing.h"
 #include "dialoghelper.h"
+#include "dialogpathconflicts.h"
 #include "collection.h"
 
 #include <QSet>
@@ -117,8 +118,14 @@ void DialogPositiveHashing::on_buttonBox_accepted()
         error->report(tr("Positive Hashing: Selected HASH does not exist in HASH file: ") + ui->lineEditLoadHash->text());
         return;
     }
+    // Each list alone, both can have the same file with another content
+    PathConflicts libraryConflicts;
+    if (DialogPathConflicts::solve(libraryConflicts, QStringList() << ui->lineEditLoadHash->text(),
+                                   QStringList() << tr("Hash-File"), this->parentWidget()) == false) {
+        return;
+    }
     while (library.readLine() == true) {
-        if (library.isComment() == true) {
+        if ((library.isComment() == true) or (libraryConflicts.isOutdated(library) == true)) {
             continue;
         }
         hashes.insert(library.hash(hashToUse));
@@ -139,11 +146,19 @@ void DialogPositiveHashing::on_buttonBox_accepted()
         error->report(tr("Positive Hashing: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
         return;
     }
+    PathConflicts inputConflicts;
+    if (DialogPathConflicts::solve(inputConflicts, QStringList() << ui->lineEditLoadFile->text(),
+                                   QStringList() << tr("Test-File"), this->parentWidget()) == false) {
+        return;
+    }
     output.open(ui->lineEditSaveFile->text(), input);
 
     while (input.readLine() == true) {
         if (input.isComment() == true) {
             output.writeLine(input.line());
+            continue;
+        }
+        if (inputConflicts.isOutdated(input) == true) {
             continue;
         }
         if (hashes.contains(input.hash(hashToUse)) == true) {

@@ -42,6 +42,7 @@
 #include "dialogpositivehashing.h"
 #include "dialognegativehashing.h"
 #include "dialogfindduplicates.h"
+#include "dialogduplicatedirs.h"
 #include "dialogfindlongname.h"
 #include "dialogdifftool.h"
 #include "dialogrsync.h"
@@ -99,6 +100,7 @@ private slots:
     void on_actionNegative_Hashing_triggered();
     void on_actionSettings_triggered();
     void on_actionFind_Duplicates_triggered();
+    void on_actionFind_Duplicate_Directories_triggered();
     void on_actionCompare_Files_triggered();
     void on_actionDelete_Files_from_List_triggered();
     void on_actionDelete_Empty_Directories_triggered();
@@ -136,6 +138,7 @@ private:
     DialogPositiveHashing *positiveHashing;
     DialogNegativeHashing *negativeHashing;
     DialogFindDuplicates *findDuplicates;
+    DialogDuplicateDirs *duplicateDirs;
     DialogFindLongName *findLongName;
     DialogDeleteFiles *deleteFiles;
     DialogDelEmptyDir *delEmptyDir;
@@ -143,6 +146,8 @@ private:
     QString  hashdeep_saveFile;
     QString  hashdeep_resultFile;
     QFile hashdeep_partFile;
+    QString hashdeep_folder;
+    int hashdeep_trashFiles;
     bool hashdeep_killed;
     bool hashdeep_writeError;
 

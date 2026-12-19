@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>275</height>
+    <height>370</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -25,7 +25,7 @@
      </property>
      <property name="text">
       <string>This tool will delete all files listed in the INPUT File. 
-WARNING: This tool changes the content of the disk and there is no undo for this function!</string>
+WARNING: This tool changes the content of the disk. Files that are deleted permanently cannot be restored!</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -73,6 +73,23 @@ WARNING: This tool changes the content of the disk and there is no undo for this
       </widget>
      </item>
     </layout>
+   </item>
+   <item>
+    <widget class="QRadioButton" name="radioTrash">
+     <property name="text">
+      <string>Move the files to the trash</string>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QRadioButton" name="radioDelete">
+     <property name="text">
+      <string>Delete the files permanently</string>
+     </property>
+    </widget>
    </item>
    <item>
     <spacer name="verticalSpacer">

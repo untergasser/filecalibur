@@ -27,7 +27,9 @@
 #include "collection.h"
 
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFileInfo>
+#include <QProgressDialog>
 
 static QString withSlash(QString path)
 {
@@ -167,16 +169,40 @@ void DialogDeleteFiles::on_buttonBox_accepted()
         settings.setValue("dataPlace", logName);
     }
 
+    // Moving to the trash takes some time for every file
+    QProgressDialog progress(tr("Deleting the files..."), tr("Stop"), 0, files.size(), this->parentWidget());
+    progress.setWindowModality(Qt::ApplicationModal);
+    progress.setMinimumDuration(1000);
+    progress.setValue(0);
+    QElapsedTimer sinceUpdate;
+    sinceUpdate.start();
+
     for (int i = 0; i < files.size(); ++i) {
+        if (sinceUpdate.elapsed() > 100) {
+            progress.setValue(i);
+            sinceUpdate.restart();
+        }
+        if (progress.wasCanceled() == true) {
+            error->newErr(tr("Delete Files: Stopped, %1 files of the list were not deleted.").arg(files.size() - i));
+            break;
+        }
+
         const ListedFile &listed = files.at(i);
         QString problem = whyNotDelete(listed, folder);
+        QString logLine = "Deleted - ";
+        if (ui->radioTrash->isChecked() == true) {
+            logLine = "Moved to Trash - ";
+        }
         if (problem.isEmpty() == true) {
-            QFile fileToDel(listed.path);
-            if (fileToDel.remove() == false) {
-                problem = tr("Delete Files: Error deleting file: ") + listed.path + " (" + fileToDel.errorString() + ")";
+            if (ui->radioTrash->isChecked() == true) {
+                problem = moveToTrash(listed.path);
+            } else {
+                QFile fileToDel(listed.path);
+                if (fileToDel.remove() == false) {
+                    problem = tr("Delete Files: Error deleting file: ") + listed.path + " (" + fileToDel.errorString() + ")";
+                }
             }
         }
-        QString logLine = "Deleted - ";
         if (problem.isEmpty() == false) {
             error->newErr(problem);
             logLine = "Error Deleting - ";
@@ -190,7 +216,25 @@ void DialogDeleteFiles::on_buttonBox_accepted()
             }
         }
     }
+    progress.setValue(files.size());
     error->checkForErrors();
+}
+
+// Without a trash for this drive the file stays, it is never deleted instead
+QString DialogDeleteFiles::moveToTrash(QString path)
+{
+    QFile file(path);
+    if (file.moveToTrash() == false) {
+        return tr("Delete Files: Not deleted, the file could not be moved to the trash: ") + path + " (" + file.errorString() + ")";
+    }
+    if (QFileInfo::exists(path) == true) {
+        return tr("Delete Files: Not deleted, the file could not be moved to the trash: ") + path;
+    }
+    if (file.fileName().isEmpty() == true) {
+        // Windows does this with files that are too large for the trash
+        return tr("Delete Files: The file was deleted, but it is not in the trash: ") + path;
+    }
+    return "";
 }
 
 // Returns an empty text if the file is in the folder and has the size from the list

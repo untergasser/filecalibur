@@ -52,6 +52,7 @@ public:
 
     // The current line without its line end
     QByteArray line() const;
+    int currentLineNumber() const;
     bool isComment() const;
 
     // Only for entries, not for comments
@@ -88,6 +89,8 @@ class CollectionWriter
 public:
     bool open(QString fileName, const CollectionReader &input);
     void writeLine(QByteArray line);
+    // Writes everything to the disk, but does not replace the file yet
+    bool flush();
     bool finish(const CollectionReader &input);
     QString errorText() const;
 
@@ -103,6 +106,7 @@ QByteArray collectionBytes(QString text, QByteArray example);
 // True for the folder "foo" and everything in it, but not for "foobar"
 bool isBelowPath(QByteArray path, QByteArray folder);
 
+bool isWindowsPath(QByteArray path);
 // Equal for two paths that mean the same file on Windows, where case and kind of slash do not matter
 QByteArray comparablePath(QByteArray path);
 bool isFullPath(QByteArray path);
@@ -124,5 +128,8 @@ private:
 };
 
 bool isSameFile(QString first, QString second);
+
+// True for everything in the trash of Windows, Linux or Mac
+bool isInTrash(QByteArray path);
 
 #endif // COLLECTION_H

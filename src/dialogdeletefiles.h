@@ -58,6 +58,8 @@ private:
     };
 
     QString whyNotDelete(const ListedFile &listed, QString folder);
+    // Both return an empty text if there is no problem
+    QString moveToTrash(QString path);
 
     DialogErrorMessage *error;
 
