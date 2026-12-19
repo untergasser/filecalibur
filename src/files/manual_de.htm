@@ -83,10 +83,11 @@ Kollisionen ignoriert werden.<br>
 <br>
 Filecalibur kann die Hashwerte f&uuml;r alle Dateien in einem bestimmten Ordner 
 berechnen, inklusive aller Dateien in den Unterordnern. Um genau zu sein, 
-sammelt Filecalibur nur die Eingaben und ruft das unabh&auml;ngige Programm 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a> auf, das die 
-Hashberechnung vornimmt und das Ergebnis in eine Textdatei schreibt. Diese 
-Textdatei nenne ich eine Collection. In dieser Collection entspricht jede Zeile 
+sammelt Filecalibur nur die Eingaben und ruft ein unabh&auml;ngiges Programm auf, 
+<a href="http://md5deep.sourceforge.net/">hashDeep</a> oder 
+<a href="https://github.com/rhash/RHash">RHash</a>, das die Hashes berechnet. Das 
+Ergebnis wird in einer Textdatei gespeichert. Diese Textdatei nenne ich eine 
+Collection. In dieser Collection entspricht jede Zeile 
 einer Datei. Es stehen dort die Dateigr&ouml;&szlig;e, die verschiedenen Hashes 
 und der Dateiname mit dem zugeh&ouml;rigen Pfad. Praktisch ist, dass diese 
 Informationen nicht von der Software abh&auml;ngen, die zur Berechnung benutzt 
@@ -138,6 +139,7 @@ dann f&uuml;r irgendetwas Wichtiges, wenn du sicher bist, dass sie so
 funktioniert, wie sie soll. Sollte ein Bug auftreten, kontaktiere mich bitte mit 
 einer Beschreibung, sodass ich den Fehler reproduzieren kann.<br>
 Diese Software nutzt <a href="http://md5deep.sourceforge.net/">hashDeep</a>, 
+<a href="https://github.com/rhash/RHash">RHash</a>, 
 <a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) und 
 <a href="http://winmerge.org/">WinMerge</a>, die unter eigenen Lizenzen stehen.<br>
 <br>
@@ -149,14 +151,23 @@ vorgestellt.<br>
 <h3 id="hashDeep - Berechne Hashes" style="text-decoration: underline;">hashDeep - Berechne Hashes</h3>
 <p>Im Men&uuml; hashDeep &raquo; Berechne Hashes ausw&auml;hlen. Im Dialogfenster 
 muss der Ordner angegeben werden, in dem die Dateien gehasht werden sollen, und 
-eine Datei, in der die Collection gespeichert werden soll. Basierend auf diesen 
-Informationen berechnet <a href="http://md5deep.sourceforge.net/">hashDeep</a> 
-die Hashes der Dateien. Filecalibur wird das Ergebnis darstellen, wenn 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a> die Berechnung beendet 
-hat. Bedenke, dass jede einzelne Datei komplett eingelesen werden muss, um den 
-Hash zu berechnen. Wenn Terabytes an Daten verarbeitet werden m&uuml;ssen, kann 
-diese Berechnung schon Tage dauern. In diesem Fall kann es sinnvoll sein, die 
-Berechnung &uuml;ber Nacht laufen zu lassen.<br>
+eine Datei, in der die Collection gespeichert werden soll. Filecalibur berechnet 
+die Hashes mit <a href="http://md5deep.sourceforge.net/">hashDeep</a> oder 
+<a href="https://github.com/rhash/RHash">RHash</a> und stellt das Ergebnis dar, 
+wenn das Programm fertig ist. Bedenke, dass jede einzelne Datei komplett 
+eingelesen werden muss, um den Hash zu berechnen. Wenn Terabytes an Daten 
+verarbeitet werden m&uuml;ssen, kann diese Berechnung schon Tage dauern. In 
+diesem Fall kann es sinnvoll sein, die Berechnung &uuml;ber Nacht laufen zu 
+lassen.<br>
+Das Fenster zeigt, welche Hashes berechnet werden. Mit "&Auml;ndern..." kann man 
+andere ausw&auml;hlen. Zwei Collections lassen sich nur vergleichen, wenn sie 
+einen Hash gemeinsam haben. hashDeep nutzt alle Prozessorkerne, kennt aber nur 
+MD5, SHA1, SHA256, TIGER und WHIRLPOOL. RHash kennt auch SHA512, SHA3, BLAKE3 
+und viele mehr. "Schnellstes" nimmt hashDeep, wenn es alle ausgew&auml;hlten 
+Hashes kennt und die Unterordner dabei sind, sonst RHash. Man kann auch eines 
+der Programme fest ausw&auml;hlen.<br>
+Links und Dateien im Papierkorb fehlen in der Collection, weil sie keine Kopien 
+sind.<br>
 </p>
 <h3 id="Collection - &Auml;ndere Pfad" style="text-decoration: underline;">Collection - &Auml;ndere Pfad</h3>
 <p>Im Men&uuml; Collection &raquo; &Auml;ndere Pfad ausw&auml;hlen. Im 
@@ -348,16 +359,19 @@ href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) alles im
 Zielordner! Danach sind beide Ordner leer und haben den gleichen Inhalt!<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen</h3>
-<p>
-Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche Dateien nach 
+<p>Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; L&ouml;sche Dateien nach 
 Listeneintr&auml;gen ausw&auml;hlen. Im Dialogfenster muss eine Collectiondatei 
 angegeben werden. Zur Sicherheit und um verwechselte Collections 
 auszuschlie&szlig;en, muss der Ordner angegeben werden, in dem Filecalibur 
 Dateien l&ouml;schen darf. Dieser Ordner muss dem Pfad der Dateien in der 
-Collection entsprechen. Filecalibur l&ouml;scht dann alle Dateien der Collection 
-vom Datentr&auml;ger.<br>
-Achtung: Sei sehr vorsichtig mit dieser Funktion, da sich das L&ouml;schen nicht 
-r&uuml;ckg&auml;ngig machen l&auml;sst.<br>
+Collection entsprechen. Filecalibur entfernt dann alle Dateien der Collection 
+aus ihren Ordnern.<br>
+Die Dateien kommen in den Papierkorb und lassen sich dort wiederherstellen. Der 
+Platz auf dem Datentr&auml;ger wird erst frei, wenn man den Papierkorb leert. 
+L&auml;sst sich eine Datei nicht in den Papierkorb verschieben, zum Beispiel 
+weil es auf dem Laufwerk keinen gibt, bleibt sie liegen und wird gemeldet. Mit 
+"Dateien endg&uuml;ltig l&ouml;schen" l&auml;sst sich das L&ouml;schen nicht 
+r&uuml;ckg&auml;ngig machen, sei damit sehr vorsichtig.<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche leere Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche leere Ordner</h3>
 <p>

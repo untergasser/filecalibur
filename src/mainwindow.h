@@ -53,6 +53,7 @@
 #include <QProcess>
 #include <QFile>
 #include <QFileInfo>
+#include <QTemporaryDir>
 #include <QTableWidget>
 #include <QFileDialog>
 #include <QSettings>
@@ -68,7 +69,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
     
 public slots:
-    void run_hashdeep(QStringList command, QString saFi);
+    void runHashes(QString program, QStringList hashes, QStringList arguments, QString saFi);
     void killHashDeep();
     void hashDeepUpdateError();
     void hashDeepUpdateList();
@@ -106,6 +107,7 @@ private slots:
     void on_actionDelete_Empty_Directories_triggered();
     void on_actionSupport_triggered();
     void on_actionHashdeep_triggered();
+    void on_actionRhash_triggered();
     void on_actionWinmerge_triggered();
     void on_actionTutorials_triggered();
     void on_actionClose_triggered();
@@ -150,6 +152,11 @@ private:
     int hashdeep_trashFiles;
     bool hashdeep_killed;
     bool hashdeep_writeError;
+    bool hashdeep_hasMessage;
+    // "hashdeep" or "rhash"
+    QString hashdeep_program;
+    // Only while RHash is running
+    QScopedPointer<QTemporaryDir> rhash_settings;
 
     QProcess hashdeep_bin;
     QByteArray hashdeep_data;

@@ -24,10 +24,12 @@ RESOURCES += resource.qrc
 SOURCES += main.cpp\
     mainwindow.cpp \
     collection.cpp \
+    hashtypes.cpp \
     duplicatedirs.cpp \
     pathconflicts.cpp \
     dialoghelper.cpp \
     dialogcalchash.cpp \
+    dialoghashtypes.cpp \
     dialogerrormessage.cpp \
     filedatamodel.cpp \
     dialogrunhashdeep.cpp \
@@ -55,10 +57,12 @@ SOURCES += main.cpp\
 
 HEADERS  += mainwindow.h \
     collection.h \
+    hashtypes.h \
     duplicatedirs.h \
     pathconflicts.h \
     dialoghelper.h \
     dialogcalchash.h \
+    dialoghashtypes.h \
     dialogerrormessage.h \
     filedatamodel.h \
     dialogrunhashdeep.h \
@@ -86,6 +90,7 @@ HEADERS  += mainwindow.h \
 
 FORMS    += mainwindow.ui \
     dialogcalchash.ui \
+    dialoghashtypes.ui \
     dialogerrormessage.ui \
     dialogrunhashdeep.ui \
     dialogrsync.ui \

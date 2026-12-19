@@ -69,6 +69,11 @@ void DialogFindDuplicates::on_pushButtonSaveFile_clicked()
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
+void DialogFindDuplicates::on_lineEditLoadFile_textChanged(const QString &text)
+{
+    showHashes(ui->comboHash, QStringList() << text);
+}
+
 void DialogFindDuplicates::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() || ui->lineEditSaveFile->text().isEmpty()) {
@@ -76,22 +81,7 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         return;
     }
 
-    QString hashToUse = "XXX";
-    if (ui->radioMD5->isChecked()) {
-        hashToUse = "md5";
-    }
-    if (ui->radioSHA1->isChecked()) {
-        hashToUse = "sha1";
-    }
-    if (ui->radioSHA256->isChecked()) {
-        hashToUse = "sha256";
-    }
-    if (ui->radioTIGER->isChecked()) {
-        hashToUse = "tiger";
-    }
-    if (ui->radioWHIRLPOOL->isChecked()) {
-        hashToUse = "whirlpool";
-    }
+    QString hashToUse = ui->comboHash->currentData().toString();
 
     bool sort = ui->checkSort->isChecked();
 

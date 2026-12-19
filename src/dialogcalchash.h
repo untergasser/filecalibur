@@ -44,15 +44,21 @@ public:
     void setErrDB(DialogErrorMessage *err);
 
 signals:
-    void runHashDeep(QStringList com, QString saFi);
+    void runHashes(QString program, QStringList hashes, QStringList arguments, QString saFi);
     
 private slots:
     void on_pushButtonDir_clicked();
     void on_pushButtonSaveFile_clicked();
+    void on_pushButtonHashes_clicked();
+    void on_comboProgram_currentIndexChanged(int index);
+    void on_checkRecursive_toggled(bool checked);
     void on_buttonBox_accepted();
 
 private:
+    void showHashes();
+
     DialogErrorMessage *error;
+    QStringList hashes;
 
     Ui::DialogCalcHash *ui;
 };

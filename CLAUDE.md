@@ -16,21 +16,21 @@ hashdeep writes a list of the files in a folder with their hashes. Filecalibur w
 
 ## Overview
 
-Filecalibur is a Qt 6 Widgets program in C++ that compares, cleans up and syncs folders by file hashes. It does not hash files itself: `hashdeep` writes a list of files with their hashes (a "collection"), and most menu entries turn one collection file into another. The README is the user manual. The main target is Windows; it also builds on Linux and Mac.
+Filecalibur is a Qt 6 Widgets program in C++ that compares, cleans up and syncs folders by file hashes. It does not hash files itself: `hashdeep` or `rhash` writes a list of files with their hashes (a "collection"), and most menu entries turn one collection file into another. The README is the user manual. The main target is Windows; it also builds on Linux and Mac.
 
 ## Commands
 
 ```sh
-sudo apt install qt6-base-dev qt6-l10n-tools hashdeep   # Ubuntu
-mkdir -p build-linux && cd build-linux                  # build-* is gitignored
+sudo apt install qt6-base-dev qt6-l10n-tools hashdeep rhash   # Ubuntu
+mkdir -p build-linux && cd build-linux                        # build-* is gitignored
 qmake6 ../src/Filecalibur.pro && make -j4
 ./Filecalibur
 ```
 
 - Without a display, start it with `QT_QPA_PLATFORM=offscreen`. For test runs set `XDG_CONFIG_HOME` to a temporary folder, otherwise they change the user's settings in `~/.config/A. Untergasser/`.
-- On Linux, enter `hashdeep` and `meld` in the settings dialog at the first start, its defaults are Windows paths.
+- On Linux, enter `meld` in the settings dialog at the first start, its default is a Windows path.
 - Translations: run `/usr/lib/qt6/bin/lupdate -no-recursive src -ts src/spreadsheet_de.ts`, translate the new texts in that file, then run `/usr/lib/qt6/bin/lrelease src/spreadsheet_de.ts`. The build does not generate the `.qm` file; it is checked in.
-- Windows installer: `makensis Filecalibur.nsi`. `QTPATH` and `BUILDPATH` at the top must point to the installed Qt and to Qt Creator's release build. hashdeep and the WinMerge setup belong in `progs/` (see the Readme files there).
+- Windows installer: `makensis Filecalibur.nsi`. `QTPATH` and `BUILDPATH` at the top must point to the installed Qt and to Qt Creator's release build. hashdeep, RHash and the WinMerge setup belong in `progs/` (see the Readme files there).
 - Mac release: `Howto_Release_Mac.txt`.
 
 ## Tests
@@ -50,8 +50,9 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 - The dialogs do the work themselves in `on_buttonBox_accepted()`: read the input with `CollectionReader`, write the output with `CollectionWriter`, and only after success emit `openResults(file)`. `MainWindow::updateTable(QString)` then shows the result, in a new `MainWindow` if the current one already has a table.
 - A new operation needs a dialog (`.cpp`, `.h`, `.ui`), its three entries in `Filecalibur.pro`, an action in `mainwindow.ui` and a slot in `MainWindow`.
 - Errors are collected in `DialogErrorMessage` with `newErr()` and `addLast()`. Nothing is shown until `checkForErrors()` is called; `report()` does both.
-- hashdeep writes to `MainWindow`, which saves the list as `<name>.part` and renames it only when it is complete, because hashdeep reports success even if the disk was full.
-- External programs run through `QProcess`: hashdeep in `MainWindow::run_hashdeep()`, the diff tool in `DialogDiffTool`, the folder sync in `DialogRsync` and `DialogRunRsync`. The sync uses `robocopy` on Windows and `rsync` elsewhere, with different arguments.
+- hashdeep or RHash writes to `MainWindow`, which saves the list as `<name>.part` and renames it only when it is complete, because they report success even if the disk was full.
+- For the same folder the lists of hashdeep and RHash must be equal. RHash writes only the entries, hashes links as well and reads its own settings file, so `MainWindow` adds the first lines, leaves out the links and gives it an empty settings file.
+- External programs run through `QProcess`: hashdeep and RHash in `MainWindow::runHashes()`, the diff tool in `DialogDiffTool`, the folder sync in `DialogRsync` and `DialogRunRsync`. The sync uses `robocopy` on Windows and `rsync` elsewhere, with different arguments.
 - Program paths and the last used folders are stored with `QSettings("A. Untergasser", "Filecalibur")`.
 
 ### Collection format
@@ -63,7 +64,7 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,subfolder\one.txt
 ```
 
-- Line 2 names the columns. The hashes in it differ between files, so look up the hash column in each file.
+- Line 2 names the columns. The hashes in it differ between files, so look up the hash column in each file. All hashes are in `knownHashes()` (`src/hashtypes.cpp`). Short ones like CRC32 must not be added, different files could have the same one.
 - The filename is the last column and may contain commas. hashdeep writes it in UTF-8, also on Windows.
 - Operations copy the first two lines and the `##` lines into the output, so every result is a valid collection again.
 - `dialogpositivehashing.cpp` and `dialognegativehashing.cpp` are identical except for names, one comparison and the warning about files that are in both lists. Change them together.

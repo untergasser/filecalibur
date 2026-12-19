@@ -41,6 +41,7 @@ public:
     
 private slots:
     void on_pushButtonHashdeep_clicked();
+    void on_pushButtonRhash_clicked();
     void on_pushButtonDiff_clicked();
     void on_buttonBox_accepted();
 

@@ -34,7 +34,7 @@ class DialogRunHashDeep : public QDialog
     Q_OBJECT
     
 public:
-    explicit DialogRunHashDeep(QWidget *parent = 0);
+    explicit DialogRunHashDeep(QString program, QWidget *parent = 0);
     ~DialogRunHashDeep();
     
 private:

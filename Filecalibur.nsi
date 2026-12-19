@@ -17,6 +17,7 @@ RequestExecutionLevel admin
 !define MUI_ICON "src\files\Logo_128.ico"
 
 ; Show the dialogs
+!insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -33,6 +34,7 @@ FunctionEnd
 
 ; Copy the files
 Section "Filecalibur" Filecalibur
+    SectionIn RO
     SetOutPath "$INSTDIR"
     File ${QTPATH}libgcc_s_seh-1.dll
     File ${QTPATH}libstdc++-6.dll
@@ -56,25 +58,6 @@ Section "Filecalibur" Filecalibur
 	SetOutPath "$INSTDIR\imageformats"
     File ${QTPATH}..\plugins\imageformats\qico.dll
 	
-	SetOutPath "$INSTDIR\hashdeep"
-    File progs\hashdeep\CHANGES.txt
-    File progs\hashdeep\COPYING.txt
-    File progs\hashdeep\FILEFORMAT.txt
-    File progs\hashdeep\hashdeep.exe
-    File progs\hashdeep\HASHDEEP.txt
-    File progs\hashdeep\hashdeep64.exe
-    File progs\hashdeep\md5deep.exe
-    File progs\hashdeep\MD5DEEP.txt
-    File progs\hashdeep\md5deep64.exe
-    File progs\hashdeep\sha1deep.exe
-    File progs\hashdeep\sha1deep64.exe
-    File progs\hashdeep\sha256deep.exe
-    File progs\hashdeep\sha256deep64.exe
-    File progs\hashdeep\tigerdeep.exe
-    File progs\hashdeep\tigerdeep64.exe
-    File progs\hashdeep\whirlpooldeep.exe
-    File progs\hashdeep\whirlpooldeep64.exe
-
 	SetOutPath "$INSTDIR\winmerge"
     File progs\winmerge\WinMerge-2.14.0-Setup.exe
 
@@ -96,7 +79,40 @@ Section "Filecalibur" Filecalibur
     WriteRegDWORD HKLM "${UNINSTREG}" "NoModify" 1
     WriteRegDWORD HKLM "${UNINSTREG}" "NoRepair" 1
     WriteUninstaller "uninstall.exe"
-	
+SectionEnd
+
+; One of both is enough to calculate hashes
+Section "hashDeep (5 hashes, uses all processor cores)" hashDeep
+	SetOutPath "$INSTDIR\hashdeep"
+    File progs\hashdeep\CHANGES.txt
+    File progs\hashdeep\COPYING.txt
+    File progs\hashdeep\FILEFORMAT.txt
+    File progs\hashdeep\hashdeep.exe
+    File progs\hashdeep\HASHDEEP.txt
+    File progs\hashdeep\hashdeep64.exe
+    File progs\hashdeep\md5deep.exe
+    File progs\hashdeep\MD5DEEP.txt
+    File progs\hashdeep\md5deep64.exe
+    File progs\hashdeep\sha1deep.exe
+    File progs\hashdeep\sha1deep64.exe
+    File progs\hashdeep\sha256deep.exe
+    File progs\hashdeep\sha256deep64.exe
+    File progs\hashdeep\tigerdeep.exe
+    File progs\hashdeep\tigerdeep64.exe
+    File progs\hashdeep\whirlpooldeep.exe
+    File progs\hashdeep\whirlpooldeep64.exe
+SectionEnd
+
+Section "RHash (29 hashes)" RHash
+	SetOutPath "$INSTDIR\rhash"
+    File progs\rhash\ChangeLog
+    File progs\rhash\COPYING.txt
+    File progs\rhash\rhash.exe
+    File progs\rhash\rhash-doc.html
+SectionEnd
+
+; Not shown in the list, asks at the end
+Section "-WinMerge"
 	MessageBox MB_YESNO "Install WinMerge?" /SD IDYES IDNO endInstWinMerge
     ExecWait "$INSTDIR\winmerge\WinMerge-2.14.0-Setup.exe"
     Goto endInstWinMerge
@@ -133,6 +149,11 @@ Section "Uninstall"
     Delete "$INSTDIR\hashdeep\tigerdeep64.exe"
     Delete "$INSTDIR\hashdeep\whirlpooldeep.exe"
     Delete "$INSTDIR\hashdeep\whirlpooldeep64.exe"
+
+    Delete "$INSTDIR\rhash\ChangeLog"
+    Delete "$INSTDIR\rhash\COPYING.txt"
+    Delete "$INSTDIR\rhash\rhash.exe"
+    Delete "$INSTDIR\rhash\rhash-doc.html"
 
     Delete "$INSTDIR\rsync\cygwin1.dll"
     Delete "$INSTDIR\rsync\cyggcc_s-1.dll"
@@ -174,6 +195,7 @@ Section "Uninstall"
 
     ; Remove Directories
 	RMDir "$INSTDIR\hashdeep"
+	RMDir "$INSTDIR\rhash"
 	RMDir "$INSTDIR\rsync"
 	RMDir "$INSTDIR\winmerge"
     RMDir "$INSTDIR\platforms"

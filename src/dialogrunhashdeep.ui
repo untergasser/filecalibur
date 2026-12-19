@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>HashDeep Running...</string>
+   <string>%1 Running...</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>HashDeep is running and will stop by itself when it is finished.
+      <string>%1 is running and will stop by itself when it is finished.
 
 To calculate the hashes, all files have to be read.
 
@@ -52,7 +52,7 @@ Depending on the size and number of the files, this may take several hours.</str
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Kill HashDeep (not recommended)</string>
+        <string>Kill %1 (not recommended)</string>
        </property>
       </widget>
      </item>

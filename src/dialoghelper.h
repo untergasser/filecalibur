@@ -23,10 +23,16 @@
 #ifndef DIALOGHELPER_H
 #define DIALOGHELPER_H
 
+#include <QComboBox>
 #include <QLineEdit>
 #include <QString>
+#include <QStringList>
 
 // Shows the chosen file or folder, after a canceled choice the field stays as it is
 void setChosen(QLineEdit *field, QString chosen);
+
+// Offers only the hashes that all these lists have, the choice stays if it is still possible.
+// Files that are no lists are ignored here.
+void showHashes(QComboBox *box, QStringList fileNames);
 
 #endif // DIALOGHELPER_H

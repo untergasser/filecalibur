@@ -3,8 +3,8 @@ Filecalibur
 
 Main Concept
 ------------
-1. hashDeep reads a folder and writes a list of all files 
-   with their size, hashes and path.
+1. hashDeep or RHash reads a folder and writes a list of all 
+   files with their size, hashes and path.
 2. Filecalibur works only with these lists. It compares, 
    filters, joins and changes them and writes the result to a 
    new list. Your files are not touched.
@@ -45,23 +45,28 @@ Filecalibur needs Windows 10 (version 1809) or newer.
    select the "MinGW 64-bit" kit and click Run.
 5. Install WinMerge:  
    https://winmerge.org
-6. Download hashDeep and unzip it:  
-   https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip
+6. Download hashDeep or RHash or both and unzip them:  
+   https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip  
+   https://sourceforge.net/projects/rhash/files/rhash/  
+   hashDeep uses all processor cores, RHash knows more hashes.
 
 Filecalibur opens its settings at the first start. Select 
-`hashdeep64.exe` and `WinMergeU.exe` there. Robocopy, which 
-Filecalibur uses to sync folders, is part of Windows.
+`hashdeep64.exe`, `rhash.exe` and `WinMergeU.exe` there. 
+Robocopy, which Filecalibur uses to sync folders, is part of 
+Windows.
 
 Install on Linux
 ----------------
 The commands are for Ubuntu 26.04, other distributions have 
-similar packages. Filecalibur uses hashdeep to calculate the 
-hashes and rsync to sync folders. meld is for Compare Files: 
-It shows two collections side by side and marks the 
-differences, as WinMerge does on Windows.
+similar packages. Filecalibur uses hashdeep or rhash to 
+calculate the hashes and rsync to sync folders. hashdeep uses 
+all processor cores, rhash knows more hashes. One of them is 
+enough. meld is for Compare Files: It shows two collections 
+side by side and marks the differences, as WinMerge does on 
+Windows.
 
 ```sh
-sudo apt install git build-essential qt6-base-dev hashdeep rsync meld
+sudo apt install git build-essential qt6-base-dev hashdeep rhash rsync meld
 git clone https://github.com/untergasser/filecalibur.git
 mkdir -p filecalibur/build-linux
 cd filecalibur/build-linux
@@ -71,7 +76,8 @@ make -j4
 ```
 
 Filecalibur opens its settings at the first start. Enter 
-`hashdeep` and `meld` there, without a path.
+`meld` there, without a path. `hashdeep` and `rhash` are 
+already entered.
 
 To start Filecalibur from any folder, copy it to the system: 
 `sudo cp Filecalibur /usr/local/bin/`
@@ -125,12 +131,12 @@ collisions can be ignored.
   
 Filecalibur can calculate these hashes for all files in a 
 folder, including all files in its subfolders. To be 
-precise, Filecalibur only collects your input and runs the 
-independent program hashDeep, which calculates the hashes 
-and writes the results to a text file. I call this file a 
-collection. In this collection, each line corresponds to one 
-file. It contains the file size, the different hashes and 
-the filename with its path. A nice feature is that this 
+precise, Filecalibur only collects your input and runs an 
+independent program, hashDeep or RHash, which calculates the 
+hashes. The results are saved in a text file. I call this 
+file a collection. In this collection, each line corresponds 
+to one file. It contains the file size, the different hashes 
+and the filename with its path. A nice feature is that this 
 information does not depend on the software used to 
 calculate it. A file will have the same size, hash and 
 path/name information with any other software. Filecalibur 
@@ -186,8 +192,8 @@ only if you are confident that it works as intended. If you
 find a bug, contact me with a description so that I can 
 reproduce it.  
   
-It also uses hashDeep, rsync (robocopy on Windows) and 
-WinMerge, which are provided under their own licenses.
+It also uses hashDeep, RHash, rsync (robocopy on Windows) 
+and WinMerge, which are provided under their own licenses.
 
 Functions
 ---------
@@ -199,12 +205,22 @@ hashDeep - Calculate Hashes
 Select hashDeep » Calculate Hashes from the menu. In the 
 dialog window, you have to provide the folder with the files 
 to hash and the file where the collection will be saved. 
-Based on this information, hashDeep calculates the hashes. 
-Filecalibur will display the collection once hashDeep has 
+Filecalibur runs hashDeep or RHash to calculate the hashes 
+and will display the collection once the program has 
 finished. Be aware that each file has to be read completely 
 to calculate the hash information. If terabytes of data are 
 processed, this calculation may take several hours or days. 
-In this case, it may be a good idea to run it overnight.
+In this case, it may be a good idea to run it overnight.  
+The window shows which hashes are calculated. With 
+"Change..." you can select others. Two collections can only 
+be compared if they have a hash in common. hashDeep uses all 
+processor cores, but it knows only MD5, SHA1, SHA256, TIGER 
+and WHIRLPOOL. RHash also knows SHA512, SHA3, BLAKE3 and 
+many more. "Fastest" uses hashDeep if it knows all selected 
+hashes and the subfolders are included, and otherwise RHash. 
+You can also select one of the programs.  
+Links and files in the trash are left out of the collection, 
+because they are no copies.
 
 Collection - Modify Path
 ------------------------
@@ -429,9 +445,13 @@ collection by accident, you also have to provide the path
 where Filecalibur is allowed to delete files. This path has 
 to match the path of the files in the collection. 
 Filecalibur will remove every single file in the collection 
-from the storage system.  
-Be extremely careful with this function, as there is no 
-undo.
+from its folder.  
+The files are moved to the trash, so you can still restore 
+them. The disk space is only free again after you have 
+emptied the trash. If a file cannot be moved to the trash, 
+for example because a drive has none, it stays and is 
+reported. If you select "Delete the files permanently", 
+there is no undo, so be extremely careful with it.
 
 Dangerous Tools - Delete Empty Directories
 ------------------------------------------

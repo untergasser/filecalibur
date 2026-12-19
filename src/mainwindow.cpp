@@ -23,6 +23,11 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "collection.h"
+#include "hashtypes.h"
+
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -64,43 +69,67 @@ void MainWindow::on_actionSettings_triggered()
     options->show();
 }
 
-void MainWindow::run_hashdeep(QStringList command, QString saFi)
+void MainWindow::runHashes(QString program, QStringList hashes, QStringList arguments, QString saFi)
 {
     if (hashdeep_bin.state() != QProcess::NotRunning) {
-        error->report(tr("HashDeep is still running in this window, the new run was not started."));
+        error->report(tr("%1 is still running in this window, the new run was not started.").arg(HashProgram::label(hashdeep_program)));
         return;
     }
 
     // hashdeep_saveFile stays the file shown in this window
     hashdeep_resultFile = saFi;
-    hashdeep_folder = command.last();
+    hashdeep_program = program;
+    hashdeep_folder = arguments.last();
     hashdeep_trashFiles = 0;
     hashdeep_killed = false;
     hashdeep_writeError = false;
+    hashdeep_hasMessage = false;
+
+    QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
+    if (program == "rhash") {
+        // RHash uses only the first settings file it finds. With this empty one no other settings can
+        // leave out files or change the lines.
+        rhash_settings.reset(new QTemporaryDir());
+        QFile settingsFile(rhash_settings->filePath("rhash/rhashrc"));
+        if ((rhash_settings->isValid() == false) or (QDir(rhash_settings->path()).mkdir("rhash") == false)
+                or (settingsFile.open(QIODevice::WriteOnly) == false)) {
+            error->report(tr("Error opening file for writing: ") + QDir::tempPath());
+            return;
+        }
+        environment.insert("XDG_CONFIG_HOME", rhash_settings->path());
+        // For Windows
+        environment.insert("APPDATA", QDir::toNativeSeparators(rhash_settings->path()));
+    }
+    hashdeep_bin.setProcessEnvironment(environment);
 
     // An incomplete list looks like a complete one, so it gets its name only at the end.
-    // Hashdeep does not notice a full disk, therefore the list is written here.
+    // Hashdeep and RHash do not notice a full disk, therefore the list is written here.
     hashdeep_partFile.setFileName(hashdeep_resultFile + ".part");
     if (hashdeep_partFile.open(QIODevice::WriteOnly) == false) {
         error->report(tr("Error opening file for writing: ") + hashdeep_partFile.fileName() + " (" + hashdeep_partFile.errorString() + ")");
         return;
     }
 
-    QSettings settings("A. Untergasser", "Filecalibur");
-    QString hashDeep_binPath = settings.value("hashdeep").toString();
+    if (program == "rhash") {
+        // RHash writes the same lines as hashdeep, but not the beginning of the list
+        QByteArray beginning = "%%%% HASHDEEP-1.0\n%%%% size," + hashes.join(",").toLatin1() + ",filename\n";
+        beginning.append("## Invoked from: " + QDir::currentPath().toUtf8() + "\n");
+        beginning.append("## $ rhash " + arguments.join(" ").toUtf8() + "\n## \n");
+        hashdeep_writeError = (hashdeep_partFile.write(beginning) != beginning.size());
+    }
 
     // Needed before the start, which can already report an error
-    hashRun = new DialogRunHashDeep(this);
+    hashRun = new DialogRunHashDeep(HashProgram::label(program), this);
     hashRun->show();
 
-    hashdeep_bin.start(hashDeep_binPath, command);
+    hashdeep_bin.start(HashProgram::path(program), arguments);
     hashdeep_bin.closeWriteChannel();
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
     if (hashdeep_bin.state() != QProcess::NotRunning) {
-        error->report(tr("HashDeep is still running in this window. Wait until it is finished or stop it."));
+        error->report(tr("%1 is still running in this window. Wait until it is finished or stop it.").arg(HashProgram::label(hashdeep_program)));
         event->ignore();
         return;
     }
@@ -116,8 +145,9 @@ void MainWindow::killHashDeep()
 void MainWindow::hashDeepUpdateError()
 {
     QByteArray newData = hashdeep_bin.readAllStandardError();
-    error->newErr(tr("HashDeep reported an error, files can be missing in the list: "));
-    // Like the lists, hashdeep writes its messages in UTF-8 on all systems
+    hashdeep_hasMessage = true;
+    error->newErr(tr("%1 reported an error, files can be missing in the list: ").arg(HashProgram::label(hashdeep_program)));
+    // Like the lists, the messages are in UTF-8 on all systems
     error->addLast(collectionText(newData));
 }
 
@@ -125,18 +155,24 @@ void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
     hashDeepUpdateList();
     hashdeep_partFile.close();
+    rhash_settings.reset();
     hashRun->reject();
 
+    // RHash ends with 1 if it could not read single files, hashdeep still ends with 0 then
+    bool onlySomeFailed = (hashdeep_program == "rhash") and (exitCode == 1);
     QString problem;
     if (hashdeep_writeError == true) {
         problem = tr("Error writing the list: ") + hashdeep_partFile.errorString();
     } else if (hashdeep_killed == true) {
-        problem = tr("HashDeep was stopped.");
+        problem = tr("%1 was stopped.").arg(HashProgram::label(hashdeep_program));
     } else if (exitStatus == QProcess::CrashExit) {
-        problem = tr("HashDeep crashed.");
-    } else if (exitCode != 0) {
-        problem = tr("HashDeep terminated unexpectedly.");
+        problem = tr("%1 crashed.").arg(HashProgram::label(hashdeep_program));
+    } else if ((exitCode != 0) and (onlySomeFailed == false)) {
+        problem = tr("%1 terminated unexpectedly.").arg(HashProgram::label(hashdeep_program));
     } else {
+        if ((exitCode != 0) and (hashdeep_hasMessage == false)) {
+            error->newErr(tr("%1 reported an error, files can be missing in the list: ").arg(HashProgram::label(hashdeep_program)));
+        }
         problem = finishHashList();
     }
 
@@ -158,10 +194,29 @@ void MainWindow::hashDeepUpdateList()
     if ((hashdeep_writeError == true) or (newData.isEmpty() == true)) {
         return;
     }
+#ifdef Q_OS_WIN
+    if (hashdeep_program == "rhash") {
+        // The beginning of the list is written without it, and no file name on Windows contains it
+        newData.replace('\r', "");
+    }
+#endif
     if ((hashdeep_partFile.write(newData) != newData.size()) or (hashdeep_partFile.flush() == false)) {
         hashdeep_writeError = true;
         hashdeep_bin.kill();
     }
+}
+
+// RHash also calculates the hashes of links. The same file would be listed twice and look like a
+// duplicate that can be deleted.
+static bool isLink(QByteArray path)
+{
+#ifdef Q_OS_WIN
+    return QFileInfo(collectionText(path)).isSymbolicLink();
+#else
+    // With the bytes of the path, so that unusual names work as well
+    struct stat info;
+    return (lstat(path.constData(), &info) == 0) and (S_ISLNK(info.st_mode));
+#endif
 }
 
 // Checks the list and saves it with its name, returns an empty text if all went well
@@ -176,9 +231,13 @@ QString MainWindow::finishHashList()
     output.open(hashdeep_resultFile, list);
     // A deleted file in the trash is no copy. Only if the trash itself was chosen, its files are wanted.
     bool leaveOutTrash = (isInTrash(hashdeep_folder.toUtf8() + "/") == false);
+    bool isEmpty = true;
     while (list.readLine() == true) {
         if ((leaveOutTrash == true) and (list.isComment() == false) and (isInTrash(list.path()) == true)) {
             hashdeep_trashFiles++;
+            continue;
+        }
+        if ((hashdeep_program == "rhash") and (list.isComment() == false) and (isLink(list.path()) == true)) {
             continue;
         }
         // In the hashed folder the list would contain itself, with the hash of an unfinished file
@@ -189,10 +248,16 @@ QString MainWindow::finishHashList()
         }
         if (isListItself == false) {
             output.writeLine(list.line());
+            if (list.isComment() == false) {
+                isEmpty = false;
+            }
         }
     }
     if (output.finish(list) == false) {
         return output.errorText();
+    }
+    if (isEmpty == true) {
+        error->newErr(tr("The list is empty, no files were found in: ") + hashdeep_folder);
     }
     hashdeep_partFile.remove();
     return "";
@@ -203,8 +268,9 @@ void MainWindow::hashDeepError(QProcess::ProcessError err)
     if(err == QProcess::FailedToStart) {
         hashdeep_partFile.close();
         hashdeep_partFile.remove();
+        rhash_settings.reset();
         hashRun->reject();
-        error->report(tr("HashDeep could not be started: ") + hashdeep_bin.program() + " (" + hashdeep_bin.errorString() + ")");
+        error->report(tr("%1 could not be started: ").arg(HashProgram::label(hashdeep_program)) + hashdeep_bin.program() + " (" + hashdeep_bin.errorString() + ")");
     }
 }
 
@@ -433,6 +499,12 @@ void MainWindow::on_actionSupport_triggered()
 void MainWindow::on_actionHashdeep_triggered()
 {
     QUrl urlLink("https://github.com/jessek/hashdeep/");
+    QDesktopServices::openUrl(urlLink);
+}
+
+void MainWindow::on_actionRhash_triggered()
+{
+    QUrl urlLink("https://github.com/rhash/RHash/");
     QDesktopServices::openUrl(urlLink);
 }
 

@@ -21,10 +21,48 @@
 ****************************************************************************/
 
 #include "dialoghelper.h"
+#include "collection.h"
+#include "hashtypes.h"
 
 void setChosen(QLineEdit *field, QString chosen)
 {
     if (chosen.isEmpty() == false) {
         field->setText(chosen);
+    }
+}
+
+void showHashes(QComboBox *box, QStringList fileNames)
+{
+    QStringList names;
+    bool isFirst = true;
+    for (const QString &fileName : fileNames) {
+        CollectionReader list;
+        if ((fileName.isEmpty() == true) or (list.open(fileName) == false)) {
+            continue;
+        }
+        if (isFirst == true) {
+            names = list.hashNames();
+            isFirst = false;
+            continue;
+        }
+        QStringList common;
+        for (const QString &name : names) {
+            if (list.hasHash(name) == true) {
+                common << name;
+            }
+        }
+        names = common;
+    }
+
+    QString chosen = box->currentData().toString();
+    box->clear();
+    for (const QString &name : names) {
+        box->addItem(hashLabel(name), name);
+    }
+    if (names.contains(chosen) == false) {
+        chosen = "sha1";
+    }
+    if (names.contains(chosen) == true) {
+        box->setCurrentIndex(box->findData(chosen));
     }
 }

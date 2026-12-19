@@ -80,10 +80,11 @@ a collision. For this application, collisions can be ignored.<br>
 <br>
 Filecalibur can calculate these hashes for all files in a folder, including all 
 files in its subfolders. To be precise, Filecalibur only collects your input and 
-runs the independent program 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a>, which calculates the 
-hashes and writes the results to a text file. I call this file a collection. In 
-this collection, each line corresponds to one file. It contains the file size, 
+runs an independent program, 
+<a href="http://md5deep.sourceforge.net/">hashDeep</a> or 
+<a href="https://github.com/rhash/RHash">RHash</a>, which calculates the hashes. 
+The results are saved in a text file. I call this file a collection. In this 
+collection, each line corresponds to one file. It contains the file size, 
 the different hashes and the filename with its path. A nice feature is that this 
 information does not depend on the software used to calculate it. A file will 
 have the same size, hash and path/name information with any other software. 
@@ -127,6 +128,7 @@ other computers. Try it out on uncritical data first, and use it for anything
 important only if you are confident that it works as intended. If you find a 
 bug, contact me with a description so that I can reproduce it.<br>
 It also uses <a href="http://md5deep.sourceforge.net/">hashDeep</a>, 
+<a href="https://github.com/rhash/RHash">RHash</a>, 
 <a href="http://rsync.samba.org/">rsync</a> (robocopy on Windows) and 
 <a href="http://winmerge.org/">WinMerge</a>, which are provided under their own 
 licenses.<br>
@@ -139,14 +141,21 @@ licenses.<br>
 <h3 id="hashDeep - Calculate Hashes" style="text-decoration: underline;">hashDeep - Calculate Hashes</h3>
 <p>Select hashDeep &raquo; Calculate Hashes from the menu. In the dialog window, 
 you have to provide the folder with the files to hash and the file where the 
-collection will be saved. Based on this information, 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a> calculates the hashes. 
-Filecalibur will display the collection once 
-<a href="http://md5deep.sourceforge.net/">hashDeep</a> has finished. Be aware 
-that each file has to be read completely to calculate the hash information. If 
-terabytes of data are processed, this calculation may take several hours or 
-days. In this case, it may be a good idea to run it overnight.
-<br>
+collection will be saved. Filecalibur runs 
+<a href="http://md5deep.sourceforge.net/">hashDeep</a> or 
+<a href="https://github.com/rhash/RHash">RHash</a> to calculate the hashes and 
+will display the collection once the program has finished. Be aware that each 
+file has to be read completely to calculate the hash information. If terabytes 
+of data are processed, this calculation may take several hours or days. In this 
+case, it may be a good idea to run it overnight.<br>
+The window shows which hashes are calculated. With "Change..." you can select 
+others. Two collections can only be compared if they have a hash in common. 
+hashDeep uses all processor cores, but it knows only MD5, SHA1, SHA256, TIGER 
+and WHIRLPOOL. RHash also knows SHA512, SHA3, BLAKE3 and many more. "Fastest" 
+uses hashDeep if it knows all selected hashes and the subfolders are included, 
+and otherwise RHash. You can also select one of the programs.<br>
+Links and files in the trash are left out of the collection, because they are no 
+copies.<br>
 </p>
 <h3 id="Collection - Modify Path" style="text-decoration: underline;">Collection - Modify Path</h3>
 <p>Select Collection &raquo; Modify Path from the menu. In the dialog window, you 
@@ -313,8 +322,12 @@ dialog window, you have to provide the collection file. For safety, and to avoid
 selecting a wrong collection by accident, you also have to provide the path 
 where Filecalibur is allowed to delete files. This path has to match the path of 
 the files in the collection. Filecalibur will remove every single file in the 
-collection from the storage system.<br>
-Be extremely careful with this function, as there is no undo.<br>
+collection from its folder.<br>
+The files are moved to the trash, so you can still restore them. The disk space 
+is only free again after you have emptied the trash. If a file cannot be moved 
+to the trash, for example because a drive has none, it stays and is reported. If 
+you select "Delete the files permanently", there is no undo, so be extremely 
+careful with it.<br>
 </p>
 <h3 id="Dangerous Tools - Delete Empty Directories" style="text-decoration: underline;">Dangerous Tools - Delete Empty Directories</h3>
 <p>Select Dangerous Tools &raquo; Delete Empty Directories from the menu. In the 

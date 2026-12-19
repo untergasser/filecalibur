@@ -21,6 +21,7 @@
 ****************************************************************************/
 
 #include "collection.h"
+#include "hashtypes.h"
 
 #include <QFileInfo>
 
@@ -34,21 +35,9 @@ static bool isNumber(QByteArray value)
     return value.isEmpty() == false;
 }
 
-static bool isHash(QByteArray type, QByteArray value)
+// The length is 0 for hashes that are not known
+static bool isHash(QByteArray value, int length)
 {
-    int length = 0;
-    if (type == "md5") {
-        length = 32;
-    } else if (type == "sha1") {
-        length = 40;
-    } else if (type == "sha256") {
-        length = 64;
-    } else if (type == "tiger") {
-        length = 48;
-    } else if (type == "whirlpool") {
-        length = 128;
-    }
-
     if (value.isEmpty() == true) {
         return false;
     }
@@ -104,6 +93,9 @@ bool CollectionReader::open(QString fileName)
     columns = columnNames.mid(5).split(',');
     if ((columnNames.startsWith("%%%% size,") == false) or (columns.size() < 3) or (columns.last() != "filename")) {
         return fail(tr("This is not a hashdeep list: %1").arg(fileName));
+    }
+    for (const QByteArray &column : columns) {
+        columnLengths << hashLength(column);
     }
     return true;
 }
@@ -171,7 +163,7 @@ bool CollectionReader::checkEntry()
         return false;
     }
     for (int i = 1; i < fields.size(); i++) {
-        if (isHash(columns.at(i), fields.at(i)) == false) {
+        if (isHash(fields.at(i), columnLengths.at(i)) == false) {
             return false;
         }
     }
@@ -196,6 +188,15 @@ QByteArray CollectionReader::columnLine() const
 bool CollectionReader::hasHash(QString type) const
 {
     return columns.indexOf(type.toLatin1()) > 0;
+}
+
+QStringList CollectionReader::hashNames() const
+{
+    QStringList names;
+    for (int i = 1; i < columns.size() - 1; i++) {
+        names << QString::fromLatin1(columns.at(i));
+    }
+    return names;
 }
 
 QByteArray CollectionReader::line() const

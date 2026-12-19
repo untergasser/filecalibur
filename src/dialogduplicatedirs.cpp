@@ -113,8 +113,9 @@ void DialogDuplicateDirs::on_pushButtonDeleteFile_clicked()
 }
 
 // The result of another list must not be saved by mistake
-void DialogDuplicateDirs::on_lineEditLoadFile_textChanged(const QString &)
+void DialogDuplicateDirs::on_lineEditLoadFile_textChanged(const QString &text)
 {
+    showHashes(ui->comboHash, QStringList() << text);
     clearResult();
     conflicts = PathConflicts();
 }
@@ -138,22 +139,7 @@ void DialogDuplicateDirs::on_pushButtonSearch_clicked()
         return;
     }
 
-    QString hashToUse = "XXX";
-    if (ui->radioMD5->isChecked()) {
-        hashToUse = "md5";
-    }
-    if (ui->radioSHA1->isChecked()) {
-        hashToUse = "sha1";
-    }
-    if (ui->radioSHA256->isChecked()) {
-        hashToUse = "sha256";
-    }
-    if (ui->radioTIGER->isChecked()) {
-        hashToUse = "tiger";
-    }
-    if (ui->radioWHIRLPOOL->isChecked()) {
-        hashToUse = "whirlpool";
-    }
+    QString hashToUse = ui->comboHash->currentData().toString();
 
     DuplicateDirs *found = new DuplicateDirs();
     if (dirs != nullptr) {

@@ -77,6 +77,16 @@ void DialogPositiveHashing::on_pushButtonSaveFile_clicked()
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
+void DialogPositiveHashing::on_lineEditLoadFile_textChanged(const QString &)
+{
+    showHashes(ui->comboHash, QStringList() << ui->lineEditLoadFile->text() << ui->lineEditLoadHash->text());
+}
+
+void DialogPositiveHashing::on_lineEditLoadHash_textChanged(const QString &)
+{
+    showHashes(ui->comboHash, QStringList() << ui->lineEditLoadFile->text() << ui->lineEditLoadHash->text());
+}
+
 void DialogPositiveHashing::on_buttonBox_accepted()
 {
     if (ui->lineEditLoadFile->text().isEmpty() ||
@@ -94,26 +104,15 @@ void DialogPositiveHashing::on_buttonBox_accepted()
     QSet<size_t> libraryPaths;
     int inBothLists = 0;
 
-    QString hashToUse = "XXX";
-    if (ui->radioMD5->isChecked()) {
-        hashToUse = "md5";
-    }
-    if (ui->radioSHA1->isChecked()) {
-        hashToUse = "sha1";
-    }
-    if (ui->radioSHA256->isChecked()) {
-        hashToUse = "sha256";
-    }
-    if (ui->radioTIGER->isChecked()) {
-        hashToUse = "tiger";
-    }
-    if (ui->radioWHIRLPOOL->isChecked()) {
-        hashToUse = "whirlpool";
-    }
+    QString hashToUse = ui->comboHash->currentData().toString();
 
     // Read the hashes of the library
     CollectionReader library;
     library.open(ui->lineEditLoadHash->text());
+    if (library.errorText().isEmpty() && hashToUse.isEmpty()) {
+        error->report(tr("Positive Hashing: Both lists have no hash in common."));
+        return;
+    }
     if (library.errorText().isEmpty() && library.hasHash(hashToUse) == false) {
         error->report(tr("Positive Hashing: Selected HASH does not exist in HASH file: ") + ui->lineEditLoadHash->text());
         return;

@@ -4,28 +4,28 @@
 <context>
     <name>CollectionReader</name>
     <message>
-        <location filename="collection.cpp" line="86"/>
+        <location filename="collection.cpp" line="75"/>
         <source>Error opening file: %1 (%2)</source>
         <translation>Fehler beim Öffnen der Datei: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="collection.cpp" line="98"/>
-        <location filename="collection.cpp" line="106"/>
+        <location filename="collection.cpp" line="87"/>
+        <location filename="collection.cpp" line="95"/>
         <source>This is not a hashdeep list: %1</source>
         <translation>Das ist keine hashdeep-Liste: %1</translation>
     </message>
     <message>
-        <location filename="collection.cpp" line="120"/>
+        <location filename="collection.cpp" line="112"/>
         <source>Error reading file: %1 (%2)</source>
         <translation>Fehler beim Lesen der Datei: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="collection.cpp" line="123"/>
+        <location filename="collection.cpp" line="115"/>
         <source>The last line is incomplete, the list may be cut off: %1</source>
         <translation>Die letzte Zeile ist unvollständig, die Liste ist vielleicht abgeschnitten: %1</translation>
     </message>
     <message>
-        <location filename="collection.cpp" line="143"/>
+        <location filename="collection.cpp" line="135"/>
         <source>Line %1 is damaged or belongs to a file name with a line break: %2</source>
         <translation>Zeile %1 ist beschädigt oder gehört zu einem Dateinamen mit Zeilenumbruch: %2</translation>
     </message>
@@ -33,13 +33,13 @@
 <context>
     <name>CollectionWriter</name>
     <message>
-        <location filename="collection.cpp" line="240"/>
+        <location filename="collection.cpp" line="241"/>
         <source>Error opening file for writing: %1 (%2)</source>
         <translation>Fehler beim Öffnen der Datei zum Schreiben: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="collection.cpp" line="259"/>
-        <location filename="collection.cpp" line="270"/>
+        <location filename="collection.cpp" line="260"/>
+        <location filename="collection.cpp" line="271"/>
         <source>Error writing file, the result was not saved: %1 (%2)</source>
         <translation>Fehler beim Schreiben der Datei, das Ergebnis wurde nicht gespeichert: %1 (%2)</translation>
     </message>
@@ -200,68 +200,68 @@
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="41"/>
-        <source>Select Algorithm to be used:</source>
-        <translation>Wähle die Algorithmen aus:</translation>
+        <source>Hashes that are calculated:</source>
+        <translation>Diese Hashes werden berechnet:</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.ui" line="50"/>
-        <source>MD5</source>
-        <translation>MD5</translation>
-    </message>
-    <message>
-        <location filename="dialogcalchash.ui" line="60"/>
-        <source>SHA1</source>
-        <translation>SHA1</translation>
-    </message>
-    <message>
-        <location filename="dialogcalchash.ui" line="70"/>
-        <source>SHA256</source>
-        <translation>SHA256</translation>
+        <location filename="dialogcalchash.ui" line="66"/>
+        <source>Change...</source>
+        <translation>Ändern...</translation>
     </message>
     <message>
         <location filename="dialogcalchash.ui" line="77"/>
-        <source>TIGER</source>
-        <translation>TIGER</translation>
+        <source>Program:</source>
+        <translation>Programm:</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.ui" line="84"/>
-        <source>WHIRLPOOL</source>
-        <translation>WHIRLPOOL</translation>
-    </message>
-    <message>
-        <location filename="dialogcalchash.ui" line="95"/>
+        <location filename="dialogcalchash.ui" line="114"/>
         <source>Hash Subdirectories (Recursive)</source>
         <translation>Inklusive Unterordner (rekursiv)</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.ui" line="118"/>
+        <location filename="dialogcalchash.ui" line="137"/>
         <source>Use Relative Path in Output File</source>
         <translation>Benutze relative Pfade in der Output-Datei</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.ui" line="140"/>
+        <location filename="dialogcalchash.ui" line="159"/>
         <source>Save Hash Information in Output File:</source>
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.ui" line="152"/>
+        <location filename="dialogcalchash.ui" line="171"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.cpp" line="53"/>
+        <location filename="dialogcalchash.cpp" line="40"/>
+        <source>Fastest</source>
+        <translation>Schnellstes</translation>
+    </message>
+    <message>
+        <location filename="dialogcalchash.cpp" line="63"/>
         <source>Select Directory to Hash</source>
         <translation>Wähle Verzeichnis zur Berechnung der Hashes aus</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.cpp" line="61"/>
+        <location filename="dialogcalchash.cpp" line="71"/>
         <source>Select a new File</source>
         <translation>Wähle neue Datei</translation>
     </message>
     <message>
-        <location filename="dialogcalchash.cpp" line="62"/>
+        <location filename="dialogcalchash.cpp" line="72"/>
         <source>Text Files (*.txt)</source>
         <translation>Textdateien (*.txt)</translation>
+    </message>
+    <message>
+        <location filename="dialogcalchash.cpp" line="104"/>
+        <source>%1 calculates these hashes.</source>
+        <translation>%1 berechnet diese Hashes.</translation>
+    </message>
+    <message>
+        <location filename="dialogcalchash.cpp" line="118"/>
+        <source>Calculate Hashes: </source>
+        <translation>Berechne Hashes: </translation>
     </message>
 </context>
 <context>
@@ -551,153 +551,133 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
     </message>
     <message>
         <location filename="dialogduplicatedirs.ui" line="42"/>
-        <location filename="dialogduplicatedirs.ui" line="373"/>
-        <location filename="dialogduplicatedirs.ui" line="397"/>
+        <location filename="dialogduplicatedirs.ui" line="362"/>
+        <location filename="dialogduplicatedirs.ui" line="386"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogduplicatedirs.ui" line="56"/>
-        <source>MD5</source>
-        <translation>MD5</translation>
-    </message>
-    <message>
-        <location filename="dialogduplicatedirs.ui" line="63"/>
-        <source>SHA1</source>
-        <translation>SHA1</translation>
-    </message>
-    <message>
-        <location filename="dialogduplicatedirs.ui" line="73"/>
-        <source>SHA256</source>
-        <translation>SHA256</translation>
-    </message>
-    <message>
-        <location filename="dialogduplicatedirs.ui" line="80"/>
-        <source>TIGER</source>
-        <translation>TIGER</translation>
+        <source>Compare with the hash:</source>
+        <translation>Vergleiche mit dem Hash:</translation>
     </message>
     <message>
         <location filename="dialogduplicatedirs.ui" line="87"/>
-        <source>WHIRLPOOL</source>
-        <translation>WHIRLPOOL</translation>
-    </message>
-    <message>
-        <location filename="dialogduplicatedirs.ui" line="98"/>
         <source>Show only the top directory of copied directories</source>
         <translation>Bei kopierten Ordnern nur den obersten anzeigen</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="121"/>
+        <location filename="dialogduplicatedirs.ui" line="110"/>
         <source>Equal files at least:</source>
         <translation>Gleiche Dateien mindestens:</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="144"/>
+        <location filename="dialogduplicatedirs.ui" line="133"/>
         <source>Search</source>
         <translation>Suchen</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="191"/>
+        <location filename="dialogduplicatedirs.ui" line="180"/>
         <source>Directory</source>
         <translation>Ordner</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="196"/>
+        <location filename="dialogduplicatedirs.ui" line="185"/>
         <source>Files</source>
         <translation>Dateien</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="201"/>
+        <location filename="dialogduplicatedirs.ui" line="190"/>
         <source>Duplicates</source>
         <translation>Doppelt</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="206"/>
+        <location filename="dialogduplicatedirs.ui" line="195"/>
         <source>Missing</source>
         <translation>Fehlen</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="211"/>
+        <location filename="dialogduplicatedirs.ui" line="200"/>
         <source>New</source>
         <translation>Neu</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="216"/>
+        <location filename="dialogduplicatedirs.ui" line="205"/>
         <source>Changed</source>
         <translation>Geändert</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="221"/>
+        <location filename="dialogduplicatedirs.ui" line="210"/>
         <source>Larger</source>
         <translation>Größer</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="226"/>
+        <location filename="dialogduplicatedirs.ui" line="215"/>
         <source>Smaller</source>
         <translation>Kleiner</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="231"/>
+        <location filename="dialogduplicatedirs.ui" line="220"/>
         <source>Newer</source>
         <translation>Neuer</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="236"/>
+        <location filename="dialogduplicatedirs.ui" line="225"/>
         <source>Older</source>
         <translation>Älter</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="246"/>
+        <location filename="dialogduplicatedirs.ui" line="235"/>
         <source>Keep this Directory</source>
         <translation>Diesen Ordner behalten</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="256"/>
+        <location filename="dialogduplicatedirs.ui" line="245"/>
         <source>Reference Directories...</source>
         <translation>Referenzordner...</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="297"/>
+        <location filename="dialogduplicatedirs.ui" line="286"/>
         <source>Files that differ from the kept directory:</source>
         <translation>Dateien, die vom Behalten-Ordner abweichen:</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="314"/>
+        <location filename="dialogduplicatedirs.ui" line="303"/>
         <source>File</source>
         <translation>Datei</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="319"/>
+        <location filename="dialogduplicatedirs.ui" line="308"/>
         <source>Difference</source>
         <translation>Unterschied</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="324"/>
+        <location filename="dialogduplicatedirs.ui" line="313"/>
         <source>Size</source>
         <translation>Größe</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="329"/>
+        <location filename="dialogduplicatedirs.ui" line="318"/>
         <source>Size in kept Directory</source>
         <translation>Größe im Behalten-Ordner</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="334"/>
+        <location filename="dialogduplicatedirs.ui" line="323"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="339"/>
+        <location filename="dialogduplicatedirs.ui" line="328"/>
         <source>Date in kept Directory</source>
         <translation>Datum im Behalten-Ordner</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="361"/>
+        <location filename="dialogduplicatedirs.ui" line="350"/>
         <source>Save List of Files to KEEP:</source>
         <translation>Speichere Liste der Dateien, die BLEIBEN:</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.ui" line="385"/>
+        <location filename="dialogduplicatedirs.ui" line="374"/>
         <source>Save List of Files to DELETE:</source>
         <translation>Speichere Liste der Dateien zum LÖSCHEN:</translation>
     </message>
@@ -734,98 +714,98 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="177"/>
-        <location filename="dialogduplicatedirs.cpp" line="414"/>
+        <location filename="dialogduplicatedirs.cpp" line="163"/>
+        <location filename="dialogduplicatedirs.cpp" line="400"/>
         <source>Find Duplicate Directories: </source>
         <translation>Finde doppelte Ordner: </translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="207"/>
+        <location filename="dialogduplicatedirs.cpp" line="193"/>
         <source>Comparing the directories...</source>
         <translation>Vergleiche die Ordner...</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="207"/>
+        <location filename="dialogduplicatedirs.cpp" line="193"/>
         <source>Continue without Dates</source>
         <translation>Ohne Datum weiter</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="230"/>
+        <location filename="dialogduplicatedirs.cpp" line="216"/>
         <source>Keep: %1</source>
         <translation>Behalten: %1</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="340"/>
+        <location filename="dialogduplicatedirs.cpp" line="326"/>
         <source>... and %1 more</source>
         <translation>... und %1 weitere</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="350"/>
+        <location filename="dialogduplicatedirs.cpp" line="336"/>
         <source>missing</source>
         <translation>fehlt</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="353"/>
+        <location filename="dialogduplicatedirs.cpp" line="339"/>
         <source>new</source>
         <translation>neu</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="358"/>
+        <location filename="dialogduplicatedirs.cpp" line="344"/>
         <source>same size</source>
         <translation>gleich groß</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="360"/>
+        <location filename="dialogduplicatedirs.cpp" line="346"/>
         <source>larger</source>
         <translation>größer</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="362"/>
+        <location filename="dialogduplicatedirs.cpp" line="348"/>
         <source>smaller</source>
         <translation>kleiner</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="366"/>
+        <location filename="dialogduplicatedirs.cpp" line="352"/>
         <source>date unknown</source>
         <translation>Datum unbekannt</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="368"/>
+        <location filename="dialogduplicatedirs.cpp" line="354"/>
         <source>same date</source>
         <translation>gleiches Datum</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="370"/>
+        <location filename="dialogduplicatedirs.cpp" line="356"/>
         <source>newer</source>
         <translation>neuer</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="372"/>
+        <location filename="dialogduplicatedirs.cpp" line="358"/>
         <source>older</source>
         <translation>älter</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="375"/>
+        <location filename="dialogduplicatedirs.cpp" line="361"/>
         <source>changed: %1, %2</source>
         <translation>geändert: %1, %2</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="389"/>
+        <location filename="dialogduplicatedirs.cpp" line="375"/>
         <source>No duplicate directories were found.</source>
         <translation>Es wurden keine doppelten Ordner gefunden.</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="391"/>
+        <location filename="dialogduplicatedirs.cpp" line="377"/>
         <source>%1 groups of directories. %2 of %3 files are put on the list of files to delete (%4).</source>
         <translation>%1 Gruppen von Ordnern. %2 von %3 Dateien kommen auf die Löschliste (%4).</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="396"/>
+        <location filename="dialogduplicatedirs.cpp" line="382"/>
         <source>%1 other duplicates stay.</source>
         <translation>%1 andere Duplikate bleiben.</translation>
     </message>
     <message>
-        <location filename="dialogduplicatedirs.cpp" line="410"/>
+        <location filename="dialogduplicatedirs.cpp" line="396"/>
         <source>Find Duplicate Directories: Both lists have the same file name.</source>
         <translation>Finde doppelte Ordner: Beide Listen haben denselben Dateinamen.</translation>
     </message>
@@ -921,62 +901,42 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="49"/>
-        <location filename="dialogfindduplicates.ui" line="194"/>
+        <location filename="dialogfindduplicates.ui" line="183"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogfindduplicates.ui" line="60"/>
-        <source>MD5</source>
-        <translation>MD5</translation>
+        <source>Compare with the hash:</source>
+        <translation>Vergleiche mit dem Hash:</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="67"/>
-        <source>SHA1</source>
-        <translation>SHA1</translation>
-    </message>
-    <message>
-        <location filename="dialogfindduplicates.ui" line="77"/>
-        <source>SHA256</source>
-        <translation>SHA256</translation>
-    </message>
-    <message>
-        <location filename="dialogfindduplicates.ui" line="84"/>
-        <source>TIGER</source>
-        <translation>TIGER</translation>
-    </message>
-    <message>
-        <location filename="dialogfindduplicates.ui" line="91"/>
-        <source>WHIRLPOOL</source>
-        <translation>WHIRLPOOL</translation>
-    </message>
-    <message>
-        <location filename="dialogfindduplicates.ui" line="113"/>
+        <location filename="dialogfindduplicates.ui" line="102"/>
         <source>Sort the files by path first</source>
         <translation>Dateien vorher nach Pfad sortieren</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="120"/>
+        <location filename="dialogfindduplicates.ui" line="109"/>
         <source>Write to the output file:</source>
         <translation>In die Output-Datei schreiben:</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="142"/>
+        <location filename="dialogfindduplicates.ui" line="131"/>
         <source>All equal files</source>
         <translation>Alle gleichen Dateien</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="152"/>
+        <location filename="dialogfindduplicates.ui" line="141"/>
         <source>Only the first one of equal files</source>
         <translation>Nur die erste von gleichen Dateien</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="159"/>
+        <location filename="dialogfindduplicates.ui" line="148"/>
         <source>All equal files except the first one</source>
         <translation>Alle gleichen Dateien außer der ersten</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.ui" line="182"/>
+        <location filename="dialogfindduplicates.ui" line="171"/>
         <source>Save Hash Information in Output File:</source>
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
@@ -1001,12 +961,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="170"/>
+        <location filename="dialogfindduplicates.cpp" line="160"/>
         <source>Find Duplicates: </source>
         <translation>Finde Duplikate: </translation>
     </message>
     <message>
-        <location filename="dialogfindduplicates.cpp" line="105"/>
+        <location filename="dialogfindduplicates.cpp" line="95"/>
         <source>Find Duplicates: Selected HASH does not exist in INPUT file: </source>
         <translation>Finde Duplikate: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
@@ -1083,6 +1043,29 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <location filename="dialogfindlongname.cpp" line="81"/>
         <source>Find Long Names: </source>
         <translation>Finde lange Namen: </translation>
+    </message>
+</context>
+<context>
+    <name>DialogHashTypes</name>
+    <message>
+        <location filename="dialoghashtypes.ui" line="14"/>
+        <source>Select Hashes</source>
+        <translation>Hashes auswählen</translation>
+    </message>
+    <message>
+        <location filename="dialoghashtypes.ui" line="20"/>
+        <source>Tick the hashes that should be calculated. Two lists can only be compared if they have a hash in common.</source>
+        <translation>Hake die Hashes an, die berechnet werden sollen. Zwei Listen lassen sich nur vergleichen, wenn sie einen Hash gemeinsam haben.</translation>
+    </message>
+    <message>
+        <location filename="dialoghashtypes.ui" line="37"/>
+        <source>Hash</source>
+        <translation>Hash</translation>
+    </message>
+    <message>
+        <location filename="dialoghashtypes.ui" line="42"/>
+        <source>Calculated by</source>
+        <translation>Berechnet von</translation>
     </message>
 </context>
 <context>
@@ -1284,43 +1267,23 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="49"/>
-        <location filename="dialognegativehashing.ui" line="112"/>
-        <location filename="dialognegativehashing.ui" line="146"/>
+        <location filename="dialognegativehashing.ui" line="101"/>
+        <location filename="dialognegativehashing.ui" line="135"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="60"/>
-        <source>MD5</source>
-        <translation>MD5</translation>
+        <source>Compare with the hash:</source>
+        <translation>Vergleiche mit dem Hash:</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.ui" line="67"/>
-        <source>SHA1</source>
-        <translation>SHA1</translation>
-    </message>
-    <message>
-        <location filename="dialognegativehashing.ui" line="77"/>
-        <source>SHA256</source>
-        <translation>SHA256</translation>
-    </message>
-    <message>
-        <location filename="dialognegativehashing.ui" line="84"/>
-        <source>TIGER</source>
-        <translation>TIGER</translation>
-    </message>
-    <message>
-        <location filename="dialognegativehashing.ui" line="91"/>
-        <source>WHIRLPOOL</source>
-        <translation>WHIRLPOOL</translation>
-    </message>
-    <message>
-        <location filename="dialognegativehashing.ui" line="100"/>
+        <location filename="dialognegativehashing.ui" line="89"/>
         <source>Select Hash-File with the HASH-values for Matching:</source>
         <translation>Wähle eine HASH-Datei mit den Hashwerten aus:</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.ui" line="134"/>
+        <location filename="dialognegativehashing.ui" line="123"/>
         <source>Save Hash Information in Output File:</source>
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
@@ -1347,33 +1310,38 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="88"/>
+        <location filename="dialognegativehashing.cpp" line="98"/>
         <source>Negative Hashing: INPUT file and HASH file are the same file.</source>
         <translation>Negativer Hashvergleich: INPUT-Datei und HASH-Datei sind dieselbe Datei.</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="120"/>
+        <location filename="dialognegativehashing.cpp" line="109"/>
+        <source>Negative Hashing: Both lists have no hash in common.</source>
+        <translation>Negativer Hashvergleich: Die beiden Listen haben keinen Hash gemeinsam.</translation>
+    </message>
+    <message>
+        <location filename="dialognegativehashing.cpp" line="119"/>
         <source>Hash-File</source>
         <translation>HASH-Datei</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="130"/>
-        <location filename="dialognegativehashing.cpp" line="163"/>
+        <location filename="dialognegativehashing.cpp" line="129"/>
+        <location filename="dialognegativehashing.cpp" line="162"/>
         <source>Negative Hashing: </source>
         <translation>Negativer Hashvergleich: </translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="144"/>
+        <location filename="dialognegativehashing.cpp" line="143"/>
         <source>Test-File</source>
         <translation>TEST-Datei</translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="114"/>
+        <location filename="dialognegativehashing.cpp" line="113"/>
         <source>Negative Hashing: Selected HASH does not exist in HASH file: </source>
         <translation>Negativer Hashvergleich: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
-        <location filename="dialognegativehashing.cpp" line="139"/>
+        <location filename="dialognegativehashing.cpp" line="138"/>
         <source>Negative Hashing: Selected HASH does not exist in INPUT file: </source>
         <translation>Negativer Hashvergleich: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
@@ -1393,23 +1361,31 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
     <message>
         <location filename="dialogoptions.ui" line="37"/>
         <location filename="dialogoptions.ui" line="63"/>
+        <location filename="dialogoptions.ui" line="89"/>
         <source>Select Executable</source>
         <translation>Wähle Programm</translation>
     </message>
     <message>
         <location filename="dialogoptions.ui" line="51"/>
+        <source>Path to RHash binary:</source>
+        <translation>Pfad zum Programm RHash:</translation>
+    </message>
+    <message>
+        <location filename="dialogoptions.ui" line="77"/>
         <source>Path to Diff binary:</source>
         <translation>Pfad zum Vergleichsprogramm:</translation>
     </message>
     <message>
-        <location filename="dialogoptions.cpp" line="58"/>
-        <location filename="dialogoptions.cpp" line="66"/>
+        <location filename="dialogoptions.cpp" line="55"/>
+        <location filename="dialogoptions.cpp" line="63"/>
+        <location filename="dialogoptions.cpp" line="71"/>
         <source>Select an Executable</source>
         <translation>Wähle ein Programm</translation>
     </message>
     <message>
-        <location filename="dialogoptions.cpp" line="59"/>
-        <location filename="dialogoptions.cpp" line="67"/>
+        <location filename="dialogoptions.cpp" line="56"/>
+        <location filename="dialogoptions.cpp" line="64"/>
+        <location filename="dialogoptions.cpp" line="72"/>
         <source>Executables (*.exe);;All Files (*.*)</source>
         <translation>Programme (*.exe);;Alle Dateien (*.*)</translation>
     </message>
@@ -1511,43 +1487,23 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="49"/>
-        <location filename="dialogpositivehashing.ui" line="112"/>
-        <location filename="dialogpositivehashing.ui" line="146"/>
+        <location filename="dialogpositivehashing.ui" line="101"/>
+        <location filename="dialogpositivehashing.ui" line="135"/>
         <source>Select File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="60"/>
-        <source>MD5</source>
-        <translation>MD5</translation>
+        <source>Compare with the hash:</source>
+        <translation>Vergleiche mit dem Hash:</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.ui" line="67"/>
-        <source>SHA1</source>
-        <translation>SHA1</translation>
-    </message>
-    <message>
-        <location filename="dialogpositivehashing.ui" line="77"/>
-        <source>SHA256</source>
-        <translation>SHA256</translation>
-    </message>
-    <message>
-        <location filename="dialogpositivehashing.ui" line="84"/>
-        <source>TIGER</source>
-        <translation>TIGER</translation>
-    </message>
-    <message>
-        <location filename="dialogpositivehashing.ui" line="91"/>
-        <source>WHIRLPOOL</source>
-        <translation>WHIRLPOOL</translation>
-    </message>
-    <message>
-        <location filename="dialogpositivehashing.ui" line="100"/>
+        <location filename="dialogpositivehashing.ui" line="89"/>
         <source>Select Hash-File with the HASH-values for Matching:</source>
         <translation>Wähle eine HASH-Datei mit den Hashwerten aus:</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.ui" line="134"/>
+        <location filename="dialogpositivehashing.ui" line="123"/>
         <source>Save Hash Information in Output File:</source>
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
@@ -1574,38 +1530,43 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="88"/>
+        <location filename="dialogpositivehashing.cpp" line="98"/>
         <source>Positive Hashing: INPUT file and HASH file are the same file.</source>
         <translation>Positiver Hashvergleich: INPUT-Datei und HASH-Datei sind dieselbe Datei.</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="124"/>
+        <location filename="dialogpositivehashing.cpp" line="113"/>
+        <source>Positive Hashing: Both lists have no hash in common.</source>
+        <translation>Positiver Hashvergleich: Die beiden Listen haben keinen Hash gemeinsam.</translation>
+    </message>
+    <message>
+        <location filename="dialogpositivehashing.cpp" line="123"/>
         <source>Hash-File</source>
         <translation>HASH-Datei</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="137"/>
-        <location filename="dialogpositivehashing.cpp" line="173"/>
+        <location filename="dialogpositivehashing.cpp" line="136"/>
+        <location filename="dialogpositivehashing.cpp" line="172"/>
         <source>Positive Hashing: </source>
         <translation>Positiver Hashvergleich: </translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="151"/>
+        <location filename="dialogpositivehashing.cpp" line="150"/>
         <source>Test-File</source>
         <translation>TEST-Datei</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="179"/>
+        <location filename="dialogpositivehashing.cpp" line="178"/>
         <source>Positive Hashing: %1 files of the result are listed in the HASH file with the same path. They are the same files, not copies. If you delete them based on this result, their content can be lost.</source>
         <translation>Positiver Hashvergleich: %1 Dateien des Ergebnisses stehen mit demselben Pfad auch in der HASH-Datei. Es sind dieselben Dateien, keine Kopien. Löschst du sie anhand dieses Ergebnisses, kann ihr Inhalt verloren gehen.</translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="118"/>
+        <location filename="dialogpositivehashing.cpp" line="117"/>
         <source>Positive Hashing: Selected HASH does not exist in HASH file: </source>
         <translation>Positiver Hashvergleich: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
-        <location filename="dialogpositivehashing.cpp" line="146"/>
+        <location filename="dialogpositivehashing.cpp" line="145"/>
         <source>Positive Hashing: Selected HASH does not exist in INPUT file: </source>
         <translation>Positiver Hashvergleich: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
@@ -1888,17 +1849,17 @@ Ist das der richtige ZIEL-Ordner?</translation>
     <name>DialogRunHashDeep</name>
     <message>
         <location filename="dialogrunhashdeep.ui" line="14"/>
-        <source>HashDeep Running...</source>
-        <translation>HashDeep läuft...</translation>
+        <source>%1 Running...</source>
+        <translation>%1 läuft...</translation>
     </message>
     <message>
         <location filename="dialogrunhashdeep.ui" line="20"/>
-        <source>HashDeep is running and will stop by itself when it is finished.
+        <source>%1 is running and will stop by itself when it is finished.
 
 To calculate the hashes, all files have to be read.
 
 Depending on the size and number of the files, this may take several hours.</source>
-        <translation>HashDeep läuft und beendet sich selbst, wenn die Berechnung abgeschlossen ist.
+        <translation>%1 läuft und beendet sich selbst, wenn die Berechnung abgeschlossen ist.
 
 Um die Hashwerte zu berechnen, müssen alle Dateien komplett gelesen werden.
 
@@ -1906,8 +1867,8 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
     </message>
     <message>
         <location filename="dialogrunhashdeep.ui" line="55"/>
-        <source>Kill HashDeep (not recommended)</source>
-        <translation>Beende HashDeep (nicht empfohlen)</translation>
+        <source>Kill %1 (not recommended)</source>
+        <translation>Beende %1 (nicht empfohlen)</translation>
     </message>
 </context>
 <context>
@@ -1974,6 +1935,34 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
     </message>
 </context>
 <context>
+    <name>HashProgram</name>
+    <message>
+        <location filename="hashtypes.cpp" line="164"/>
+        <source>hashDeep cannot calculate %1. Select RHash or other hashes.</source>
+        <translation>hashDeep kann %1 nicht berechnen. Wähle RHash oder andere Hashes.</translation>
+    </message>
+    <message>
+        <location filename="hashtypes.cpp" line="168"/>
+        <source>hashDeep cannot leave out the subdirectories. Select RHash or include the subdirectories.</source>
+        <translation>hashDeep kann die Unterordner nicht weglassen. Wähle RHash oder nimm die Unterordner dazu.</translation>
+    </message>
+    <message>
+        <location filename="hashtypes.cpp" line="182"/>
+        <source>hashDeep cannot calculate %1, and RHash was not found. Install RHash or select other hashes.</source>
+        <translation>hashDeep kann %1 nicht berechnen, und RHash wurde nicht gefunden. Installiere RHash oder wähle andere Hashes.</translation>
+    </message>
+    <message>
+        <location filename="hashtypes.cpp" line="184"/>
+        <source>hashDeep cannot leave out the subdirectories, and RHash was not found. Install RHash or include the subdirectories.</source>
+        <translation>hashDeep kann die Unterordner nicht weglassen, und RHash wurde nicht gefunden. Installiere RHash oder nimm die Unterordner dazu.</translation>
+    </message>
+    <message>
+        <location filename="hashtypes.cpp" line="188"/>
+        <source>Neither hashDeep nor RHash was found. Enter the path of one of them in the settings.</source>
+        <translation>Weder hashDeep noch RHash wurde gefunden. Trage in den Einstellungen den Pfad von einem der beiden ein.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <location filename="mainwindow.ui" line="14"/>
@@ -2006,217 +1995,229 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
         <translation>Benötigte Software</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="92"/>
+        <location filename="mainwindow.ui" line="93"/>
         <source>Collection</source>
         <translation>Collection</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="129"/>
+        <location filename="mainwindow.ui" line="130"/>
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="134"/>
+        <location filename="mainwindow.ui" line="135"/>
         <source>Calculate Hashes</source>
         <translation>Berechne Hashes</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="139"/>
+        <location filename="mainwindow.ui" line="140"/>
         <source>Exit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="144"/>
+        <location filename="mainwindow.ui" line="145"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="149"/>
+        <location filename="mainwindow.ui" line="150"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="159"/>
+        <location filename="mainwindow.ui" line="160"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="154"/>
+        <location filename="mainwindow.ui" line="155"/>
         <source>Sync Directories</source>
         <translation>Synchronisiere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="114"/>
+        <location filename="mainwindow.ui" line="115"/>
         <source>Duplicates</source>
         <translation>Duplikate</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="164"/>
+        <location filename="mainwindow.ui" line="165"/>
         <source>Modify Path</source>
         <translation>Ändere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="169"/>
+        <location filename="mainwindow.ui" line="170"/>
         <source>Remove Path</source>
         <translation>Entferne Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="174"/>
+        <location filename="mainwindow.ui" line="175"/>
         <source>Join Files</source>
         <translation>Kombiniere Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="179"/>
+        <location filename="mainwindow.ui" line="180"/>
         <source>Extract Path</source>
         <translation>Extrahiere Pfad</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="184"/>
+        <location filename="mainwindow.ui" line="185"/>
         <source>Remove Files</source>
         <translation>Entferne Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="189"/>
+        <location filename="mainwindow.ui" line="190"/>
         <source>Add Files</source>
         <translation>Füge Dateien hinzu</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="194"/>
+        <location filename="mainwindow.ui" line="195"/>
         <source>Compare Files</source>
         <translation>Vergleiche zwei Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="199"/>
+        <location filename="mainwindow.ui" line="200"/>
         <source>Positive Hashing</source>
         <translation>Positiver Hashvergleich</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="204"/>
+        <location filename="mainwindow.ui" line="205"/>
         <source>Negative Hashing</source>
         <translation>Negativer Hashvergleich</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="209"/>
+        <location filename="mainwindow.ui" line="210"/>
         <source>Find Duplicates</source>
         <translation>Finde Duplikate</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="214"/>
+        <location filename="mainwindow.ui" line="215"/>
         <source>Find Duplicate Directories</source>
         <translation>Finde doppelte Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="219"/>
+        <location filename="mainwindow.ui" line="220"/>
         <source>Delete Files from List</source>
         <translation>Lösche Dateien nach Listeneinträgen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="224"/>
+        <location filename="mainwindow.ui" line="225"/>
         <source>Delete Empty Directories</source>
         <translation>Lösche leere Ordner</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="229"/>
+        <location filename="mainwindow.ui" line="230"/>
         <source>Hashdeep</source>
         <translation>HashDeep</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="249"/>
+        <location filename="mainwindow.ui" line="235"/>
+        <source>RHash</source>
+        <translation>RHash</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.ui" line="255"/>
         <source>Filecalibur on GitHub</source>
         <translation>Filecalibur auf GitHub</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="259"/>
+        <location filename="mainwindow.ui" line="265"/>
         <source>Find Long Names</source>
         <translation>Finde lange Namen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="234"/>
+        <location filename="mainwindow.ui" line="240"/>
         <source>WinMerge</source>
         <translation>WinMerge</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="239"/>
+        <location filename="mainwindow.ui" line="245"/>
         <source>Check for Updates</source>
         <translation>Nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="244"/>
+        <location filename="mainwindow.ui" line="250"/>
         <source>Manual Online</source>
         <translation>Handbuch online</translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="254"/>
+        <location filename="mainwindow.ui" line="260"/>
         <source>Manual</source>
         <translation>Handbuch</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="70"/>
-        <source>HashDeep is still running in this window, the new run was not started.</source>
-        <translation>HashDeep läuft in diesem Fenster noch, der neue Lauf wurde nicht gestartet.</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="85"/>
+        <location filename="mainwindow.cpp" line="96"/>
+        <location filename="mainwindow.cpp" line="109"/>
         <source>Error opening file for writing: </source>
         <translation>Fehler beim Öffnen der Datei zum Schreiben: </translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="103"/>
-        <source>HashDeep is still running in this window. Wait until it is finished or stop it.</source>
-        <translation>HashDeep läuft in diesem Fenster noch. Warte, bis es fertig ist, oder beende es.</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="119"/>
-        <source>HashDeep reported an error, files can be missing in the list: </source>
-        <translation>HashDeep meldet einen Fehler, in der Liste können Dateien fehlen: </translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="132"/>
+        <location filename="mainwindow.cpp" line="165"/>
         <source>Error writing the list: </source>
         <translation>Fehler beim Schreiben der Liste: </translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="134"/>
-        <source>HashDeep was stopped.</source>
-        <translation>HashDeep wurde abgebrochen.</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="136"/>
-        <source>HashDeep crashed.</source>
-        <translation>HashDeep ist abgestürzt.</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="138"/>
-        <source>HashDeep terminated unexpectedly.</source>
-        <translation>HashDeep wurde unerwartet beendet.</translation>
-    </message>
-    <message>
-        <location filename="mainwindow.cpp" line="146"/>
+        <location filename="mainwindow.cpp" line="182"/>
         <source>%1 files are in the trash. They were left out of the list, because they do not count as copies.</source>
         <translation>%1 Dateien liegen im Papierkorb. Sie fehlen in der Liste, weil sie nicht als Kopien zählen.</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="150"/>
+        <location filename="mainwindow.cpp" line="186"/>
         <source> The list must not be used, it is saved as: </source>
         <translation> Die Liste darf nicht benutzt werden, sie liegt hier: </translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="207"/>
-        <source>HashDeep could not be started: </source>
-        <translation>HashDeep konnte nicht gestartet werden: </translation>
+        <location filename="mainwindow.cpp" line="75"/>
+        <source>%1 is still running in this window, the new run was not started.</source>
+        <translation>%1 läuft in diesem Fenster noch, der neue Lauf wurde nicht gestartet.</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="275"/>
+        <location filename="mainwindow.cpp" line="132"/>
+        <source>%1 is still running in this window. Wait until it is finished or stop it.</source>
+        <translation>%1 läuft in diesem Fenster noch. Warte, bis es fertig ist, oder beende es.</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="149"/>
+        <location filename="mainwindow.cpp" line="174"/>
+        <source>%1 reported an error, files can be missing in the list: </source>
+        <translation>%1 meldet einen Fehler, in der Liste können Dateien fehlen: </translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="167"/>
+        <source>%1 was stopped.</source>
+        <translation>%1 wurde abgebrochen.</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="169"/>
+        <source>%1 crashed.</source>
+        <translation>%1 ist abgestürzt.</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="171"/>
+        <source>%1 terminated unexpectedly.</source>
+        <translation>%1 wurde unerwartet beendet.</translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="260"/>
+        <source>The list is empty, no files were found in: </source>
+        <translation>Die Liste ist leer, es wurden keine Dateien gefunden in: </translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="273"/>
+        <source>%1 could not be started: </source>
+        <translation>%1 konnte nicht gestartet werden: </translation>
+    </message>
+    <message>
+        <location filename="mainwindow.cpp" line="341"/>
         <source> files</source>
         <translation> Dateien</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="292"/>
+        <location filename="mainwindow.cpp" line="358"/>
         <source>Select a File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="292"/>
+        <location filename="mainwindow.cpp" line="358"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
         <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>

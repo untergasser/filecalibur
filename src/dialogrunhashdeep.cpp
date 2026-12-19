@@ -23,11 +23,14 @@
 #include "dialogrunhashdeep.h"
 #include "ui_dialogrunhashdeep.h"
 
-DialogRunHashDeep::DialogRunHashDeep(QWidget *parent) :
+DialogRunHashDeep::DialogRunHashDeep(QString program, QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogRunHashDeep)
 {
     ui->setupUi(this);
+    setWindowTitle(windowTitle().arg(program));
+    ui->label->setText(ui->label->text().arg(program));
+    ui->pushButton->setText(ui->pushButton->text().arg(program));
     connect(ui->pushButton, SIGNAL(released()), this->parent(), SLOT(killHashDeep()));
 }
 

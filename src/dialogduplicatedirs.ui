@@ -51,42 +51,31 @@
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
      <item>
-      <widget class="QRadioButton" name="radioMD5">
+      <widget class="QLabel" name="labelHash">
        <property name="text">
-        <string>MD5</string>
+        <string>Compare with the hash:</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QRadioButton" name="radioSHA1">
-       <property name="text">
-        <string>SHA1</string>
-       </property>
-       <property name="checked">
-        <bool>true</bool>
+      <widget class="QComboBox" name="comboHash">
+       <property name="sizeAdjustPolicy">
+        <enum>QComboBox::AdjustToContents</enum>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QRadioButton" name="radioSHA256">
-       <property name="text">
-        <string>SHA256</string>
+      <spacer name="spacerHash">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QRadioButton" name="radioTIGER">
-       <property name="text">
-        <string>TIGER</string>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QRadioButton" name="radioWHIRLPOOL">
-       <property name="text">
-        <string>WHIRLPOOL</string>
-       </property>
-      </widget>
+      </spacer>
      </item>
     </layout>
    </item>

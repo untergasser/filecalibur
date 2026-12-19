@@ -22,10 +22,9 @@
 
 #include "dialogcalchash.h"
 #include "ui_dialogcalchash.h"
+#include "dialoghashtypes.h"
 #include "dialoghelper.h"
-
-#include <QFileInfo>
-
+#include "hashtypes.h"
 
 DialogCalcHash::DialogCalcHash(QWidget *parent) :
     QDialog(parent),
@@ -33,7 +32,18 @@ DialogCalcHash::DialogCalcHash(QWidget *parent) :
 {
     ui->setupUi(this);
     this->setAttribute(Qt::WA_DeleteOnClose);
-    connect(this, SIGNAL(runHashDeep(QStringList,QString)), this->parent(), SLOT(run_hashdeep(QStringList,QString)));
+    connect(this, SIGNAL(runHashes(QString,QStringList,QStringList,QString)), this->parent(), SLOT(runHashes(QString,QStringList,QStringList,QString)));
+
+    QSettings settings("A. Untergasser", "Filecalibur");
+    QString program = settings.value("hashProgram").toString();
+    hashes = selectedHashes();
+    ui->comboProgram->addItem(tr("Fastest"), "fastest");
+    ui->comboProgram->addItem(HashProgram::label("hashdeep"), "hashdeep");
+    ui->comboProgram->addItem(HashProgram::label("rhash"), "rhash");
+    if (ui->comboProgram->findData(program) >= 0) {
+        ui->comboProgram->setCurrentIndex(ui->comboProgram->findData(program));
+    }
+    showHashes();
 }
 
 DialogCalcHash::~DialogCalcHash()
@@ -62,53 +72,59 @@ void DialogCalcHash::on_pushButtonSaveFile_clicked()
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
+void DialogCalcHash::on_pushButtonHashes_clicked()
+{
+    DialogHashTypes selection(hashes, this);
+    if (selection.exec() == QDialog::Accepted) {
+        hashes = selection.selectedNames();
+        saveSelectedHashes(hashes);
+        showHashes();
+    }
+}
+
+void DialogCalcHash::on_comboProgram_currentIndexChanged(int)
+{
+    showHashes();
+}
+
+void DialogCalcHash::on_checkRecursive_toggled(bool)
+{
+    showHashes();
+}
+
+// Shows the selected hashes and which program is used for them
+void DialogCalcHash::showHashes()
+{
+    ui->labelHashes->setText(hashLabels(hashes));
+    QString problem;
+    QString program = HashProgram::choose(ui->comboProgram->currentData().toString(), hashes, ui->checkRecursive->isChecked(), &problem);
+    if (program.isEmpty() == true) {
+        ui->labelProgram->setText(problem);
+    } else {
+        ui->labelProgram->setText(tr("%1 calculates these hashes.").arg(HashProgram::label(program)));
+    }
+}
+
 void DialogCalcHash::on_buttonBox_accepted()
 {
-    QStringList hashes;
-    if (ui->checkMD5->isChecked() == true) {
-        hashes << "md5";
-    }
-    if (ui->checkSHA1->isChecked() == true) {
-        hashes << "sha1";
-    }
-    if (ui->checkSHA256->isChecked() == true) {
-        hashes << "sha256";
-    }
-    if (ui->checkTIGER->isChecked() == true) {
-        hashes << "tiger";
-    }
-    if (ui->checkWHIRLPOOL->isChecked() == true) {
-        hashes << "whirlpool";
-    }
-
     QString folder = ui->lineEditPath->text();
     if (folder.isEmpty() || ui->lineEditSaveFile->text().isEmpty() || hashes.isEmpty()) {
         error->reportEmptyField();
+        return;
+    }
+    QString problem;
+    QString program = HashProgram::choose(ui->comboProgram->currentData().toString(), hashes, ui->checkRecursive->isChecked(), &problem);
+    if (program.isEmpty() == true) {
+        error->report(tr("Calculate Hashes: ") + problem);
         return;
     }
 
     QSettings settings("A. Untergasser", "Filecalibur");
     settings.setValue("workPlace", folder);
     settings.setValue("dataPlace", ui->lineEditSaveFile->text());
+    settings.setValue("hashProgram", ui->comboProgram->currentData().toString());
 
-    QStringList command;
-    if (ui->checkRecursive->isChecked() == true) {
-        command << "-r";
-    }
-    if (ui->checkRelPath->isChecked() == true) {
-        command << "-l";
-    }
-#ifndef Q_OS_WIN
-    // Only real files, as hashdeep does on Windows. Behind a link the same file
-    // would be listed twice and look like a duplicate that can be deleted.
-    command << "-o" << "f";
-    if (QFileInfo(folder).isDir() && folder.endsWith("/") == false) {
-        // With the slash the chosen folder itself can be a link
-        folder.append("/");
-    }
-#endif
-    command << "-c" << hashes.join(",");
-    command << folder;
-
-    emit runHashDeep(command, ui->lineEditSaveFile->text());
+    QStringList arguments = HashProgram::arguments(program, hashes, folder,
+                                                   ui->checkRecursive->isChecked(), ui->checkRelPath->isChecked());
+    emit runHashes(program, hashes, arguments, ui->lineEditSaveFile->text());
 }

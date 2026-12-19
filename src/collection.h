@@ -29,6 +29,7 @@
 #include <QFile>
 #include <QSaveFile>
 #include <QString>
+#include <QStringList>
 
 // Files may be deleted based on the hashdeep lists (collections). All lists are
 // read and written here, so that no entry gets lost or changed unnoticed.
@@ -49,6 +50,7 @@ public:
     QByteArray titleLine() const;
     QByteArray columnLine() const;
     bool hasHash(QString type) const;
+    QStringList hashNames() const;
 
     // The current line without its line end
     QByteArray line() const;
@@ -74,6 +76,7 @@ private:
     QByteArray title;
     QByteArray columnNames;
     QByteArrayList columns;
+    QList<int> columnLengths;
 
     QByteArray current;
     QByteArrayList fields;

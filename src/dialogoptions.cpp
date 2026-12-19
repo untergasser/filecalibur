@@ -23,6 +23,7 @@
 #include "dialogoptions.h"
 #include "ui_dialogoptions.h"
 #include "dialoghelper.h"
+#include "hashtypes.h"
 
 #include <QDir>
 
@@ -33,12 +34,8 @@ DialogOptions::DialogOptions(QWidget *parent) :
     ui->setupUi(this);
 
     QSettings settings("A. Untergasser", "Filecalibur");
-    QString hashprog = settings.value("hashdeep").toString();
-    if (hashprog.isEmpty()) {
-        ui->lineEditHashdeep->setText("C:\\Program Files\\filecalibur\\hashdeep\\hashdeep.exe");
-    } else {
-        ui->lineEditHashdeep->setText(hashprog);
-    }
+    ui->lineEditHashdeep->setText(HashProgram::path("hashdeep"));
+    ui->lineEditRhash->setText(HashProgram::path("rhash"));
     QString diffprog = settings.value("diff").toString();
     if (diffprog.isEmpty()) {
         ui->lineEditDiff->setText("C:\\Program Files\\WinMerge\\WinMergeU.exe");
@@ -60,6 +57,14 @@ void DialogOptions::on_pushButtonHashdeep_clicked()
     setChosen(ui->lineEditHashdeep, QDir::toNativeSeparators(hashprog));
 }
 
+void DialogOptions::on_pushButtonRhash_clicked()
+{
+    QString hashprog = QFileDialog::getOpenFileName
+                    (this, tr("Select an Executable"),
+                     ui->lineEditRhash->text(), tr("Executables (*.exe);;All Files (*.*)"));
+    setChosen(ui->lineEditRhash, QDir::toNativeSeparators(hashprog));
+}
+
 void DialogOptions::on_pushButtonDiff_clicked()
 {
     QString diffprog = QFileDialog::getOpenFileName
@@ -75,6 +80,10 @@ void DialogOptions::on_buttonBox_accepted()
     QString hashprog = ui->lineEditHashdeep->text();
     hashprog = QDir::toNativeSeparators(hashprog);
     settings.setValue("hashdeep", hashprog);
+
+    QString rhashprog = ui->lineEditRhash->text();
+    rhashprog = QDir::toNativeSeparators(rhashprog);
+    settings.setValue("rhash", rhashprog);
 
     QString diffprog = ui->lineEditDiff->text();
     diffprog = QDir::toNativeSeparators(diffprog);
