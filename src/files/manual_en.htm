@@ -127,9 +127,9 @@ other computers. Try it out on uncritical data first, and use it for anything
 important only if you are confident that it works as intended. If you find a 
 bug, contact me with a description so that I can reproduce it.<br>
 It also uses <a href="http://md5deep.sourceforge.net/">hashDeep</a>, 
-<a href="http://rsync.samba.org/">rsync</a> and 
+<a href="http://rsync.samba.org/">rsync</a> (robocopy on Windows) and 
 <a href="http://winmerge.org/">WinMerge</a>, which are provided under their own 
-licenses. You find the licenses in the respective folders of Filecalibur.<br>
+licenses.<br>
 <br>
 </p>
 <h2 id="Functions" style="text-decoration: underline;">Functions</h2>
@@ -228,15 +228,14 @@ folders on different drives, first use the Modify Path function to turn the
 absolute paths, which differ, into relative paths. Also sort the files to have 
 the same order in both collections. Now the comparison is more informative.<br>
 </p>
-<h3 id="Dangerous Tools - Rsync Directories" style="text-decoration: underline;">Dangerous Tools - Sync Directories</h3>
+<h3 id="Dangerous Tools - Sync Directories" style="text-decoration: underline;">Dangerous Tools - Sync Directories</h3>
 <p>Select Dangerous Tools &raquo; Sync Directories from the menu. In the dialog 
 window, you have to provide a source folder and a target folder. Filecalibur 
-will use <a href="http://rsync.samba.org/">rsync</a> to copy all files from the 
-source folder to the target folder. If "Delete Files..." is selected, all files 
-that are absent in the source folder are deleted in the target folder. This is 
-useful to sync folders between backups. If only a few files changed, 
-<a href="http://rsync.samba.org/">rsync</a> is much faster than copying the 
-folders.<br>
+will use <a href="http://rsync.samba.org/">rsync</a> (robocopy on Windows) to 
+copy all files from the source folder to the target folder. If "Delete Files..." 
+is selected, all files that are absent in the source folder are deleted in the 
+target folder. This is useful to sync folders between backups. If only a few 
+files changed, syncing is much faster than copying the folders.<br>
 Be extremely careful with this function: If you mix up the folders and sync an 
 empty folder (now source) to your backup (now target), all your backup data is 
 deleted! Both folders will be in sync, as both will be empty now!<br>
@@ -274,9 +273,9 @@ Filecalibur can help with the second type of backup. If you don't have any
 backup on the external drive yet, just copy the files with your regular file 
 manager - it's faster than <a href="http://rsync.samba.org/">rsync</a>. From 
 then on, you just want to transfer the changes from your system to your external 
-backup. Here, <a href="http://rsync.samba.org/">rsync</a> is much faster and 
-will copy only the changed files to your external drive (see Dangerous Tools - 
-Sync Directories).<br>
+backup. Here, <a href="http://rsync.samba.org/">rsync</a> (robocopy on Windows) 
+is much faster and will copy only the changed files to your external drive (see 
+Dangerous Tools - Sync Directories).<br>
 The remaining question is: Are both copies identical? To find out, we calculate 
 the hashes of the original drive/folder as well as the backup drive/folder (see 
 hashDeep - Calculate Hashes). That takes time, but once done, the collection can 
@@ -321,10 +320,11 @@ file with the old collection saved on the backup drive (see Collection - Compare
 Files). All differences should be within the header information. Otherwise, the 
 backup was changed during storage, which is not a good sign. With this step, you 
 have also confirmed that the entire backup is still readable without errors.<br><br>
-3) Now we sync the data. We use <a href="http://rsync.samba.org/">rsync</a> to 
-copy the changes to your external drive (see Dangerous Tools - Sync 
-Directories). Be really careful with the source and target folders. If you mix 
-them up, you sync your old backup to the source folder and lose all new changes.<br><br>
+3) Now we sync the data. We use <a href="http://rsync.samba.org/">rsync</a> 
+(robocopy on Windows) to copy the changes to your external drive (see Dangerous 
+Tools - Sync Directories). Be really careful with the source and target folders. 
+If you mix them up, you sync your old backup to the source folder and lose all 
+new changes.<br><br>
 4) Again, the remaining question is: Is the copy identical? To find out, we 
 calculate the hashes of the external drive/folder (see hashDeep - Calculate 
 Hashes), remove the absolute path in the file and sort the output (see 

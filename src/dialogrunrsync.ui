@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Rsync Running...</string>
+   <string>Sync Running...</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -28,7 +28,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Kill rsync (not recommended)</string>
+        <string>Kill Sync (not recommended)</string>
        </property>
       </widget>
      </item>

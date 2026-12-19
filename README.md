@@ -22,7 +22,8 @@ Filecalibur needs Windows 10 (version 1809) or newer.
    https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip
 
 Filecalibur opens its settings at the first start. Select 
-`hashdeep64.exe` and `WinMergeU.exe` there.
+`hashdeep64.exe` and `WinMergeU.exe` there. Robocopy, which 
+Filecalibur uses to sync folders, is part of Windows.
 
 Install on Linux
 ----------------
@@ -158,9 +159,8 @@ only if you are confident that it works as intended. If you
 find a bug, contact me with a description so that I can 
 reproduce it.  
   
-It also uses hashDeep, rsync and WinMerge, which are 
-provided under their own licenses. You find the licenses in 
-the respective folders of Filecalibur.
+It also uses hashDeep, rsync (robocopy on Windows) and 
+WinMerge, which are provided under their own licenses.
 
 Functions
 ---------
@@ -294,12 +294,13 @@ Dangerous Tools - Sync Directories
 ----------------------------------
 Select Dangerous Tools » Sync Directories from the menu. In 
 the dialog window, you have to provide a source folder and a 
-target folder. Filecalibur will use rsync to copy all files 
-from the source folder to the target folder. If "Delete 
-Files..." is selected, all files that are absent in the 
-source folder are deleted in the target folder. This is 
-useful to sync folders between backups. If only a few files 
-changed, rsync is much faster than copying the folders.  
+target folder. Filecalibur will use rsync (robocopy on 
+Windows) to copy all files from the source folder to the 
+target folder. If "Delete Files..." is selected, all files 
+that are absent in the source folder are deleted in the 
+target folder. This is useful to sync folders between 
+backups. If only a few files changed, syncing is much faster 
+than copying the folders.  
 Be extremely careful with this function: If you mix up the 
 folders and sync an empty folder (now source) to your backup 
 (now target), all your backup data is deleted! Both folders 
@@ -351,9 +352,10 @@ Filecalibur can help with the second type of backup. If you
 don't have any backup on the external drive yet, just copy 
 the files with your regular file manager - it's faster than 
 rsync. From then on, you just want to transfer the changes 
-from your system to your external backup. Here, rsync is 
-much faster and will copy only the changed files to your 
-external drive (see Dangerous Tools - Sync Directories).  
+from your system to your external backup. Here, rsync 
+(robocopy on Windows) is much faster and will copy only the 
+changed files to your external drive (see Dangerous Tools - 
+Sync Directories).  
   
 The remaining question is: Are both copies identical? To 
 find out, we calculate the hashes of the original 
@@ -420,11 +422,11 @@ Otherwise, the backup was changed during storage, which is
 not a good sign. With this step, you have also confirmed 
 that the entire backup is still readable without errors.  
   
-3) Now we sync the data. We use rsync to copy the changes to 
-your external drive (see Dangerous Tools - Sync 
-Directories). Be really careful with the source and target 
-folders. If you mix them up, you sync your old backup to the 
-source folder and lose all new changes.  
+3) Now we sync the data. We use rsync (robocopy on Windows) 
+to copy the changes to your external drive (see Dangerous 
+Tools - Sync Directories). Be really careful with the source 
+and target folders. If you mix them up, you sync your old 
+backup to the source folder and lose all new changes.  
   
 4) Again, the remaining question is: Is the copy identical? 
 To find out, we calculate the hashes of the external 

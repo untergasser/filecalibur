@@ -773,12 +773,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialognegativehashing.ui" line="14"/>
         <source>Negative Hashing</source>
-        <translation>Negative Hashberechnung</translation>
+        <translation>Negativer Hashvergleich</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="27"/>
         <source>Negative Matching: Only files of the Test-File whose hash is NOT present in the Hash-File will be written to the output file.</source>
-        <translation>Negative Hashberechnung: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash NICHT in der Hash-Datei vorkommt.</translation>
+        <translation>Negativer Hashvergleich: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash NICHT in der Hash-Datei vorkommt.</translation>
     </message>
     <message>
         <location filename="dialognegativehashing.ui" line="37"/>
@@ -852,27 +852,27 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialognegativehashing.cpp" line="108"/>
         <source>Negative Hashing: Error opening HASH file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der HASH-Datei: </translation>
+        <translation>Negativer Hashvergleich: Fehler beim Öffnen der HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="120"/>
         <source>Negative Hashing: Selected HASH does not exist in HASH file: </source>
-        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
+        <translation>Negativer Hashvergleich: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="168"/>
         <source>Negative Hashing: Error opening INPUT file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der INPUT-Datei: </translation>
+        <translation>Negativer Hashvergleich: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="172"/>
         <source>Negative Hashing: Error opening OUTPUT file: </source>
-        <translation>Negative Hashberechnung: Fehler beim Öffnen der OUTPUT-Datei: </translation>
+        <translation>Negativer Hashvergleich: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialognegativehashing.cpp" line="187"/>
         <source>Negative Hashing: Selected HASH does not exist in INPUT file: </source>
-        <translation>Negative Hashberechnung: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
+        <translation>Negativer Hashvergleich: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -916,12 +916,12 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogpositivehashing.ui" line="14"/>
         <source>Positive Hashing</source>
-        <translation>Positive Hashberechnung</translation>
+        <translation>Positiver Hashvergleich</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="27"/>
         <source>Positive Matching: Only files of the Test-File whose hash IS present in the Hash-File will be written to the output file.</source>
-        <translation>Positive Hashberechnung: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash in der Hash-Datei VORKOMMT.</translation>
+        <translation>Positiver Hashvergleich: In die Output-Datei werden nur Dateien der Test-Datei geschrieben, deren Hash in der Hash-Datei VORKOMMT.</translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.ui" line="37"/>
@@ -995,27 +995,27 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte und es gibt keine Undo
     <message>
         <location filename="dialogpositivehashing.cpp" line="108"/>
         <source>Positive Hashing: Error opening HASH file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der HASH-Datei: </translation>
+        <translation>Positiver Hashvergleich: Fehler beim Öffnen der HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="120"/>
         <source>Positive Hashing: Selected HASH does not exist in HASH file: </source>
-        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
+        <translation>Positiver Hashvergleich: Ausgewählter HASH existiert nicht in HASH-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="168"/>
         <source>Positive Hashing: Error opening INPUT file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der INPUT-Datei: </translation>
+        <translation>Positiver Hashvergleich: Fehler beim Öffnen der INPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="172"/>
         <source>Positive Hashing: Error opening OUTPUT file: </source>
-        <translation>Positive Hashberechnung: Fehler beim Öffnen der OUTPUT-Datei: </translation>
+        <translation>Positiver Hashvergleich: Fehler beim Öffnen der OUTPUT-Datei: </translation>
     </message>
     <message>
         <location filename="dialogpositivehashing.cpp" line="187"/>
         <source>Positive Hashing: Selected HASH does not exist in INPUT file: </source>
-        <translation>Positive Hashberechnung: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
+        <translation>Positiver Hashvergleich: Ausgewählter HASH existiert nicht in INPUT-Datei: </translation>
     </message>
 </context>
 <context>
@@ -1156,13 +1156,13 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
     <name>DialogRunRsync</name>
     <message>
         <location filename="dialogrunrsync.ui" line="14"/>
-        <source>Rsync Running...</source>
-        <translation>Rsync läuft...</translation>
+        <source>Sync Running...</source>
+        <translation>Synchronisation läuft...</translation>
     </message>
     <message>
         <location filename="dialogrunrsync.ui" line="31"/>
-        <source>Kill rsync (not recommended)</source>
-        <translation>Beende rsync (nicht empfohlen)</translation>
+        <source>Kill Sync (not recommended)</source>
+        <translation>Beende Synchronisation (nicht empfohlen)</translation>
     </message>
     <message>
         <location filename="dialogrunrsync.cpp" line="96"/>
@@ -1280,12 +1280,12 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
     <message>
         <location filename="mainwindow.ui" line="178"/>
         <source>Positive Hashing</source>
-        <translation>Positive Hashberechnung</translation>
+        <translation>Positiver Hashvergleich</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="183"/>
         <source>Negative Hashing</source>
-        <translation>Negative Hashberechnung</translation>
+        <translation>Negativer Hashvergleich</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="188"/>

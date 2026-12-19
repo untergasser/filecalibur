@@ -138,9 +138,8 @@ dann f&uuml;r irgendetwas Wichtiges, wenn du sicher bist, dass sie so
 funktioniert, wie sie soll. Sollte ein Bug auftreten, kontaktiere mich bitte mit 
 einer Beschreibung, sodass ich den Fehler reproduzieren kann.<br>
 Diese Software nutzt <a href="http://md5deep.sourceforge.net/">hashDeep</a>, 
-<a href="http://rsync.samba.org/">rsync</a> und 
-<a href="http://winmerge.org/">WinMerge</a>, deren Lizenzen im jeweiligen 
-Unterordner von Filecalibur zu finden sind.<br>
+<a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) und 
+<a href="http://winmerge.org/">WinMerge</a>, die unter eigenen Lizenzen stehen.<br>
 <br>
 </p>
 <h2 id="Funktionen" style="text-decoration: underline;">Funktionen</h2>
@@ -159,7 +158,7 @@ Hash zu berechnen. Wenn Terabytes an Daten verarbeitet werden m&uuml;ssen, kann
 diese Berechnung schon Tage dauern. In diesem Fall kann es sinnvoll sein, die 
 Berechnung &uuml;ber Nacht laufen zu lassen.<br>
 </p>
-<h3 id="Collection - &auml;ndere Pfad" style="text-decoration: underline;">Collection - &Auml;ndere Pfad</h3>
+<h3 id="Collection - &Auml;ndere Pfad" style="text-decoration: underline;">Collection - &Auml;ndere Pfad</h3>
 <p>Im Men&uuml; Collection &raquo; &Auml;ndere Pfad ausw&auml;hlen. Im 
 Dialogfenster muss die zu bearbeitende Collectiondatei angegeben werden, in der 
 Regel ist schon die aktuelle Datei eingetragen. Zuletzt muss die Collectiondatei 
@@ -203,8 +202,8 @@ werden, in der das Ergebnis gespeichert wird. Der Inhalt beider Collections wird
 zusammengef&uuml;hrt und in der neuen Collection gespeichert. Das ist 
 n&uuml;tzlich, um Ordner zu einer Collection hinzuzuf&uuml;gen.<br>
 </p>
-<h3 id="Collection - Positive Hashberechnung" style="text-decoration: underline;">Collection - Positive Hashberechnung</h3>
-<p>Im Men&uuml; Collection &raquo; Positive Hashberechnung ausw&auml;hlen. Im 
+<h3 id="Collection - Positiver Hashvergleich" style="text-decoration: underline;">Collection - Positiver Hashvergleich</h3>
+<p>Im Men&uuml; Collection &raquo; Positiver Hashvergleich ausw&auml;hlen. Im 
 Dialogfenster muss eine Test-Collectiondatei angegeben werden, in der Regel ist 
 schon die aktuelle Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothek 
 ausgew&auml;hlt werden. Zuletzt muss die Collectiondatei angegeben werden, in 
@@ -214,9 +213,9 @@ wenn ein Hashwert in der Hash-Bibliothek vorhanden ist, werden die
 Dateiinformationen der Test-Collection in der neuen Collection gespeichert. Das 
 ist n&uuml;tzlich, um identische Dateien in verschiedenen Collections zu finden.<br>
 </p>
-<h3 id="Collection - Negative Hashberechnung" style="text-decoration: underline;">Collection - Negative Hashberechnung</h3>
+<h3 id="Collection - Negativer Hashvergleich" style="text-decoration: underline;">Collection - Negativer Hashvergleich</h3>
 <p>
-Im Men&uuml; Collection &raquo; Negative Hashberechnung ausw&auml;hlen. Im 
+Im Men&uuml; Collection &raquo; Negativer Hashvergleich ausw&auml;hlen. Im 
 Dialogfenster muss eine Test-Collectiondatei angegeben werden, in der Regel ist 
 schon die aktuelle Datei eingetragen. Zus&auml;tzlich muss eine Hash-Bibliothek 
 ausgew&auml;hlt werden. Zuletzt muss die Collectiondatei angegeben werden, in 
@@ -254,20 +253,20 @@ relative Pfade umzuwandeln. Die Collections sollten auch sortiert werden, damit
 die Dateien in beiden Collections die gleiche Reihenfolge haben. So ist der 
 Vergleich viel aussagekr&auml;ftiger.<br>
 </p>
-<h3 id="Gef&auml;hrliche Werkzeuge - Rsync Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner</h3>
+<h3 id="Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner</h3>
 <p>
 Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Synchronisiere Ordner 
 ausw&auml;hlen. Im Dialogfenster m&uuml;ssen ein Quellordner und ein Zielordner 
 angegeben werden. Filecalibur wird <a href="http://rsync.samba.org/">rsync</a> 
-benutzen, um alle Dateien vom Quellordner in den Zielordner zu kopieren. Wenn 
-"L&ouml;sche Dateien..." ausgew&auml;hlt ist, so werden alle Dateien, die im 
-Quellordner fehlen, auch im Zielordner gel&ouml;scht. Das ist n&uuml;tzlich, um 
-den Inhalt zweier Ordner abzugleichen.<br>
+(unter Windows robocopy) benutzen, um alle Dateien vom Quellordner in den 
+Zielordner zu kopieren. Wenn "L&ouml;sche Dateien..." ausgew&auml;hlt ist, so 
+werden alle Dateien, die im Quellordner fehlen, auch im Zielordner 
+gel&ouml;scht. Das ist n&uuml;tzlich, um den Inhalt zweier Ordner abzugleichen.<br>
 Achtung: Sei sehr vorsichtig mit dieser Funktion. Wenn die Ordner vertauscht 
 werden und ein leerer Ordner als Quellordner und der Originalordner als 
 Zielordner angegeben werden, l&ouml;scht 
-<a href="http://rsync.samba.org/">rsync</a> alles im Zielordner! Danach sind 
-beide Ordner leer und haben den gleichen Inhalt!<br>
+<a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) alles im 
+Zielordner! Danach sind beide Ordner leer und haben den gleichen Inhalt!<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach Listeneintr&auml;gen</h3>
 <p>
@@ -309,9 +308,9 @@ man noch kein Backup hat, sollte man die Daten einfach auf den externen
 Datentr&auml;ger kopieren - das ist schneller als 
 <a href="http://rsync.samba.org/">rsync</a>. Hat man jedoch schon ein Backup, 
 m&ouml;chte man eigentlich nur die ver&auml;nderten Dateien &uuml;berspielen. 
-Hier ist <a href="http://rsync.samba.org/">rsync</a> viel schneller, weil es 
-herausfindet, was es kopieren muss, und nur das &uuml;bertr&auml;gt (siehe 
-Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner).<br>
+Hier ist <a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) 
+viel schneller, weil es herausfindet, was es kopieren muss, und nur das 
+&uuml;bertr&auml;gt (siehe Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner).<br>
 Aber es bleibt die Frage offen: Sind beide Kopien absolut identisch? Um sicher 
 zu sein, berechnen wir die Hashes des Originalordners und des Backupordners 
 (siehe hashDeep - Berechne Hashes). Das braucht Zeit. Wenn die Berechnung fertig 
@@ -337,8 +336,8 @@ Beim n&auml;chsten Backup sind wir nun wirklich vorsichtig. Es l&auml;uft in
 vier Schritten ab:<br><br>
 1) Sind die Daten, die wir kopieren wollen, noch in Ordnung? Dazu berechnen wir 
 die Hashes der Quelldateien (siehe hashDeep - Berechne Hashes) und vergleichen 
-sie mit der Collectiondatei des alten Backups (siehe Collection - Negative 
-Hashberechnung). Nutzt man die neue Collection als Test-Collection und die alte 
+sie mit der Collectiondatei des alten Backups (siehe Collection - Negativer 
+Hashvergleich). Nutzt man die neue Collection als Test-Collection und die alte 
 Backupcollection als Hash-Bibliothek, so zeigt uns Filecalibur nur die neuen 
 Dateien und die Dateien mit &Auml;nderungen an, die &uuml;berschrieben werden. 
 Tauscht man die beiden Collections, so erh&auml;lt man nur die alten Dateien, 
@@ -365,11 +364,11 @@ anzeigen zu lassen (siehe Collection - Vergleiche zwei Dateien). Alle
 ver&auml;ndert, was kein gutes Zeichen ist. Falls ja, hat man auch 
 &uuml;berpr&uuml;ft, dass das gesamte Backup noch fehlerfrei lesbar ist.<br><br>
 3) Jetzt synchronisieren wir die Daten. Mit 
-<a href="http://rsync.samba.org/">rsync</a> werden die Dateien auf das externe 
-Medium geschrieben (siehe Gef&auml;hrliche Werkzeuge - Synchronisiere Ordner). 
-Sei besonders vorsichtig mit dem Quell- und dem Zielordner. Falls sie 
-verwechselt werden, &uuml;berschreibt man die neuen Daten mit dem alten Backup 
-und verliert alle &Auml;nderungen seit dem letzten Backup.<br><br>
+<a href="http://rsync.samba.org/">rsync</a> (unter Windows robocopy) werden die 
+Dateien auf das externe Medium geschrieben (siehe Gef&auml;hrliche Werkzeuge - 
+Synchronisiere Ordner). Sei besonders vorsichtig mit dem Quell- und dem 
+Zielordner. Falls sie verwechselt werden, &uuml;berschreibt man die neuen Daten 
+mit dem alten Backup und verliert alle &Auml;nderungen seit dem letzten Backup.<br><br>
 4) Jetzt bleibt wieder die Frage: Sind die Kopien absolut identisch? Um sicher 
 zu sein, berechnen wir die Hashes des externen Mediums (siehe hashDeep - 
 Berechne Hashes), wandeln die absoluten Pfade in relative um und sortieren die 
@@ -391,7 +390,7 @@ Unterordnern wir Duplikate vermuten (siehe hashDeep - Berechne Hashes). Danach
 behalten wir nur die Duplikate (siehe Collection - Finde Duplikate). Jetzt 
 k&ouml;nnen wir sie analysieren.<br>
 </p>
-<h3 id="Unterschiede Auffinden" style="text-decoration: underline;">Unterschiede auffinden</h3>
+<h3 id="Unterschiede auffinden" style="text-decoration: underline;">Unterschiede auffinden</h3>
 <p>Manchmal m&ouml;chte man wissen, ob sich Dateien ge&auml;ndert haben. Eventuell 
 will man sehen, welche Dateien ge&auml;ndert werden, wenn man eine bestimmte 
 Software aufruft. Oder man m&ouml;chte die Unterschiede zwischen zwei 
@@ -402,8 +401,8 @@ Hashes). Jetzt nutzen wir die zu untersuchende Software. Dann berechnen wir die
 Hashwerte des Ordners ein zweites Mal und speichern sie als "Nachher"-Collection 
 (siehe hashDeep - Berechne Hashes). Jetzt m&uuml;ssen beide Collections sortiert 
 werden, um die gleiche Reihenfolge zu erhalten (siehe Collection - &Auml;ndere 
-Pfad), und dann vergleichen wir sie (siehe Collection - Negative 
-Hashberechnung). Nutzt man die "Nachher"-Collection als Test-Collection und die 
+Pfad), und dann vergleichen wir sie (siehe Collection - Negativer 
+Hashvergleich). Nutzt man die "Nachher"-Collection als Test-Collection und die 
 "Ursprung"-Collection als Hash-Bibliothek, so zeigt uns Filecalibur nur die 
 neuen Dateien und die Dateien mit &Auml;nderungen an. Tauscht man die beiden 
 Collections, so erh&auml;lt man nur die alten Dateien, die gel&ouml;scht wurden, 
@@ -427,8 +426,8 @@ Zuerst w&uuml;rde ich eine Kopie aller Ordner machen, um keine Daten zu
 verlieren, falls das total schiefl&auml;uft. Dann berechnen wir die Hashwerte 
 jedes einzelnen Ordners (siehe hashDeep - Berechne Hashes). Danach machen wir 
 ein positives Matching mit dem "Arbeit"-Ordner als Test-Collection und dem 
-"Kamera"-Ordner als Hash-Bibliothek (siehe Collection - Positive 
-Hashberechnung). Die resultierenden Dateien sind im "Kamera"-Ordner und im 
+"Kamera"-Ordner als Hash-Bibliothek (siehe Collection - Positiver 
+Hashvergleich). Die resultierenden Dateien sind im "Kamera"-Ordner und im 
 "Arbeit"-Ordner identisch, es sind die unver&auml;nderten. Wir l&ouml;schen sie 
 aus dem "Arbeit"-Ordner, indem wir das Ergebnis des positiven Matchings nutzen 
 (siehe Gef&auml;hrliche Werkzeuge - L&ouml;sche Dateien nach 
