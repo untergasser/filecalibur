@@ -1,20 +1,57 @@
 Filecalibur
 -----------
 
-Download and Compile
---------------------
+Install on Windows
+------------------
+Filecalibur needs Windows 10 (version 1809) or newer.
 
-Download and install Git for Windows:
-https://git-scm.com/download/win
+1. Install Git for Windows:  
+   https://git-scm.com/download/win
+2. Install Qt 6:  
+   https://www.qt.io/download-open-source  
+   The installer asks for a Qt account. Select Qt 6 with 
+   "MinGW 64-bit", the matching MinGW compiler and Qt 
+   Creator.
+3. Open Git Bash and download the source code:  
+   `git clone https://github.com/untergasser/filecalibur.git`
+4. Open `filecalibur/src/Filecalibur.pro` in Qt Creator, 
+   select the "MinGW 64-bit" kit and click Run.
+5. Install WinMerge:  
+   https://winmerge.org
+6. Download hashDeep and unzip it:  
+   https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip
 
-Install Qt:
-https://www.qt.io/download
+Filecalibur opens its settings at the first start. Select 
+`hashdeep64.exe` and `WinMergeU.exe` there.
 
-Open Git Bash:
-`git clone https://github.com/untergasser/filecalibur.git filecalibur
+Install on Linux
+----------------
+The commands are for Ubuntu 26.04, other distributions have 
+similar packages. Filecalibur uses hashdeep to calculate the 
+hashes and rsync to sync folders. meld is for Compare Files: 
+It shows two collections side by side and marks the 
+differences, as WinMerge does on Windows.
 
-Open and compile in Qt:
-filecalibur/src/Filecalibur.pro
+```sh
+sudo apt install git build-essential qt6-base-dev hashdeep rsync meld
+git clone https://github.com/untergasser/filecalibur.git
+mkdir -p filecalibur/build-linux
+cd filecalibur/build-linux
+qmake6 ../src/Filecalibur.pro
+make -j4
+./Filecalibur
+```
+
+Filecalibur opens its settings at the first start. Enter 
+`hashdeep` and `meld` there, without a path.
+
+To start Filecalibur from any folder, copy it to the system: 
+`sudo cp Filecalibur /usr/local/bin/`
+
+Qt Creator is optional on Linux. It is the development 
+environment of Qt and has a graphical editor for the dialogs. 
+Install it with `sudo apt install qtcreator` and open 
+`filecalibur/src/Filecalibur.pro`. It needs no Qt account.
 
 
 Introduction

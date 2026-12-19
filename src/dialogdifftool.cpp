@@ -29,7 +29,7 @@ DialogDiffTool::DialogDiffTool(QWidget *parent) :
 {
     ui->setupUi(this);
     connect(&diff_bin, SIGNAL(readyReadStandardError()), this, SLOT(diffUpdateError()));
-    connect(&diff_bin, SIGNAL(error(QProcess::ProcessError)), this, SLOT(diffError(QProcess::ProcessError)));
+    connect(&diff_bin, SIGNAL(errorOccurred(QProcess::ProcessError)), this, SLOT(diffError(QProcess::ProcessError)));
 }
 
 DialogDiffTool::~DialogDiffTool()

@@ -32,7 +32,7 @@ DialogRunRsync::DialogRunRsync(QWidget *parent) :
     connect(&rsync_bin, SIGNAL(readyReadStandardOutput()), this, SLOT(rsyncUpdateText()));
     connect(&rsync_bin, SIGNAL(readyReadStandardError()), this, SLOT(rsyncUpdateError()));
     connect(&rsync_bin, SIGNAL(finished(int,QProcess::ExitStatus)), this, SLOT(rsyncFinished(int,QProcess::ExitStatus)));
-    connect(&rsync_bin, SIGNAL(error(QProcess::ProcessError)), this, SLOT(rsyncError(QProcess::ProcessError)));
+    connect(&rsync_bin, SIGNAL(errorOccurred(QProcess::ProcessError)), this, SLOT(rsyncError(QProcess::ProcessError)));
     connect(ui->pushButton, SIGNAL(released()), this, SLOT(killRsync()));
 }
 

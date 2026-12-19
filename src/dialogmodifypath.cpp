@@ -155,12 +155,9 @@ void DialogModifyPath::on_buttonBox_accepted()
             }
             // Sort the array if required and then save it
             if (sort == true) {
-                QMapIterator<QString, QString> i(map);
-                 while (i.hasNext()) {
-                     i.next();
-                     QString ret = i.value();
-                     sFile.write(ret.toLocal8Bit());
-                 }
+                for (const QString &ret : map) {
+                    sFile.write(ret.toLocal8Bit());
+                }
             }
             sFile.close();
         }

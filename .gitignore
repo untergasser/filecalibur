@@ -1,4 +1,6 @@
 build-*
+build/
+.qtcreator/
 progs/*
 src/Filecalibur.pro.user
 Filecalibur.exe

@@ -1,7 +1,8 @@
-!define VERSION "0.8.0"
+!define VERSION "0.8.1"
 !define NAME "Filecalibur"
 !define UNINSTREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\Filecalibur"
-!define QTPATH "C:\Qt_201806\5.11.1\mingw53_32\bin\"
+!define QTPATH "C:\Qt\6.12.1\mingw_64\bin\"
+!define BUILDPATH "src\build\Desktop_Qt_6_12_1_MinGW_64_bit-Release\release\"
 
 !include "MUI2.nsh"
 !include "logiclib.nsh"
@@ -9,7 +10,7 @@
 
 Name "${NAME} ${VERSION}"
 OutFile "Filecalibur.exe"
-InstallDir "$PROGRAMFILES32\Filecalibur"
+InstallDir "$PROGRAMFILES64\Filecalibur"
 InstallDirRegKey HKLM "Software\Filecalibur" "Install_Dir"
 RequestExecutionLevel admin
 !define MUI_ABORTWARNING
@@ -24,8 +25,8 @@ RequestExecutionLevel admin
 !insertmacro MUI_LANGUAGE "English"
 
 Function .onInit
-	${IfNot} ${AtLeastWin7}
-		MessageBox MB_OK "At least Windows 7 is required."
+	${IfNot} ${AtLeastWin10}
+		MessageBox MB_OK "At least Windows 10 is required."
 		Quit
 	${EndIf}
 FunctionEnd
@@ -33,15 +34,14 @@ FunctionEnd
 ; Copy the files
 Section "Filecalibur" Filecalibur
     SetOutPath "$INSTDIR"
-    File ${QTPATH}libgcc_s_dw2-1.dll
+    File ${QTPATH}libgcc_s_seh-1.dll
     File ${QTPATH}libstdc++-6.dll
     File ${QTPATH}libwinpthread-1.dll
-    File ${QTPATH}Qt5Core.dll
-    File ${QTPATH}Qt5Gui.dll
-    File ${QTPATH}Qt5Network.dll
-    File ${QTPATH}Qt5Widgets.dll
+    File ${QTPATH}Qt6Core.dll
+    File ${QTPATH}Qt6Gui.dll
+    File ${QTPATH}Qt6Widgets.dll
 
-    File build-Filecalibur-Desktop_Qt_5_11_1_MinGW_32bit-Release\release\Filecalibur.exe
+    File ${BUILDPATH}Filecalibur.exe
     File src\files\Logo_128.ico
     File src\files\license.txt
 
@@ -49,6 +49,12 @@ Section "Filecalibur" Filecalibur
     File ${QTPATH}..\plugins\platforms\qminimal.dll
     File ${QTPATH}..\plugins\platforms\qoffscreen.dll
     File ${QTPATH}..\plugins\platforms\qwindows.dll
+
+	SetOutPath "$INSTDIR\styles"
+    File ${QTPATH}..\plugins\styles\qmodernwindowsstyle.dll
+
+	SetOutPath "$INSTDIR\imageformats"
+    File ${QTPATH}..\plugins\imageformats\qico.dll
 	
 	SetOutPath "$INSTDIR\hashdeep"
     File progs\hashdeep\CHANGES.txt
@@ -142,16 +148,24 @@ Section "Uninstall"
     Delete "$INSTDIR\platforms\qoffscreen.dll"
     Delete "$INSTDIR\platforms\qwindows.dll"
 
+    Delete "$INSTDIR\styles\qmodernwindowsstyle.dll"
+
+    Delete "$INSTDIR\imageformats\qico.dll"
+
     Delete "$INSTDIR\icudt52.dll"
     Delete "$INSTDIR\icuin52.dll"
     Delete "$INSTDIR\icuuc52.dll"
     Delete "$INSTDIR\libgcc_s_dw2-1.dll"
+    Delete "$INSTDIR\libgcc_s_seh-1.dll"
     Delete "$INSTDIR\libstdc++-6.dll"
     Delete "$INSTDIR\libwinpthread-1.dll"
     Delete "$INSTDIR\Qt5Core.dll"
     Delete "$INSTDIR\Qt5Gui.dll"
     Delete "$INSTDIR\Qt5Network.dll"
     Delete "$INSTDIR\Qt5Widgets.dll"
+    Delete "$INSTDIR\Qt6Core.dll"
+    Delete "$INSTDIR\Qt6Gui.dll"
+    Delete "$INSTDIR\Qt6Widgets.dll"
 
     Delete "$INSTDIR\Filecalibur.exe"
     Delete "$INSTDIR\Logo_128.ico"
@@ -163,6 +177,8 @@ Section "Uninstall"
 	RMDir "$INSTDIR\rsync"
 	RMDir "$INSTDIR\winmerge"
     RMDir "$INSTDIR\platforms"
+    RMDir "$INSTDIR\styles"
+    RMDir "$INSTDIR\imageformats"
     RMDir "$INSTDIR"
 	RMDir "$SMPROGRAMS\Filecalibur"
 	

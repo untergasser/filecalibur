@@ -27,7 +27,7 @@ MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
-    programVersion = "Version 0.8.0 BETA";
+    programVersion = "Version 0.8.1";
 
     ui->setupUi(this);
 
@@ -38,7 +38,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     connect(&hashdeep_bin, SIGNAL(readyReadStandardError()), this, SLOT(hashDeepUpdateError()));
     connect(&hashdeep_bin, SIGNAL(finished(int,QProcess::ExitStatus)), this, SLOT(hashDeepFinished(int,QProcess::ExitStatus)));
-    connect(&hashdeep_bin, SIGNAL(error(QProcess::ProcessError)), this, SLOT(hashDeepError(QProcess::ProcessError)));
+    connect(&hashdeep_bin, SIGNAL(errorOccurred(QProcess::ProcessError)), this, SLOT(hashDeepError(QProcess::ProcessError)));
 
     QSettings settings("A. Untergasser", "Filecalibur");
     int setup = settings.value("Initial Setup").toInt();
@@ -194,7 +194,7 @@ void MainWindow::on_actionOpen_triggered()
     hashdeep_saveFile = settings.value("dataPlace").toString();
 
     hashdeep_saveFile = QFileDialog::getOpenFileName(this, tr("Select a File"), hashdeep_saveFile, tr("Text Files (*.txt);;All Files (*.*)"));
-    if (hashdeep_saveFile != 0) {
+    if (hashdeep_saveFile.isEmpty() == false) {
         settings.setValue("dataPlace", hashdeep_saveFile);
         updateTable();
     }
