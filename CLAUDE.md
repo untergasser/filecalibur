@@ -79,3 +79,5 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 - The version number is set in `src/mainwindow.cpp` (`programVersion`) and in `Filecalibur.nsi` (`VERSION`).
 - The user manual exists three times: `README.md`, `src/files/manual_en.htm` and `src/files/manual_de.htm`. When it is changed on request, change all three. Only the README has the main concept and the install sections.
 - `Filecalibur.nsi` lists every file separately for install and uninstall. A new file needs both entries.
+- Filecalibur is GPLv3 and uses Qt under the LGPLv3. Check these conditions often, at least before every release and after every Qt update: no commercial Qt, no changed Qt source, Qt and its license named in the About dialog, `README.md` and both manuals, both license texts in `src/files/license.txt`.
+- The same four places link to the source code of Qt (`grep -rn qt-everywhere-src .`). Check the link just as often with `wget --spider -nv`: it must work and fit the Qt version in `Filecalibur.nsi` and `Howto_Release_Mac.txt`. The text of every release needs it too.

@@ -195,6 +195,10 @@ reproduce it.
 It also uses hashDeep, RHash, rsync (robocopy on Windows) 
 and WinMerge, which are provided under their own licenses.
 
+Filecalibur uses Qt 6 under the GNU Lesser General Public 
+License version 3 (LGPLv3). Source code of Qt:  
+https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+
 Functions
 ---------
 In this section, we walk through the essential functions of 

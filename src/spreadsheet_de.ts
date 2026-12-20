@@ -78,16 +78,26 @@
     </message>
     <message>
         <location filename="dialogabout.ui" line="154"/>
-        <source> Hashdeep, Rsync and WinMerge</source>
-        <translation>Hashdeep, Rsync und WinMerge</translation>
+        <source> Hashdeep, RHash, Rsync and WinMerge</source>
+        <translation>Hashdeep, RHash, Rsync und WinMerge</translation>
     </message>
     <message>
         <location filename="dialogabout.ui" line="184"/>
+        <source>Filecalibur uses Qt 6 under the GNU Lesser General Public License version 3 (see below).</source>
+        <translation>Filecalibur nutzt Qt 6 unter der GNU Lesser General Public License Version 3 (siehe unten).</translation>
+    </message>
+    <message>
+        <location filename="dialogabout.ui" line="201"/>
+        <source>Copyright (C) The Qt Company Ltd. and other contributors. Source code of Qt:</source>
+        <translation>Copyright (C) The Qt Company Ltd. and other contributors. Quellcode von Qt:</translation>
+    </message>
+    <message>
+        <location filename="dialogabout.ui" line="251"/>
         <source>Filecalibur is free software:</source>
         <translation>Filecalibur ist freie Software:</translation>
     </message>
     <message>
-        <location filename="dialogabout.ui" line="201"/>
+        <location filename="dialogabout.ui" line="268"/>
         <source>You can redistribute it and/or modify it under the terms of the GNU General Public License:</source>
         <translation>Sie können es gemäß der GNU General Public License weitergeben und/oder verändern:</translation>
     </message>
