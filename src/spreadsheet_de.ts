@@ -1025,32 +1025,32 @@ ACHTUNG: Dieses Tool ändert die Daten auf der Festplatte. Endgültig gelöschte
         <translation>Speichere Hashwerte in Output-Datei:</translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="34"/>
+        <location filename="dialogfindlongname.cpp" line="56"/>
         <source>Select a File</source>
         <translation>Wähle Datei</translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="35"/>
+        <location filename="dialogfindlongname.cpp" line="57"/>
         <source>Text Files (*.txt);;All Files (*.*)</source>
         <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="42"/>
+        <location filename="dialogfindlongname.cpp" line="64"/>
         <source>Select a new File</source>
         <translation>Wähle neue Datei</translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="43"/>
+        <location filename="dialogfindlongname.cpp" line="65"/>
         <source>Text Files (*.txt)</source>
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="56"/>
+        <location filename="dialogfindlongname.cpp" line="78"/>
         <source>Find Long Names: This is not a number: </source>
         <translation>Finde lange Namen: Das ist keine Zahl: </translation>
     </message>
     <message>
-        <location filename="dialogfindlongname.cpp" line="81"/>
+        <location filename="dialogfindlongname.cpp" line="103"/>
         <source>Find Long Names: </source>
         <translation>Finde lange Namen: </translation>
     </message>

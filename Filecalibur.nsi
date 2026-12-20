@@ -3,6 +3,7 @@
 !define UNINSTREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\Filecalibur"
 !define QTPATH "C:\Qt\6.12.1\mingw_64\bin\"
 !define BUILDPATH "src\build\Desktop_Qt_6_12_1_MinGW_64_bit-Release\release\"
+!define WINMERGE "WinMerge-2.16.60.2-x64-Setup.exe"
 
 !include "MUI2.nsh"
 !include "logiclib.nsh"
@@ -59,7 +60,7 @@ Section "Filecalibur" Filecalibur
     File ${QTPATH}..\plugins\imageformats\qico.dll
 	
 	SetOutPath "$INSTDIR\winmerge"
-    File progs\winmerge\WinMerge-2.14.0-Setup.exe
+    File progs\winmerge\${WINMERGE}
 
 	; Start menu link
 	createDirectory "$SMPROGRAMS\Filecalibur"
@@ -114,7 +115,7 @@ SectionEnd
 ; Not shown in the list, asks at the end
 Section "-WinMerge"
 	MessageBox MB_YESNO "Install WinMerge?" /SD IDYES IDNO endInstWinMerge
-    ExecWait "$INSTDIR\winmerge\WinMerge-2.14.0-Setup.exe"
+    ExecWait "$INSTDIR\winmerge\${WINMERGE}"
     Goto endInstWinMerge
     endInstWinMerge:
 SectionEnd
@@ -164,6 +165,7 @@ Section "Uninstall"
     Delete "$INSTDIR\rsync\rsync.html"
 
     Delete "$INSTDIR\winmerge\WinMerge-2.14.0-Setup.exe"
+    Delete "$INSTDIR\winmerge\${WINMERGE}"
 	
     Delete "$INSTDIR\platforms\qminimal.dll"
     Delete "$INSTDIR\platforms\qoffscreen.dll"
