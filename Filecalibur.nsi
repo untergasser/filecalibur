@@ -106,7 +106,7 @@ SectionEnd
 
 Section "RHash (29 hashes)" RHash
 	SetOutPath "$INSTDIR\rhash"
-    File progs\rhash\ChangeLog
+    File progs\rhash\ChangeLog.txt
     File progs\rhash\COPYING.txt
     File progs\rhash\rhash.exe
     File progs\rhash\rhash-doc.html
@@ -151,7 +151,7 @@ Section "Uninstall"
     Delete "$INSTDIR\hashdeep\whirlpooldeep.exe"
     Delete "$INSTDIR\hashdeep\whirlpooldeep64.exe"
 
-    Delete "$INSTDIR\rhash\ChangeLog"
+    Delete "$INSTDIR\rhash\ChangeLog.txt"
     Delete "$INSTDIR\rhash\COPYING.txt"
     Delete "$INSTDIR\rhash\rhash.exe"
     Delete "$INSTDIR\rhash\rhash-doc.html"

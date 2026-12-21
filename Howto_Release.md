@@ -62,8 +62,9 @@ Windows
 
    - `progs\hashdeep`: all files from md5deep-4.4.zip  
      https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip
-   - `progs\rhash`: `rhash.exe`, `rhash-doc.html` and `ChangeLog` from
-     rhash-1.4.7-win64.zip, and the license saved as `COPYING.txt`  
+   - `progs\rhash`: `rhash.exe` and `rhash-doc.html` from
+     rhash-1.4.7-win64.zip, its `ChangeLog` saved as `ChangeLog.txt`
+     and the license saved as `COPYING.txt`  
      https://sourceforge.net/projects/rhash/files/rhash/1.4.7/  
      https://raw.githubusercontent.com/rhash/RHash/master/COPYING
    - `progs\winmerge`: `WinMerge-2.16.60.2-x64-Setup.exe`  
