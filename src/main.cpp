@@ -32,8 +32,9 @@ int main(int argc, char *argv[])
     Q_INIT_RESOURCE(resource);
 
     QTranslator appTranslator;
-    appTranslator.load("spreadsheet_" + QLocale::system().name(), ":");
-    a.installTranslator(&appTranslator);
+    if (appTranslator.load("spreadsheet_" + QLocale::system().name(), ":") == true) {
+        a.installTranslator(&appTranslator);
+    }
     MainWindow w;
 
 #ifndef __APPLE__

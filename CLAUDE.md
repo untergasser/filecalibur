@@ -73,6 +73,7 @@ There are no automated tests and no linter. `test/Do_test.txt` is a manual test 
 
 - All text files are ASCII or UTF-8 and have LF line endings (set in `.gitattributes`).
 - Slots are connected by object name (`on_<object>_<signal>`) or with `SIGNAL()`/`SLOT()` strings. A wrong name still compiles and only fails at runtime.
+- Tables of collection entries show the row number and size on the left, then all hashes, and the filename as the last column, because its length varies.
 - "Delete Files from List" deletes every path of the list. Several files with the same content in it are the normal case, because this is how duplicates are removed. It does not ask about them and does not check the copy that stays.
 - "Sync Directories" makes the content of the target directory look like the content of the source directory, on all systems and whatever their names are. That is why `rsync` gets the source with a slash at the end.
 - `robocopy` exit codes below 8 mean success, so a non-zero code is not always an error.

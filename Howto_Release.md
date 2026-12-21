@@ -74,7 +74,7 @@ Windows
    Build menu. The setup expects the program here:
 
    ```text
-   src\build\Desktop_Qt_6_12_1_MinGW_64_bit-Release\release\Filecalibur.exe
+   src\build\Desktop_Qt_6_12_1_MinGW_64_bit_Release\release\Filecalibur.exe
    ```
 
    If it is somewhere else, change `BUILDPATH` at the top of

@@ -2,7 +2,7 @@
 !define NAME "Filecalibur"
 !define UNINSTREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\Filecalibur"
 !define QTPATH "C:\Qt\6.12.1\mingw_64\bin\"
-!define BUILDPATH "src\build\Desktop_Qt_6_12_1_MinGW_64_bit-Release\release\"
+!define BUILDPATH "src\build\Desktop_Qt_6_12_1_MinGW_64_bit_Release\release\"
 !define WINMERGE "WinMerge-2.16.60.2-x64-Setup.exe"
 
 !include "MUI2.nsh"

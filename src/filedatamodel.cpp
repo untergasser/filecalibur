@@ -54,10 +54,10 @@ QVariant FileDataModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
     if (role == Qt::TextAlignmentRole) {
-        return int(Qt::AlignRight | Qt::AlignVCenter);
+        return int(Qt::AlignLeft | Qt::AlignVCenter);
     } else if (role == Qt::DisplayRole){
         QString linStr = data_link->at(index.row());
-        if (index.column() == 0) {
+        if (index.column() == columns - 1) {
             int pos = 0;
             for (int i = 1; i < columns; i++){
                 pos = linStr.indexOf(",", pos + 1);
@@ -66,7 +66,7 @@ QVariant FileDataModel::data(const QModelIndex &index, int role) const
             return linStr.right(linStr.size() - pos);
         } else {
             QStringList linList = linStr.split(",");
-            return linList.at(index.column()-1);
+            return linList.at(index.column());
         }
     }
     return QVariant();

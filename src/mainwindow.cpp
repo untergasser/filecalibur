@@ -315,7 +315,7 @@ void MainWindow::readFileToMem(QString fileSt)
         table_headers = collectionText(input.columnLine().mid(5)).split(",");
         table_cols = table_headers.size();
         table_headers.removeLast();
-        table_headers.prepend("filename");
+        table_headers.append("filename");
         while (input.readLine() == true) {
             if (input.isComment() == true) {
                 topText.append(collectionText(input.line()) + "\n");
@@ -537,14 +537,16 @@ void MainWindow::on_actionManual_triggered()
     QString text = "";
     if (QLocale::system().name().startsWith("de") == true) {
         QFile file(":/manual_de.htm");
-        file.open(QIODevice::ReadOnly);
-        text = QString::fromUtf8(file.readAll());
-        file.close();
+        if (file.open(QIODevice::ReadOnly) == true) {
+            text = QString::fromUtf8(file.readAll());
+            file.close();
+        }
     } else {
         QFile file(":/manual_en.htm");
-        file.open(QIODevice::ReadOnly);
-        text = QString::fromUtf8(file.readAll());
-        file.close();
+        if (file.open(QIODevice::ReadOnly) == true) {
+            text = QString::fromUtf8(file.readAll());
+            file.close();
+        }
     }
     manual->setManual(text);
     manual->show();
@@ -554,9 +556,11 @@ void MainWindow::on_actionAbout_triggered()
 {
     DialogAbout *about = new DialogAbout(programVersion, this);
     QFile file(":/license.txt");
-    file.open(QIODevice::ReadOnly);
-    QString text = QString::fromUtf8(file.readAll());
-    file.close();
+    QString text = "";
+    if (file.open(QIODevice::ReadOnly) == true) {
+        text = QString::fromUtf8(file.readAll());
+        file.close();
+    }
     about->setLicense(text);
     about->show();
 }
@@ -573,7 +577,7 @@ void MainWindow::on_actionExit_triggered()
 
 void MainWindow::on_tableView_doubleClicked(const QModelIndex &index)
 {
-    if (index.column() != 0) {
+    if (index.column() != table_cols - 1) {
         return;
     }
     QString filePath = table_model.data(index, Qt::DisplayRole).toString();
