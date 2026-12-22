@@ -52,9 +52,12 @@ signals:
 private slots:
     void on_pushButtonLoadFile_clicked();
     void on_pushButtonSaveFile_clicked();
+    void on_lineEditLoadFile_textChanged(const QString &text);
     void on_buttonBox_accepted();
 
 private:
+    void showSharedPath(QString fileName);
+
     DialogErrorMessage *error;
 
     Ui::DialogModifyPath *ui;

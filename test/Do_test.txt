@@ -1,19 +1,39 @@
-1) A) Hash core and copy folder
-   B) Make relative path and sort
+Compare only the data rows with the files in test/hash_results and ignore the
+line endings on Windows. The ## lines contain paths of the original run.
+
+1) A) Hash test/core_folder and test/copy_two_changes with MD5 and SHA1
+   B) Modify Path: remove the folder path including its last slash,
+      change "/" to "\" and sort
    C) Compare with existing hash results
 
-2) A) Do Positive Hashing
+2) A) Positive Hashing: copy as Test File, core as Hash File
    B) Compare with existing hash results
 
-3) A) Do Negative Hashing
+3) A) Negative Hashing in both directions: copy with core as Hash File,
+      then core with copy as Hash File
    B) Compare with existing hash results
 
-4) A) Do Duplicate Search
+4) A) Find Duplicates in core
    B) Compare with existing hash results
 
-5) A) rsync core to target folder
+5) A) Sync Directories: core to a new, empty target folder
    B) Hash target folder
-   C) Make relative path and sort
+   C) Modify Path as in 1) B)
    D) Compare with existing hash results
-   E) Delete all files in target folder using dangerous tools
+   E) Delete all files in the target folder with Dangerous Tools >
+      Delete Files from List and the list from B)
+
+6) A) Find Files in core with the name ONE.TXT
+   B) Compare with existing hash results
+   C) Find Files in core with the regular expression t.*\.txt
+   D) Compare with existing hash results
+   E) Find Files in core with the name ONE.TXT and "Match upper and lower case"
+      checked:
+      the result has no files
+
+7) A) Duplicates by Number in core:
+      one.txt: + (del rest)
+      two.txt: +, then subfolder\two.txt: + (del rest)
+      three.txt: -, then Undo, then subfolder\three.txt: -
+   B) Save both lists and compare with existing hash results
 

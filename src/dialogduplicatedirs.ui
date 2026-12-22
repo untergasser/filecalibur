@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Find Duplicate Directories: In each group one directory is kept. The duplicates in the ticked directories are put on the list of files to delete, all other files on the list of files to keep. Only lists are written, no file is deleted.</string>
+      <string>Find Duplicate Directories: In each group one directory is kept. The duplicates in the checked directories are put on the list of files to delete, all other files on the list of files to keep. Only lists are written, no file is deleted.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -27,7 +27,7 @@
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Select File with file information to test:</string>
+      <string>Select file with file information to test:</string>
      </property>
     </widget>
    </item>
@@ -107,7 +107,7 @@
      <item>
       <widget class="QLabel" name="labelPercent">
        <property name="text">
-        <string>Equal files at least:</string>
+        <string>Minimum share of equal files:</string>
        </property>
       </widget>
      </item>
@@ -232,7 +232,7 @@
           <item>
            <widget class="QPushButton" name="pushButtonKeep">
             <property name="text">
-             <string>Keep this Directory</string>
+             <string>Keep This Directory</string>
             </property>
             <property name="autoDefault">
              <bool>false</bool>
@@ -283,7 +283,7 @@
         <item>
          <widget class="QLabel" name="labelDifferences">
           <property name="text">
-           <string>Files that differ from the kept directory:</string>
+           <string>Duplicates and files that differ from the kept directory:</string>
           </property>
          </widget>
         </item>
@@ -315,7 +315,7 @@
           </column>
           <column>
            <property name="text">
-            <string>Size in kept Directory</string>
+            <string>Size in Kept Directory</string>
            </property>
           </column>
           <column>
@@ -325,7 +325,7 @@
           </column>
           <column>
            <property name="text">
-            <string>Date in kept Directory</string>
+            <string>Date in Kept Directory</string>
            </property>
           </column>
          </widget>
@@ -347,7 +347,7 @@
    <item>
     <widget class="QLabel" name="label_3">
      <property name="text">
-      <string>Save List of Files to KEEP:</string>
+      <string>Save list of files to KEEP:</string>
      </property>
     </widget>
    </item>
@@ -371,7 +371,7 @@
    <item>
     <widget class="QLabel" name="label_4">
      <property name="text">
-      <string>Save List of Files to DELETE:</string>
+      <string>Save list of files to DELETE:</string>
      </property>
     </widget>
    </item>

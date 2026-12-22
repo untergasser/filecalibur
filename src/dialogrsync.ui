@@ -52,7 +52,7 @@
      <item>
       <widget class="QPushButton" name="pushButtonDirSource">
        <property name="text">
-        <string>Select Dir</string>
+        <string>Select Directory</string>
        </property>
       </widget>
      </item>
@@ -73,7 +73,7 @@
      <item>
       <widget class="QPushButton" name="pushButtonDirTarget">
        <property name="text">
-        <string>Select Dir</string>
+        <string>Select Directory</string>
        </property>
       </widget>
      </item>
@@ -84,7 +84,7 @@
      <item>
       <widget class="QCheckBox" name="checkDelete">
        <property name="text">
-        <string>Delete Files in Target that are absent in Source</string>
+        <string>Delete files in target that are absent from source</string>
        </property>
        <property name="checked">
         <bool>false</bool>

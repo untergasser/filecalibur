@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>235</height>
+    <height>255</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>This tool removes all files of a given path from the provided file:</string>
+      <string>Remove Path: Only files that are NOT below the given path will be written to the output file.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -34,7 +34,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Select Input File for Modification:</string>
+      <string>Select input file:</string>
      </property>
     </widget>
    </item>
@@ -65,7 +65,7 @@
    <item>
     <widget class="QLabel" name="label_6">
      <property name="text">
-      <string>Save Results in Output File:</string>
+      <string>Save results in output file:</string>
      </property>
     </widget>
    </item>

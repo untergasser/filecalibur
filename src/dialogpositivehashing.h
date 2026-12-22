@@ -57,6 +57,9 @@ private slots:
     void on_buttonBox_accepted();
 
 private:
+    // The entries of comboEmptyFiles in the .ui file
+    enum EmptyFiles { LeaveOutEmptyFiles = 0, CompareEmptyFilesByPath = 1 };
+
     DialogErrorMessage *error;
 
     Ui::DialogPositiveHashing *ui;

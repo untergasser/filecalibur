@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Tick the directories whose files should be kept. If a group has a directory in one of them, this one is kept. The other groups do not change.</string>
+      <string>Check the directories whose files should be kept. If a group has a directory in one of them, this one is kept. The other groups do not change.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -137,7 +137,7 @@
           </property>
           <column>
            <property name="text">
-            <string>Kept now</string>
+            <string>Kept Now</string>
            </property>
           </column>
           <column>

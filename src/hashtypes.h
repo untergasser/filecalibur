@@ -67,7 +67,7 @@ public:
     // RHash calculates all. Without subdirectories hashdeep does not calculate anything.
     // Returns an empty text if it is not possible, with the reason.
     static QString choose(QString wanted, QStringList hashes, bool recursive, QString *problem);
-    static QStringList arguments(QString program, QStringList hashes, QString folder, bool recursive, bool relativePath);
+    static QStringList arguments(QString program, QStringList hashes, QString folder, bool recursive);
 };
 
 #endif // HASHTYPES_H

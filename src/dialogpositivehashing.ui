@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>300</height>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Positive Matching: Only files of the Test-File whose hash IS present in the Hash-File will be written to the output file.</string>
+      <string>Positive Hashing: Only files of the Test File whose hash IS present in the Hash File will be written to the output file.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -34,7 +34,7 @@
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Select Test-File with file information to test:</string>
+      <string>Select Test File with file information to test:</string>
      </property>
     </widget>
    </item>
@@ -86,7 +86,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Select Hash-File with the HASH-values for Matching:</string>
+      <string>Select Hash File with the hash values for matching:</string>
      </property>
     </widget>
    </item>
@@ -101,6 +101,50 @@
         <string>Select File</string>
        </property>
       </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutEmpty">
+     <item>
+      <widget class="QLabel" name="labelEmptyFiles">
+       <property name="text">
+        <string>Empty files:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboEmptyFiles">
+       <property name="toolTip">
+        <string>All empty files have the same hash, but they do not count as duplicates. With &quot;Compare by path&quot;, an empty file only counts as present if the Hash File has an empty file with the same path.</string>
+       </property>
+       <property name="sizeAdjustPolicy">
+        <enum>QComboBox::AdjustToContents</enum>
+       </property>
+       <item>
+        <property name="text">
+         <string>Leave out of the result</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Compare by path</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item>
+      <spacer name="spacerEmptyFiles">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
      </item>
     </layout>
    </item>
@@ -120,7 +164,7 @@
    <item>
     <widget class="QLabel" name="label_3">
      <property name="text">
-      <string>Save Hash Information in Output File:</string>
+      <string>Save hash information in output file:</string>
      </property>
     </widget>
    </item>

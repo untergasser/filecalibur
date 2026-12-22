@@ -73,7 +73,7 @@ void DialogPositiveHashing::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -95,11 +95,14 @@ void DialogPositiveHashing::on_buttonBox_accepted()
         return;
     }
     if (isSameFile(ui->lineEditLoadFile->text(), ui->lineEditLoadHash->text()) == true) {
-        error->report(tr("Positive Hashing: INPUT file and HASH file are the same file."));
+        error->report(tr("Positive Hashing: Test File and Hash File are the same file."));
         return;
     }
 
     QSet<QByteArray> hashes;
+    // All empty files have the same hash, they are left out or compared by path
+    QSet<QByteArray> emptyPaths;
+    bool isEmptyLeftOut = (ui->comboEmptyFiles->currentIndex() == LeaveOutEmptyFiles);
     // Files that are in both lists themselves, only their number is needed
     QSet<size_t> libraryPaths;
     int inBothLists = 0;
@@ -110,27 +113,31 @@ void DialogPositiveHashing::on_buttonBox_accepted()
     CollectionReader library;
     library.open(ui->lineEditLoadHash->text());
     if (library.errorText().isEmpty() && hashToUse.isEmpty()) {
-        error->report(tr("Positive Hashing: Both lists have no hash in common."));
+        error->report(tr("Positive Hashing: The two lists have no hash in common."));
         return;
     }
     if (library.errorText().isEmpty() && library.hasHash(hashToUse) == false) {
-        error->report(tr("Positive Hashing: Selected HASH does not exist in HASH file: ") + ui->lineEditLoadHash->text());
+        error->report(tr("Positive Hashing: The selected hash does not exist in the Hash File: ") + ui->lineEditLoadHash->text());
         return;
     }
     // Each list alone, both can have the same file with another content
     PathConflicts libraryConflicts;
     if (DialogPathConflicts::solve(libraryConflicts, QStringList() << ui->lineEditLoadHash->text(),
-                                   QStringList() << tr("Hash-File"), this->parentWidget()) == false) {
+                                   QStringList() << tr("Hash File"), this->parentWidget()) == false) {
         return;
     }
     while (library.readLine() == true) {
         if ((library.isComment() == true) or (libraryConflicts.isOutdated(library) == true)) {
             continue;
         }
-        hashes.insert(library.hash(hashToUse));
         if (isFullPath(library.path()) == true) {
             libraryPaths.insert(qHash(comparablePath(library.path())));
         }
+        if (library.fileSize() == 0) {
+            emptyPaths.insert(comparablePath(library.path()));
+            continue;
+        }
+        hashes.insert(library.hash(hashToUse));
     }
     if (library.errorText().isEmpty() == false) {
         error->report(tr("Positive Hashing: ") + library.errorText());
@@ -142,12 +149,12 @@ void DialogPositiveHashing::on_buttonBox_accepted()
     CollectionWriter output;
     input.open(ui->lineEditLoadFile->text());
     if (input.errorText().isEmpty() && input.hasHash(hashToUse) == false) {
-        error->report(tr("Positive Hashing: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
+        error->report(tr("Positive Hashing: The selected hash does not exist in the Test File: ") + ui->lineEditLoadFile->text());
         return;
     }
     PathConflicts inputConflicts;
     if (DialogPathConflicts::solve(inputConflicts, QStringList() << ui->lineEditLoadFile->text(),
-                                   QStringList() << tr("Test-File"), this->parentWidget()) == false) {
+                                   QStringList() << tr("Test File"), this->parentWidget()) == false) {
         return;
     }
     output.open(ui->lineEditSaveFile->text(), input);
@@ -160,7 +167,14 @@ void DialogPositiveHashing::on_buttonBox_accepted()
         if (inputConflicts.isOutdated(input) == true) {
             continue;
         }
-        if (hashes.contains(input.hash(hashToUse)) == true) {
+        bool isFound = hashes.contains(input.hash(hashToUse));
+        if (input.fileSize() == 0) {
+            if (isEmptyLeftOut == true) {
+                continue;
+            }
+            isFound = emptyPaths.contains(comparablePath(input.path()));
+        }
+        if (isFound == true) {
             output.writeLine(input.line());
             if (libraryPaths.contains(qHash(comparablePath(input.path()))) == true) {
                 inBothLists++;
@@ -175,8 +189,9 @@ void DialogPositiveHashing::on_buttonBox_accepted()
     QSettings settings("A. Untergasser", "Filecalibur");
     settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     if (inBothLists > 0) {
-        error->newErr(tr("Positive Hashing: %1 files of the result are listed in the HASH file with the same path. "
-                         "They are the same files, not copies. If you delete them based on this result, their content can be lost.").arg(inBothLists));
+        error->newErr(tr("Positive Hashing: %n files of the result are listed in the Hash File with the same path. "
+                         "They are the same files, not duplicates. If you delete them based on this result, their content can be lost.",
+                         nullptr, inBothLists));
     }
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());

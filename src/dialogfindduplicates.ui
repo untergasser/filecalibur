@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Find Duplicates: Only files whose hash is present MORE THAN ONCE in the input file will be written to the output file.</string>
+      <string>Find Duplicates: Only files whose hash is present MORE THAN ONCE in the input file will be written to the output file. Empty files are left out.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -34,7 +34,7 @@
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Select File with file information to test:</string>
+      <string>Select file with file information to test:</string>
      </property>
     </widget>
    </item>
@@ -168,7 +168,7 @@
    <item>
     <widget class="QLabel" name="label_3">
      <property name="text">
-      <string>Save Hash Information in Output File:</string>
+      <string>Save hash information in output file:</string>
      </property>
     </widget>
    </item>

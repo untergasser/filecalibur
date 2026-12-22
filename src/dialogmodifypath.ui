@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>340</height>
+    <height>470</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>This tool modifies the path information of the provided file:</string>
+      <string>Modify Path: The paths of the input file are changed as set below and written to the output file.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -34,7 +34,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Select Input File for Modification:</string>
+      <string>Select input file for modification:</string>
      </property>
     </widget>
    </item>
@@ -53,9 +53,23 @@
     </layout>
    </item>
    <item>
+    <widget class="QLabel" name="labelSharedPath">
+     <property name="text">
+      <string>Path shared by all files:</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="lineEditSharedPath">
+     <property name="readOnly">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Text to REMOVE within the path:</string>
+      <string>Text to REMOVE on the left side of the path:</string>
      </property>
     </widget>
    </item>
@@ -110,7 +124,7 @@
    <item>
     <widget class="QCheckBox" name="checkBoxSortOutput">
      <property name="text">
-      <string>Sort Output</string>
+      <string>Sort output</string>
      </property>
      <property name="checked">
       <bool>true</bool>
@@ -133,7 +147,7 @@
    <item>
     <widget class="QLabel" name="label_6">
      <property name="text">
-      <string>Save Results in Output File:</string>
+      <string>Save results in output file:</string>
      </property>
     </widget>
    </item>

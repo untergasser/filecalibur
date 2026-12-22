@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Options</string>
+   <string>Settings</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -22,7 +22,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Path to hashdeep binary:</string>
+      <string>Path to hashDeep binary:</string>
      </property>
     </widget>
    </item>
@@ -74,7 +74,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Path to Diff binary:</string>
+      <string>Path to diff binary:</string>
      </property>
     </widget>
    </item>

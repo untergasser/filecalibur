@@ -189,9 +189,9 @@ QString HashProgram::choose(QString wanted, QStringList hashes, bool recursive, 
     return "";
 }
 
-QStringList HashProgram::arguments(QString program, QStringList hashes, QString folder, bool recursive, bool relativePath)
+QStringList HashProgram::arguments(QString program, QStringList hashes, QString folder, bool recursive)
 {
-    if ((program == "rhash") and (relativePath == false)) {
+    if (program == "rhash") {
         // hashdeep writes the full path on its own, RHash writes it as it is given here
         folder = QDir::cleanPath(QDir::current().absoluteFilePath(folder));
     }
@@ -232,9 +232,6 @@ QStringList HashProgram::arguments(QString program, QStringList hashes, QString 
 
     if (recursive == true) {
         command << "-r";
-    }
-    if (relativePath == true) {
-        command << "-l";
     }
 #ifndef Q_OS_WIN
     // Only real files, as hashdeep does on Windows. Behind a link the same file

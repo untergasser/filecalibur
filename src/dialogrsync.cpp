@@ -172,7 +172,7 @@ void DialogRsync::on_buttonBox_accepted()
         return;
     }
     if ((ui->checkDelete->isChecked() == true) and (isEmptyFolder(source) == true)) {
-        error->report(tr("Sync: The source directory is empty. Deleting absent files would empty the target as well."));
+        error->report(tr("Sync: The source directory is empty. Deleting the files that are not in the source would empty the target."));
         return;
     }
 
@@ -183,7 +183,7 @@ void DialogRsync::on_buttonBox_accepted()
             if (absent.size() > 10) {
                 names.append("\n...");
             }
-            QString question = tr("These entries of the target are absent in the source and will be deleted:\n\n%1\n\nIs this the right target directory?").arg(names);
+            QString question = tr("These entries of the target are absent from the source and will be deleted:\n\n%1\n\nIs this the right target directory?").arg(names);
             QMessageBox::StandardButton answer = QMessageBox::question(this, tr("Sync Directories"), question,
                                                                        QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
             if (answer != QMessageBox::Yes) {

@@ -71,7 +71,7 @@ void DialogRemoveFiles::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 

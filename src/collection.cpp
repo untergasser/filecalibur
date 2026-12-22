@@ -84,7 +84,7 @@ bool CollectionReader::open(QString fileName)
         title = current;
     }
     if (title.startsWith("%%%% HASHDEEP-") == false) {
-        return fail(tr("This is not a hashdeep list: %1").arg(fileName));
+        return fail(tr("This is not a hashDeep list: %1").arg(fileName));
     }
 
     if (readRawLine() == true) {
@@ -92,7 +92,7 @@ bool CollectionReader::open(QString fileName)
     }
     columns = columnNames.mid(5).split(',');
     if ((columnNames.startsWith("%%%% size,") == false) or (columns.size() < 3) or (columns.last() != "filename")) {
-        return fail(tr("This is not a hashdeep list: %1").arg(fileName));
+        return fail(tr("This is not a hashDeep list: %1").arg(fileName));
     }
     for (const QByteArray &column : columns) {
         columnLengths << hashLength(column);

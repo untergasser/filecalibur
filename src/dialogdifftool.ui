@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Compare Two Files</string>
+   <string>Compare Files</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -24,7 +24,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Compare two Files: Show differences between two selected files.</string>
+      <string>Compare Files: Show the differences between two selected files.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -34,7 +34,7 @@
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Select First File:</string>
+      <string>Select first file:</string>
      </property>
     </widget>
    </item>
@@ -55,7 +55,7 @@
    <item>
     <widget class="QLabel" name="label_5">
      <property name="text">
-      <string>Select Second File:</string>
+      <string>Select second file:</string>
      </property>
     </widget>
    </item>

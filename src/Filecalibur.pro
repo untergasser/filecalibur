@@ -1,4 +1,4 @@
--------------------------------------------------
+#-------------------------------------------------
 #
 # Project created by QtCreator 2012-10-30T12:21:53
 #
@@ -26,6 +26,9 @@ SOURCES += main.cpp\
     collection.cpp \
     hashtypes.cpp \
     duplicatedirs.cpp \
+    duplicatesbynumber.cpp \
+    filemanager.cpp \
+    filemanagermodels.cpp \
     pathconflicts.cpp \
     dialoghelper.cpp \
     dialogcalchash.cpp \
@@ -53,12 +56,19 @@ SOURCES += main.cpp\
     dialogdelemptydir.cpp \
     dialogabout.cpp \
     dialogmanual.cpp \
-    dialogfindlongname.cpp
+    dialogfindlongname.cpp \
+    dialogfindfiles.cpp \
+    dialogduplicatesbynumber.cpp \
+    dialogfilemanagerstart.cpp \
+    dialogfilemanager.cpp
 
 HEADERS  += mainwindow.h \
     collection.h \
     hashtypes.h \
     duplicatedirs.h \
+    duplicatesbynumber.h \
+    filemanager.h \
+    filemanagermodels.h \
     pathconflicts.h \
     dialoghelper.h \
     dialogcalchash.h \
@@ -86,7 +96,11 @@ HEADERS  += mainwindow.h \
     dialogdelemptydir.h \
     dialogabout.h \
     dialogmanual.h \
-    dialogfindlongname.h
+    dialogfindlongname.h \
+    dialogfindfiles.h \
+    dialogduplicatesbynumber.h \
+    dialogfilemanagerstart.h \
+    dialogfilemanager.h
 
 FORMS    += mainwindow.ui \
     dialogcalchash.ui \
@@ -113,7 +127,11 @@ FORMS    += mainwindow.ui \
     dialogdelemptydir.ui \
     dialogabout.ui \
     dialogmanual.ui \
-    dialogfindlongname.ui
+    dialogfindlongname.ui \
+    dialogfindfiles.ui \
+    dialogduplicatesbynumber.ui \
+    dialogfilemanagerstart.ui \
+    dialogfilemanager.ui
 
 TRANSLATIONS    += spreadsheet_de.ts
 

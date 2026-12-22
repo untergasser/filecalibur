@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>Tick the hashes that should be calculated. Two lists can only be compared if they have a hash in common.</string>
+      <string>Check the hashes that should be calculated. Two lists can only be compared if they have a hash in common.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>

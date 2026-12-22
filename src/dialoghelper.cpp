@@ -24,6 +24,9 @@
 #include "collection.h"
 #include "hashtypes.h"
 
+#include <QDir>
+#include <QFileInfo>
+
 void setChosen(QLineEdit *field, QString chosen)
 {
     if (chosen.isEmpty() == false) {
@@ -65,4 +68,11 @@ void showHashes(QComboBox *box, QStringList fileNames)
     if (names.contains(chosen) == true) {
         box->setCurrentIndex(box->findData(chosen));
     }
+}
+
+bool isSameTarget(QString first, QString second)
+{
+    QString firstPath = QDir::cleanPath(QFileInfo(first).absoluteFilePath());
+    QString secondPath = QDir::cleanPath(QFileInfo(second).absoluteFilePath());
+    return (isSameFile(first, second) == true) or (firstPath.compare(secondPath, Qt::CaseInsensitive) == 0);
 }

@@ -1,5 +1,7 @@
 <RCC>
 <qresource>
     <file>spreadsheet_de.qm</file>
+    <file>spreadsheet_en.qm</file>
+    <file>qtbase_de.qm</file>
 </qresource>
 </RCC>

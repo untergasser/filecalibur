@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Same Path, different Contents</string>
+   <string>Same Path, Different Contents</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>These files are listed several times with different contents, so only one of the entries can be right. Tick the entry that is valid. The others are left out of the result.</string>
+      <string>These files are listed several times with different contents, so only one of the entries can be right. Check the entry that is valid. The others are left out of the result.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -59,7 +59,7 @@
      <item>
       <widget class="QPushButton" name="pushButtonFirst">
        <property name="text">
-        <string>First Entry for all</string>
+        <string>First Entry for All</string>
        </property>
        <property name="autoDefault">
         <bool>false</bool>
@@ -69,7 +69,7 @@
      <item>
       <widget class="QPushButton" name="pushButtonLast">
        <property name="text">
-        <string>Last Entry for all</string>
+        <string>Last Entry for All</string>
        </property>
        <property name="autoDefault">
         <bool>false</bool>

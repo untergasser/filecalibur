@@ -52,7 +52,7 @@ Depending on the size and number of the files, this may take several hours.</str
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Kill %1 (not recommended)</string>
+        <string>Stop %1 (not recommended)</string>
        </property>
       </widget>
      </item>

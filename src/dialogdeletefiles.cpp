@@ -115,7 +115,7 @@ void DialogDeleteFiles::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -152,7 +152,7 @@ void DialogDeleteFiles::on_buttonBox_accepted()
         return;
     }
     if (QDir::isAbsolutePath(folder) == false) {
-        error->report(tr("Delete Files: The folder must be given as a full path: ") + folder);
+        error->report(tr("Delete Files: The directory must be given as a full path: ") + folder);
         return;
     }
 
@@ -183,17 +183,19 @@ void DialogDeleteFiles::on_buttonBox_accepted()
             sinceUpdate.restart();
         }
         if (progress.wasCanceled() == true) {
-            error->newErr(tr("Delete Files: Stopped, %1 files of the list were not deleted.").arg(files.size() - i));
+            int notDeleted = static_cast<int>(files.size() - i);
+            error->newErr(tr("Delete Files: Stopped, %n files of the list were not deleted.", nullptr, notDeleted));
             break;
         }
 
         const ListedFile &listed = files.at(i);
         QString problem = whyNotDelete(listed, folder);
-        QString logLine = "Deleted - ";
+        QString logLine = tr("Deleted - ");
         if (ui->radioTrash->isChecked() == true) {
-            logLine = "Moved to Trash - ";
+            logLine = tr("Moved to Trash - ");
         }
-        if (problem.isEmpty() == true) {
+        bool isAllowed = problem.isEmpty();
+        if (isAllowed == true) {
             if (ui->radioTrash->isChecked() == true) {
                 problem = moveToTrash(listed.path);
             } else {
@@ -205,7 +207,12 @@ void DialogDeleteFiles::on_buttonBox_accepted()
         }
         if (problem.isEmpty() == false) {
             error->newErr(problem);
-            logLine = "Error Deleting - ";
+            // Windows deletes files that are too large for the trash
+            if ((isAllowed == true) and (QFileInfo::exists(listed.path) == false)) {
+                logLine = tr("Deleted - ");
+            } else {
+                logLine = tr("Not Deleted - ");
+            }
         }
         if (saveLog == true) {
             logLine.append(listed.path + "\n");
@@ -241,7 +248,7 @@ QString DialogDeleteFiles::moveToTrash(QString path)
 QString DialogDeleteFiles::whyNotDelete(const ListedFile &listed, QString folder)
 {
     if (isInFolder(listed.path, folder) == false) {
-        return tr("Delete Files: Not deleted, the file is outside the authorized folder or behind a link: ") + listed.path;
+        return tr("Delete Files: Not deleted, the file is outside the authorized directory or behind a link: ") + listed.path;
     }
 
     QFileInfo info(listed.path);

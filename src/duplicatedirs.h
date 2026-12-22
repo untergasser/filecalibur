@@ -100,6 +100,8 @@ public:
 
     const Comparison &comparison(int number) const;
     QList<Difference> differences(int group, int number);
+    // The files that are also in the kept directory, these can be deleted
+    QList<int> duplicateFiles(int group, int number);
     Summary summary() const;
 
     QString dirText(int number) const;

@@ -221,7 +221,8 @@ void DialogPathConflicts::on_pushButtonDisk_clicked()
 void DialogPathConflicts::showOpen()
 {
     int open = conflicts->openDecisions();
-    ui->labelOpen->setText(tr("%1 of %2 files still need a decision.")
-                           .arg(QLocale().toString(open), QLocale().toString(conflicts->conflicts.size())));
+    int total = static_cast<int>(conflicts->conflicts.size());
+    ui->labelOpen->setText(tr("%1 of %Ln files still need a decision.", nullptr, total)
+                           .arg(QLocale().toString(open)));
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(open == 0);
 }

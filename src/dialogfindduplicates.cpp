@@ -65,7 +65,7 @@ void DialogFindDuplicates::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -92,7 +92,7 @@ void DialogFindDuplicates::on_buttonBox_accepted()
     CollectionReader counter;
     counter.open(ui->lineEditLoadFile->text());
     if (counter.errorText().isEmpty() && counter.hasHash(hashToUse) == false) {
-        error->report(tr("Find Duplicates: Selected HASH does not exist in INPUT file: ") + ui->lineEditLoadFile->text());
+        error->report(tr("Find Duplicates: The selected hash does not exist in the input file: ") + ui->lineEditLoadFile->text());
         return;
     }
     // An outdated entry must not count as a copy
@@ -102,6 +102,10 @@ void DialogFindDuplicates::on_buttonBox_accepted()
     }
     while (counter.readLine() == true) {
         if ((counter.isComment() == true) or (conflicts.isOutdated(counter) == true)) {
+            continue;
+        }
+        // All empty files have the same hash, but they are no copies of each other
+        if (counter.fileSize() == 0) {
             continue;
         }
         QByteArray hash = counter.hash(hashToUse);
@@ -130,7 +134,7 @@ void DialogFindDuplicates::on_buttonBox_accepted()
             output.writeLine(input.line());
             continue;
         }
-        if (conflicts.isOutdated(input) == true) {
+        if ((conflicts.isOutdated(input) == true) or (input.fileSize() == 0)) {
             continue;
         }
         QByteArray hash = input.hash(hashToUse);

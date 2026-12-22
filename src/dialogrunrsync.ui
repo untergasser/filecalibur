@@ -31,7 +31,7 @@
    <item>
     <widget class="QLabel" name="labelBatchInfo">
      <property name="text">
-      <string>In a .bat file you have to double a % in a directory name. With umlauts the file has to start with chcp 65001 if it is saved as UTF-8.</string>
+      <string>In a .bat file, write every % in a directory name as %%. With umlauts or other non-ASCII characters, the file has to start with chcp 65001 if it is saved as UTF-8.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -52,7 +52,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Kill Sync (not recommended)</string>
+        <string>Stop Sync (not recommended)</string>
        </property>
       </widget>
      </item>

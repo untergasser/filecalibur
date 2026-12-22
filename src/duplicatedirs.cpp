@@ -92,7 +92,7 @@ bool DuplicateDirs::open(QString fileName, QString hashType)
         return false;
     }
     if (input.hasHash(hashType) == false) {
-        problem = tr("Selected HASH does not exist in INPUT file: ") + fileName;
+        problem = tr("The selected hash does not exist in the input file: ") + fileName;
         return false;
     }
     return true;
@@ -961,6 +961,25 @@ QList<DuplicateDirs::Difference> DuplicateDirs::differences(int group, int numbe
     return found;
 }
 
+QList<int> DuplicateDirs::duplicateFiles(int group, int number)
+{
+    QList<int> found;
+    int kept = groups.at(group).kept;
+    if (number == kept) {
+        return found;
+    }
+    QList<int> keptFiles = filesOf(kept);
+    countKept(keptFiles, 1);
+    compareDir(number, kept, nullptr);
+    countKept(keptFiles, -1);
+    for (int file : filesOf(number)) {
+        if (files.at(file).duplicate == true) {
+            found << file;
+        }
+    }
+    return found;
+}
+
 // Needs countKept() before. Marks the files that can be deleted.
 DuplicateDirs::Comparison DuplicateDirs::compareDir(int number, int kept, QList<Difference> *differences)
 {
@@ -1002,9 +1021,7 @@ DuplicateDirs::Comparison DuplicateDirs::compareDir(int number, int kept, QList<
         const File &keptFile = files.at(counterpart);
         bool isCertain = (current.uncertain == false) and (keptFile.uncertain == false);
         if ((current.size == 0) and (keptFile.size == 0) and (isCertain == true)) {
-            // An empty file is only a duplicate in the same place
-            current.duplicate = true;
-            result.duplicates++;
+            // An empty file in the same place is no difference, but it is never deleted
             continue;
         }
         result.changed++;
@@ -1155,7 +1172,7 @@ bool DuplicateDirs::save(QString keepName, QString deleteName)
     }
     for (int i = 0; i < files.size(); i++) {
         if ((isToDelete(i) == true) and (stays.at(files.at(i).content) == false)) {
-            problem = tr("Nothing was saved, no copy of this file would be left: ") + collectionText(pathOf(i));
+            problem = tr("Nothing was saved, no duplicate of this file would be left: ") + collectionText(pathOf(i));
             return false;
         }
     }

@@ -54,6 +54,8 @@ private slots:
 
 private:
     bool traverseDirs(QString dirCurr, bool isChosenDir);
+    // An empty text if the file went to the trash
+    QString moveEmptyFile(QString path);
 
     DialogErrorMessage *error;
 

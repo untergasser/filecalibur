@@ -173,21 +173,21 @@ void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus
         ErrorMessage.clear();
         skippedLinks.clear();
     } else if (exitStatus == QProcess::CrashExit) {
-        ErrorMessage.append(tr("%1 crashed").arg(rsync_binPath));
+        ErrorMessage.append(tr("%1 crashed.").arg(rsync_binPath));
     } else if (failed == true) {
         ErrorMessage.append(tr("%1 ended with error code %2, the target may be incomplete.").arg(rsync_binPath).arg(exitCode));
     }
     rsync_running = false;
-    ui->pushButton->setText("Close Window");
+    ui->pushButton->setText(tr("Close"));
     showErrors();
 }
 
 void DialogRunRsync::rsyncError(QProcess::ProcessError err)
 {
     if(err == QProcess::FailedToStart) {
-        ErrorMessage.append(tr("%1 binary not found").arg(rsync_binPath));
+        ErrorMessage.append(tr("%1 could not be started.").arg(rsync_binPath));
         rsync_running = false;
-        ui->pushButton->setText("Close Window");
+        ui->pushButton->setText(tr("Close"));
         showErrors();
     }
 }
@@ -203,8 +203,9 @@ void DialogRunRsync::showErrors()
         if (skippedLinks.size() > 10) {
             names.append("\n...");
         }
-        error->newErr(tr("Sync: %1 links or special files of the source were not copied:\n%2")
-                      .arg(QString::number(skippedLinks.size()), names));
+        int skipped = static_cast<int>(skippedLinks.size());
+        error->newErr(tr("Sync: %n links or special files of the source were not copied:\n%1", nullptr, skipped)
+                      .arg(names));
         skippedLinks.clear();
     }
     error->checkForErrors();

@@ -25,6 +25,8 @@
 #include "collection.h"
 #include "hashtypes.h"
 
+#include <QApplication>
+
 #ifndef Q_OS_WIN
 #include <sys/stat.h>
 #endif
@@ -179,11 +181,12 @@ void MainWindow::hashDeepFinished(int exitCode, QProcess::ExitStatus exitStatus)
     if (problem.isEmpty() == true) {
         updateTable(hashdeep_resultFile);
         if (hashdeep_trashFiles > 0) {
-            error->newErr(tr("%1 files are in the trash. They were left out of the list, because they do not count as copies.").arg(hashdeep_trashFiles));
+            error->newErr(tr("%n files are in the trash. They were left out of the list because they do not count as duplicates.",
+                             nullptr, hashdeep_trashFiles));
         }
     } else {
         error->newErr(problem);
-        error->addLast(tr(" The list must not be used, it is saved as: ") + hashdeep_partFile.fileName());
+        error->addLast("\n" + tr("The list must not be used, it is saved as: ") + hashdeep_partFile.fileName());
     }
     error->checkForErrors();
 }
@@ -337,8 +340,7 @@ void MainWindow::readFileToMem(QString fileSt)
 
     title = fileSt;
     title.append(" - ");
-    title.append(QString("%1").arg(table_content.count()));
-    title.append(tr(" files"));
+    title.append(tr("%n files", nullptr, static_cast<int>(table_content.count())));
     setWindowTitle(title);
 
     error->checkForErrors();
@@ -466,6 +468,30 @@ void MainWindow::on_actionFind_Long_Names_triggered()
     findLongName->show();
 }
 
+void MainWindow::on_actionFind_Files_triggered()
+{
+    findFiles = new DialogFindFiles(this);
+    findFiles->setErrDB(error);
+    findFiles->setLoadFile(hashdeep_saveFile);
+    findFiles->show();
+}
+
+void MainWindow::on_actionDuplicates_by_Number_triggered()
+{
+    duplicatesByNumber = new DialogDuplicatesByNumber(this);
+    duplicatesByNumber->setErrDB(error);
+    duplicatesByNumber->setLoadFile(hashdeep_saveFile);
+    duplicatesByNumber->show();
+}
+
+void MainWindow::on_actionFile_Manager_triggered()
+{
+    fileManagerStart = new DialogFileManagerStart(this);
+    fileManagerStart->setErrDB(error);
+    fileManagerStart->setLoadFile(hashdeep_saveFile);
+    fileManagerStart->show();
+}
+
 
 void MainWindow::on_actionCompare_Files_triggered()
 {
@@ -572,7 +598,13 @@ void MainWindow::on_actionClose_triggered()
 
 void MainWindow::on_actionExit_triggered()
 {
-    this->close();
+    // A window that waits for a running step would be closed in the middle of it
+    if (QApplication::activeModalWidget() != nullptr) {
+        error->report(tr("A window is still busy. Wait until it is finished."));
+        return;
+    }
+    // Close only closes this window. A window with a running program stays open.
+    qApp->closeAllWindows();
 }
 
 void MainWindow::on_tableView_doubleClicked(const QModelIndex &index)

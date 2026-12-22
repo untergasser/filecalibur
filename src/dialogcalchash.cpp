@@ -68,7 +68,7 @@ void DialogCalcHash::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -124,7 +124,6 @@ void DialogCalcHash::on_buttonBox_accepted()
     settings.setValue("dataPlace", ui->lineEditSaveFile->text());
     settings.setValue("hashProgram", ui->comboProgram->currentData().toString());
 
-    QStringList arguments = HashProgram::arguments(program, hashes, folder,
-                                                   ui->checkRecursive->isChecked(), ui->checkRelPath->isChecked());
+    QStringList arguments = HashProgram::arguments(program, hashes, folder, ui->checkRecursive->isChecked());
     emit runHashes(program, hashes, arguments, ui->lineEditSaveFile->text());
 }

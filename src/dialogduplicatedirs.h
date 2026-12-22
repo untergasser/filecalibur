@@ -69,6 +69,7 @@ private:
     void fillGroup(QTreeWidgetItem *top, int group);
     void showGroups(QList<int> groups);
     void showDifferences(QTreeWidgetItem *item);
+    QTreeWidgetItem *duplicateGroup(int group, int number);
     QTreeWidgetItem *differenceRow(const DuplicateDirs::Difference &difference, int number, int kept);
     void showSummary();
 

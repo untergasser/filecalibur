@@ -79,6 +79,6 @@ void DialogDiffTool::on_buttonBox_accepted()
 
     // Runs on its own, otherwise closing Filecalibur would end it with unsaved changes
     if (QProcess::startDetached(diff_binPath, command) == false) {
-        error->report(tr("Diff binary not found: ") + diff_binPath);
+        error->report(tr("Compare Files: The diff program could not be started: ") + diff_binPath);
     }
 }

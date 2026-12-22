@@ -87,7 +87,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Copyright 2014 by Dr. Andreas Untergasser</string>
+      <string>Copyright 2014-2026 by Dr. Andreas Untergasser</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -134,7 +134,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Filecalibur uses third-party software for hash calculation, file synchronisation and comparison:</string>
+      <string>Filecalibur uses third-party software for hash calculation, file synchronization and comparison:</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -151,7 +151,7 @@
       </font>
      </property>
      <property name="text">
-      <string> Hashdeep, RHash, Rsync and WinMerge</string>
+      <string>hashDeep, RHash, rsync (robocopy on Windows) and WinMerge</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>

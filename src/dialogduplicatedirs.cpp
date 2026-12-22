@@ -42,14 +42,6 @@ static int dirNumberOf(QTreeWidgetItem *item)
     return item->data(0, Qt::UserRole).toInt();
 }
 
-// The files do not have to exist yet. Case is ignored, because it does not matter on Windows
-static bool isSameTarget(QString first, QString second)
-{
-    QString firstPath = QDir::cleanPath(QFileInfo(first).absoluteFilePath());
-    QString secondPath = QDir::cleanPath(QFileInfo(second).absoluteFilePath());
-    return (isSameFile(first, second) == true) or (firstPath.compare(secondPath, Qt::CaseInsensitive) == 0);
-}
-
 DialogDuplicateDirs::DialogDuplicateDirs(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogDuplicateDirs)
@@ -60,7 +52,7 @@ DialogDuplicateDirs::DialogDuplicateDirs(QWidget *parent) :
     connect(this, SIGNAL(openResults(QString)), this->parent(), SLOT(updateTable(QString)));
     dirs = nullptr;
 
-    ui->buttonBox->button(QDialogButtonBox::Save)->setText(tr("Save both Lists"));
+    ui->buttonBox->button(QDialogButtonBox::Save)->setText(tr("Save Both Lists"));
     ui->buttonBox->button(QDialogButtonBox::Close)->setText(tr("Close"));
     for (QTreeWidget *tree : {ui->treeDirs, ui->treeDifferences}) {
         tree->header()->setStretchLastSection(false);
@@ -100,7 +92,7 @@ void DialogDuplicateDirs::on_pushButtonKeepFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditKeepFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -108,7 +100,7 @@ void DialogDuplicateDirs::on_pushButtonDeleteFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditDeleteFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
 }
 
@@ -318,6 +310,10 @@ void DialogDuplicateDirs::showDifferences(QTreeWidgetItem *item)
     int number = dirNumberOf(item);
     QList<DuplicateDirs::Difference> differences = dirs->differences(group, number);
     QList<QTreeWidgetItem *> rows;
+    QTreeWidgetItem *duplicates = duplicateGroup(group, number);
+    if (duplicates != nullptr) {
+        rows << duplicates;
+    }
     for (int i = 0; (i < differences.size()) and (i < maxDifferences); i++) {
         rows << differenceRow(differences.at(i), number, dirs->keptDir(group));
     }
@@ -327,6 +323,36 @@ void DialogDuplicateDirs::showDifferences(QTreeWidgetItem *item)
         rows << new QTreeWidgetItem(texts);
     }
     ui->treeDifferences->addTopLevelItems(rows);
+}
+
+// The duplicates stay together in one group. It is closed at first, because it can be long.
+QTreeWidgetItem *DialogDuplicateDirs::duplicateGroup(int group, int number)
+{
+    QList<int> duplicates = dirs->duplicateFiles(group, number);
+    if (duplicates.isEmpty() == true) {
+        return nullptr;
+    }
+    QStringList title;
+    title << tr("Duplicates: %1").arg(numberText(duplicates.size()));
+    QTreeWidgetItem *top = new QTreeWidgetItem(title);
+    QFont bold = top->font(0);
+    bold.setBold(true);
+    top->setFont(0, bold);
+    for (int i = 0; (i < duplicates.size()) and (i < maxDifferences); i++) {
+        int file = duplicates.at(i);
+        QStringList texts;
+        texts << dirs->fileText(number, file) << tr("duplicate") << numberText(dirs->fileSize(file));
+        QTreeWidgetItem *row = new QTreeWidgetItem(texts);
+        row->setToolTip(0, texts.first());
+        row->setTextAlignment(2, Qt::AlignRight | Qt::AlignVCenter);
+        top->addChild(row);
+    }
+    if (duplicates.size() > maxDifferences) {
+        QStringList texts;
+        texts << tr("... and %1 more").arg(numberText(duplicates.size() - maxDifferences));
+        top->addChild(new QTreeWidgetItem(texts));
+    }
+    return top;
 }
 
 QTreeWidgetItem *DialogDuplicateDirs::differenceRow(const DuplicateDirs::Difference &difference, int number, int kept)
@@ -374,12 +400,12 @@ void DialogDuplicateDirs::showSummary()
     DuplicateDirs::Summary summary = dirs->summary();
     QString text = tr("No duplicate directories were found.");
     if (dirs->groupCount() > 0) {
-        text = tr("%1 groups of directories. %2 of %3 files are put on the list of files to delete (%4).")
-               .arg(numberText(dirs->groupCount()), numberText(summary.toDelete), numberText(summary.files),
-                    QLocale().formattedDataSize(summary.sizeToDelete));
+        text = tr("%Ln groups of directories.", nullptr, dirs->groupCount());
+        text.append(" " + tr("%1 of %Ln files are put on the list of files to delete (%2).", nullptr, summary.files)
+                    .arg(numberText(summary.toDelete), QLocale().formattedDataSize(summary.sizeToDelete)));
     }
     if (summary.otherDuplicates > 0) {
-        text.append(" " + tr("%1 other duplicates stay.").arg(numberText(summary.otherDuplicates)));
+        text.append(" " + tr("%Ln other duplicates stay.", nullptr, summary.otherDuplicates));
     }
     ui->labelSummary->setText(text);
 }

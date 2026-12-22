@@ -11,13 +11,13 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Calculate Hash</string>
+   <string>Calculate Hashes</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Select Directory to hash:</string>
+      <string>Select directory to hash:</string>
      </property>
     </widget>
    </item>
@@ -29,7 +29,7 @@
      <item>
       <widget class="QPushButton" name="pushButtonDir">
        <property name="text">
-        <string>Select Dir</string>
+        <string>Select Directory</string>
        </property>
       </widget>
      </item>
@@ -111,7 +111,7 @@
      <item>
       <widget class="QCheckBox" name="checkRecursive">
        <property name="text">
-        <string>Hash Subdirectories (Recursive)</string>
+        <string>Include subdirectories</string>
        </property>
        <property name="checked">
         <bool>true</bool>
@@ -131,13 +131,6 @@
        </property>
       </spacer>
      </item>
-     <item>
-      <widget class="QCheckBox" name="checkRelPath">
-       <property name="text">
-        <string>Use Relative Path in Output File</string>
-       </property>
-      </widget>
-     </item>
     </layout>
    </item>
    <item>
@@ -156,7 +149,7 @@
    <item>
     <widget class="QLabel" name="label_3">
      <property name="text">
-      <string>Save Hash Information in Output File:</string>
+      <string>Save hash information in output file:</string>
      </property>
     </widget>
    </item>

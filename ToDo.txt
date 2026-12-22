@@ -3,4 +3,4 @@
 
 - Add a way to copy filenames
 
-- Extract files to a folder
+- Copy the files of a list to a folder

@@ -69,11 +69,8 @@ void DialogErrorMessage::checkForErrors()
         }
         for (int i = 0; i < error.size(); ++i) {
             QString ErrText;
-            QString number;
-            ErrText = "Error ";
-            number.setNum(shownErrors + i + 1);
-            ErrText.append(number);
-            ErrText.append(":\n");
+            ErrText = tr("Message %1:").arg(shownErrors + i + 1);
+            ErrText.append("\n");
             ErrText.append(error.at(i));
             ErrText.append("\n");
             ui->plainTextEdit->appendPlainText(ErrText);
@@ -92,5 +89,5 @@ void DialogErrorMessage::report(QString err)
 
 void DialogErrorMessage::reportEmptyField()
 {
-    report(tr("Nothing was done, because a required field is empty."));
+    report(tr("Nothing was done because a required field is empty."));
 }

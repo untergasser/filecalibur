@@ -150,6 +150,6 @@ void DialogReferenceDirs::showChanges()
     }
     ui->treeChanges->clear();
     ui->treeChanges->addTopLevelItems(rows);
-    ui->labelChanges->setText(tr("Changes by the reference directories: %1 of %2 groups")
-                              .arg(QString::number(changes), QString::number(dirs->groupCount())));
+    ui->labelChanges->setText(tr("Changes by the reference directories: %1 of %n groups", nullptr, dirs->groupCount())
+                              .arg(QString::number(changes)));
 }

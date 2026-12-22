@@ -32,8 +32,18 @@ int main(int argc, char *argv[])
     Q_INIT_RESOURCE(resource);
 
     QTranslator appTranslator;
-    if (appTranslator.load("spreadsheet_" + QLocale::system().name(), ":") == true) {
+    bool isLoaded = appTranslator.load("spreadsheet_" + QLocale::system().name(), ":");
+    if (isLoaded == false) {
+        // The English texts, with the plural forms for one and more
+        isLoaded = appTranslator.load("spreadsheet_en", ":");
+    }
+    if (isLoaded == true) {
         a.installTranslator(&appTranslator);
+    }
+    // The texts of Qt itself, like the buttons OK and Cancel
+    QTranslator qtTranslator;
+    if (qtTranslator.load("qtbase_" + QLocale::system().name(), ":") == true) {
+        a.installTranslator(&qtTranslator);
     }
     MainWindow w;
 

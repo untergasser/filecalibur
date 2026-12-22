@@ -12,13 +12,13 @@ Main Concept
    files of a list, remove empty folders and sync folders.
 
 In the end, files may be deleted based on these lists. So the 
-most important rule is: No step may lose an entry or work 
-wrongly. If anything is unclear, Filecalibur stops with a 
-message instead of guessing:
+most important rule is: No step may lose an entry or give a 
+wrong result. If anything is unclear, Filecalibur stops with 
+a message instead of guessing:
 
 - A damaged or incomplete list is refused as a whole, and a 
   result is only saved if it is complete.
-- Links are not followed, so every file is listed only once.
+- Links are left out, so every file is listed only once.
 - If a path is listed with different contents, you decide 
   which entry is valid.
 - A file is only deleted if it is inside the chosen folder and 
@@ -31,6 +31,12 @@ before you delete anything.
 Install on Windows
 ------------------
 Filecalibur needs Windows 10 (version 1809) or newer.
+
+The setup installs Filecalibur with hashDeep and RHash and 
+offers to install WinMerge:  
+https://github.com/untergasser/filecalibur/releases
+
+To build Filecalibur yourself:
 
 1. Install Git for Windows:  
    https://git-scm.com/download/win
@@ -48,22 +54,23 @@ Filecalibur needs Windows 10 (version 1809) or newer.
 6. Download hashDeep or RHash or both and unzip them:  
    https://github.com/jessek/hashdeep/releases/download/v4.4/md5deep-4.4.zip  
    https://sourceforge.net/projects/rhash/files/rhash/  
-   hashDeep uses all processor cores, RHash knows more hashes.
+   hashDeep uses all processor cores; RHash knows more 
+   hashes.
 
-Filecalibur opens its settings at the first start. Select 
-`hashdeep64.exe`, `rhash.exe` and `WinMergeU.exe` there. 
-Robocopy, which Filecalibur uses to sync folders, is part of 
-Windows.
+Filecalibur opens its settings at the first start; later you 
+find them under File » Settings. Select `hashdeep64.exe`, 
+`rhash.exe` and `WinMergeU.exe` there. Robocopy, which 
+Filecalibur uses to sync folders, is part of Windows.
 
 Install on Linux
 ----------------
-The commands are for Ubuntu 26.04, other distributions have 
-similar packages. Filecalibur uses hashdeep or rhash to 
-calculate the hashes and rsync to sync folders. hashdeep uses 
-all processor cores, rhash knows more hashes. One of them is 
-enough. meld is for Compare Files: It shows two collections 
-side by side and marks the differences, as WinMerge does on 
-Windows.
+The commands are for Ubuntu 26.04; other distributions have 
+similar packages. Filecalibur uses hashDeep or RHash to 
+calculate the hashes and rsync to sync folders. hashDeep 
+uses all processor cores; RHash knows more hashes. One of 
+them is enough. Meld is for Compare Files: It shows two 
+collections side by side and marks the differences, as 
+WinMerge does on Windows.
 
 ```sh
 sudo apt install git build-essential qt6-base-dev hashdeep rhash rsync meld
@@ -113,17 +120,17 @@ fingerprint of a file. Actually, it is the result of a
 mathematical function that sums up the entire file: a 
 cryptic combination of numbers and letters. There are 
 several hash functions, which return different results. For 
-example, a hash of the function md5 might look like 
+example, a hash of the function MD5 might look like 
 d41d8cd98f00b204e9800998ecf8427e and a hash of the function 
-sha1 like da39a3ee5e6b4b0d3255bfef95601890afd80709.
+SHA1 like da39a3ee5e6b4b0d3255bfef95601890afd80709.
   
 Three things are essential here: 1) The hash of a certain 
 function always has the same length, independent of the file 
 size.  
 2) Every single bit affects the hash. If one bit is changed, 
 the hash will be totally different.  
-3) The hash is unique for each file, but identical for 
-copies of the file, independent of the file name.  
+3) The hash is unique for each file, but identical for files 
+with the same content, independent of the file name.  
   
 In extremely rare cases, different files can have the same 
 hash, which is called a collision. For this application, 
@@ -136,33 +143,33 @@ independent program, hashDeep or RHash, which calculates the
 hashes. The results are saved in a text file. I call this 
 file a collection. In this collection, each line corresponds 
 to one file. It contains the file size, the different hashes 
-and the filename with its path. A nice feature is that this 
+and the file name with its path. A nice feature is that this 
 information does not depend on the software used to 
 calculate it. A file will have the same size, hash and 
 path/name information with any other software. Filecalibur 
 can display and manipulate this information.  
 At this point, we stop working with the real files and focus 
 on the text file with their fingerprints, the hashes, 
-instead. Identical files can be identified by searching for 
-identical hashes. Subfolders can be extracted or removed 
-based on the path/name information. But the real power lies 
-in comparing different collections by positive and negative 
-matching:
+instead. Files with the same content, called duplicates, can 
+be identified by searching for identical hashes. Subfolders 
+can be extracted or removed based on the path/name 
+information. But the real power lies in comparing different 
+collections by positive and negative hashing:
 
-Positive Matching
------------------
+Positive Hashing
+----------------
 Collection A is checked hash by hash to see if the hash IS 
-present in collection B. Only if the hash IS present, the 
-file information is written to collection C. This function 
-is useful to identify files that are identical in different 
+present in collection B. The file information is written to 
+collection C only if the hash IS present. This function is 
+useful to identify files that are identical in different 
 collections.
 
-Negative Matching
------------------
+Negative Hashing
+----------------
 Collection A is checked hash by hash to see if the hash is 
-NOT present in collection B. Only if the hash is NOT 
-present, the file information is written to collection C. 
-This function is useful to identify files that exist only in 
+NOT present in collection B. The file information is written 
+to collection C only if the hash is NOT present. This 
+function is useful to identify files that exist only in 
 collection A. Be aware that we only find files that are 
 present in collection A but not in collection B. Files that 
 are present in collection B but not in collection A are 
@@ -187,13 +194,14 @@ General Public License (GPL) and might have bugs. There is
 no guarantee for anything - use it at your own risk! I have 
 used this tool for years without any problems, but it may 
 behave differently on other computers. Try it out on 
-uncritical data first, and use it for anything important 
+non-critical data first, and use it for anything important 
 only if you are confident that it works as intended. If you 
 find a bug, contact me with a description so that I can 
 reproduce it.  
   
 It also uses hashDeep, RHash, rsync (robocopy on Windows) 
-and WinMerge, which are provided under their own licenses.
+and WinMerge (meld on Linux), which are provided under their 
+own licenses.
 
 Filecalibur uses Qt 6 under the GNU Lesser General Public 
 License version 3 (LGPLv3). Source code of Qt:  
@@ -204,13 +212,13 @@ Functions
 In this section, we walk through the essential functions of 
 Filecalibur.
 
-hashDeep - Calculate Hashes
----------------------------
-Select hashDeep » Calculate Hashes from the menu. In the 
-dialog window, you have to provide the folder with the files 
-to hash and the file where the collection will be saved. 
-Filecalibur runs hashDeep or RHash to calculate the hashes 
-and will display the collection once the program has 
+Create Hashes - Calculate Hashes
+--------------------------------
+Select Create Hashes » Calculate Hashes from the menu. In 
+the dialog window, you have to provide the folder with the 
+files to hash and the file where the collection will be 
+saved. Filecalibur runs hashDeep or RHash to calculate the 
+hashes and will display the collection once the program has 
 finished. Be aware that each file has to be read completely 
 to calculate the hash information. If terabytes of data are 
 processed, this calculation may take several hours or days. 
@@ -224,7 +232,7 @@ many more. "Fastest" uses hashDeep if it knows all selected
 hashes and the subfolders are included, and otherwise RHash. 
 You can also select one of the programs.  
 Links and files in the trash are left out of the collection, 
-because they are no copies.
+so that they do not count as duplicates.
 
 Collection - Modify Path
 ------------------------
@@ -239,6 +247,10 @@ corresponds to the top-level folders. This can be used to
 change the name of the root folder or to remove it to get 
 relative paths. You can also change the drive letter.  
   
+The field "Path shared by all files" shows the beginning 
+that all paths of the list share. Copy it into "Text to 
+REMOVE on the left side of the path" to get relative paths.  
+  
 Finally, the files can be sorted. This is useful because the 
 files may be out of order, depending on the time required 
 for hashing. Sorting in combination with switching the 
@@ -252,10 +264,9 @@ window, you have to provide the collection file, which is
 usually prefilled with the current file. Last, you have to 
 provide the file where the new collection will be saved. In 
 the field in the middle, you have to provide the path to 
-remove. All entries that start with this path are removed, 
-and only the others are saved in the new collection. This is 
-useful to remove a subfolder from a collection and keep the 
-rest.
+remove. All entries in this folder are removed, and only the 
+others are saved in the new collection. This is useful to 
+remove a subfolder from a collection and keep the rest.
 
 Collection - Extract Path
 -------------------------
@@ -264,10 +275,25 @@ dialog window, you have to provide the collection file,
 which is usually prefilled with the current file. Last, you 
 have to provide the file where the new collection will be 
 saved. In the field in the middle, you have to provide the 
-path to extract. All entries that start with this path are 
-saved in the new collection, and all others are discarded. 
-This is useful to extract only one subfolder into a new 
-collection.
+path to extract. All entries in this folder are saved in the 
+new collection, and all others are discarded. This is useful 
+to extract only one subfolder into a new collection.
+
+Collection - Find Files
+-----------------------
+Select Collection » Find Files from the menu. In the dialog 
+window, you have to provide the name of the file to find. 
+Below it, you have to provide the collection file, which is 
+usually prefilled with the current file. Last, you have to 
+provide the file where the new collection will be saved. All 
+entries with this file name are saved in the new collection, 
+and all others are discarded. Only the name counts, not the 
+folders in the path. Upper and lower case are ignored, 
+unless you check "Match upper and lower case". With "Regular 
+expression...", the name is a regular expression that has to 
+describe the whole name: `.*\.jpg` finds all files whose 
+name ends in .jpg. This is useful to find all versions of a 
+file by its name, even if their content differs.
 
 Collection - Remove Files
 -------------------------
@@ -279,11 +305,11 @@ Last, you have to provide the file where the new collection
 will be saved. All files of File A whose path is also in 
 File B are removed, and only the others are saved in the new 
 collection. The hashes are not compared, and nothing is 
-deleted on the disk. This is useful to take the copies you 
-want to keep out of a list of duplicates, before the rest is 
+deleted on the disk. This is useful to take the files you 
+want to keep out of a list of duplicates before the rest is 
 deleted (see Dangerous Tools - Delete Files from List). File 
-B has to contain at least one copy of each duplicate file, 
-otherwise all copies of it will be deleted.
+B has to contain at least one file of each group of 
+duplicates; otherwise, the whole group will be deleted.
 
 Collection - Add Files
 ----------------------
@@ -292,14 +318,14 @@ window, you have to provide File A with the original list,
 which is usually prefilled with the current file. Second, 
 you have to provide File B with the files to add. Last, you 
 have to provide the file where the new collection will be 
-saved. All files of File A are saved in the new collection, 
-and the files of File B whose path is not present in File A. 
-In contrast to Join Files, a file of File B that is already 
-in File A is not listed twice. This is useful to add a new 
-folder to a collection without calculating all hashes again. 
-If the size or the hash of a file differs in File A and File 
-B, you decide which entry is valid (see Same Path, different 
-Contents).
+saved. All files of File A and the files of File B whose 
+path is not present in File A are saved in the new 
+collection. In contrast to Join Files, a file of File B that 
+is already in File A is not listed twice. This is useful to 
+add a new folder to a collection without calculating all 
+hashes again. If the size or the hash of a file differs 
+between File A and File B, you decide which entry is valid 
+(see Same Path, Different Contents).
 
 Collection - Join Files
 -----------------------
@@ -314,33 +340,47 @@ collection.
 Collection - Positive Hashing
 -----------------------------
 Select Collection » Positive Hashing from the menu. In the 
-dialog window, you have to provide the test collection file, 
-which is usually prefilled with the current file. Second, 
-you have to provide the hash library collection. Last, you 
-have to provide the file where the new collection will be 
-saved. The test collection is checked hash by hash to see if 
-the hash IS present in the hash library collection. Only if 
-the hash IS present, the file information is written to the 
-new collection. This is useful to identify files that are 
-identical in different collections.
+dialog window, you have to provide the test collection file 
+(Test File), which is usually prefilled with the current 
+file. Second, you have to provide the hash library 
+collection (Hash File). Last, you have to provide the file 
+where the new collection will be saved. The test collection 
+is checked hash by hash to see if the hash IS present in the 
+hash library collection. The file information is written to 
+the new collection only if the hash IS present. This is 
+useful to identify files that are identical in different 
+collections. If files of the result have the same path in 
+the hash library collection, Filecalibur warns you: They are 
+the same files, not duplicates. All empty files have the 
+same hash, but they do not count as duplicates. The option 
+"Empty files" sets what happens to them. By default, they 
+are left out of the result. With "Compare by path", an empty 
+file is written only if the hash library collection has an 
+empty file with the same path.
 
 Collection - Negative Hashing
 -----------------------------
 Select Collection » Negative Hashing from the menu. In the 
-dialog window, you have to provide the test collection file, 
-which is usually prefilled with the current file. Second, 
-you have to provide the hash library collection. Last, you 
-have to provide the file where the new collection will be 
-saved. The test collection is checked hash by hash to see if 
-the hash is NOT present in the hash library collection. Only 
-if the hash is NOT present, the file information is written 
-to the new collection. This is useful to identify unknown 
-files in the test collection. Be aware that we only find 
-files that are present in the test collection but not in the 
-hash library collection. Files that are present in the hash 
-library collection but not in the test collection are 
-ignored. If these files are of interest, the collections 
-have to be swapped.
+dialog window, you have to provide the test collection file 
+(Test File), which is usually prefilled with the current 
+file. Second, you have to provide the hash library 
+collection (Hash File). Last, you have to provide the file 
+where the new collection will be saved. The test collection 
+is checked hash by hash to see if the hash is NOT present in 
+the hash library collection. The file information is written 
+to the new collection only if the hash is NOT present. This 
+is useful to identify unknown files in the test collection. 
+Be aware that we only find files that are present in the 
+test collection but not in the hash library collection. 
+Files that are present in the hash library collection but 
+not in the test collection are ignored. If these files are 
+of interest, the collections have to be swapped. All empty 
+files have the same hash, but they do not count as 
+duplicates. The option "Empty files" sets what happens to 
+them. By default, they are compared by path: an empty file 
+is written only if the hash library collection has no empty 
+file with the same path. With "Leave out of the result", 
+they are never written.
 
 Collection - Find Duplicates
 ----------------------------
@@ -349,18 +389,31 @@ Duplicates from the menu. In the dialog window, you have to
 provide the collection file, which is usually prefilled with 
 the current file. Last, you have to provide the file where 
 the new collection will be saved. The collection is checked 
-hash by hash to see if a hash occurs more than once. Only if 
-the hash is present more than once, the file information is 
-written to the new collection. This is useful to identify 
-duplicate files within a collection.  
-You can choose if all equal files are written, only the 
+hash by hash to see if a hash occurs more than once. The 
+file information is written to the new collection only if 
+the hash is present more than once. This is useful to 
+identify duplicate files within a collection.  
+You can choose whether all equal files are written, only the 
 first one of equal files, or all except the first one. All 
 except the first one is the list to delete the surplus 
-copies (see Dangerous Tools - Delete Files from List). The 
-first one is the one that comes first in the collection. As 
-hashDeep writes the files in random order, sort them by path 
-first to control which copy stays. Be aware that all empty 
-files have the same hash and count as equal files.
+duplicates (see Dangerous Tools - Delete Files from List). 
+The first one is the one that comes first in the collection. 
+As hashDeep writes the files in random order, check "Sort 
+the files by path first" to control which file stays. Empty 
+files are left out: they all have the same hash, but they do 
+not count as duplicates.
+
+Collection - Find Long Names
+----------------------------
+Select Collection » Find Long Names from the menu. In the 
+dialog window, you have to provide the number of characters 
+up to which names are ignored. Below it, you have to provide 
+the collection file, which is usually prefilled with the 
+current file. Last, you have to provide the file where the 
+new collection will be saved. All entries whose file name is 
+longer are saved in the new collection, and all others are 
+discarded. With "Include path in character count", the whole 
+path counts.
 
 Collection - Compare Files
 --------------------------
@@ -368,14 +421,38 @@ Select Collection » Compare Files from the menu. In the
 dialog window, you have to provide one collection file, 
 which is usually prefilled with the current file, and a 
 second collection file. Both files are compared with the 
-tool WinMerge. This is useful to identify tiny differences 
-between collections.  
+tool WinMerge (meld on Linux). This is useful to identify 
+tiny differences between collections.  
 For best results, the path information should be identical. 
 If you compare two folders on different drives, first use 
 the Modify Path function to turn the absolute paths, which 
 differ, into relative paths. Also sort the files to have the 
 same order in both collections. Now the comparison is more 
 informative.
+
+Duplicates - Duplicates by Number
+---------------------------------
+Select Duplicates » Duplicates by Number from the menu. 
+Provide the collection file, which is usually prefilled with 
+the current file, and press Search. Files with the same 
+content are shown in groups, the group with the most 
+duplicates first. At the beginning all files are kept. 
+Select a file and decide with a button:  
+"+ (del rest)" keeps this file and puts the other files of 
+the group on the list to delete, except those with a +. The 
+group then disappears.  
+"+" keeps this file in any case, even with "+ (del rest)".  
+"-" puts only this file on the list to delete.  
+A group also disappears when nothing is left to decide. The 
+last file of a group always stays, and "Undo" takes back the 
+last step. A path that is listed twice counts as one file. 
+Empty files are left out: they all have the same hash and 
+often serve a purpose, for example as a marker for a 
+program.  
+At the end, two collections are saved: the files to keep and 
+the files to delete. Each file is in exactly one of them. To 
+really delete the files, use the list of files to delete 
+with Dangerous Tools - Delete Files from List.
 
 Duplicates - Find Duplicate Directories
 ---------------------------------------
@@ -384,61 +461,99 @@ menu. This function finds folders that contain the same
 files. Provide the collection file, which is usually 
 prefilled with the current file, and press Search. The 
 folders are shown in groups. The first folder of each group 
-is kept, at the beginning this is the one with the most 
+is kept; at the beginning, this is the one with the most 
 files. For each of the other folders you see how many files 
 are duplicates, how many files of the kept folder are 
-missing, how many files are new, and how many have the same 
-path but a different content. Select a folder to see these 
-files. The date is not part of the collection, it is read 
-from the disk if the file is still there.  
-With "Keep this Directory" you keep another folder of the 
-group. If you remove the tick of a folder, all its files 
-stay. With "Reference Directories..." you can tick folders 
-whose files should stay in all groups, and you see the 
-changes before you confirm them.  
+missing, how many files are new, how many have the same path 
+but a different content, and how many of these are larger, 
+smaller, newer or older. Select a folder to see these files. 
+The date is not part of the collection; it is read from the 
+disk if the collection has full paths and the file is still 
+there.  
+With "Keep This Directory" you keep another folder of the 
+group. If you uncheck a folder, all its files stay. With 
+"Reference Directories..." you can check folders whose files 
+should stay in all groups, and you see the changes before 
+you confirm them.  
 Folders that were copied with their subfolders are shown as 
-one folder, also if single files differ. "Equal files at 
-least" sets how many percent of the files have to be equal. 
-Without "Show only the top directory..." every folder is 
-shown alone.  
+one folder, even if single files differ. "Minimum share of 
+equal files" sets what percentage of the files have to be 
+equal. Without "Show only the top directory..." every folder 
+is shown alone.  
 At the end, two collections are saved: the files to keep and 
 the files to delete. Each file is in exactly one of them. A 
 file is only on the list to delete if the kept folder has a 
 file with the same content. To really delete the files, use 
-this list with Dangerous Tools - Delete Files from List and 
-then Dangerous Tools - Delete Empty Directories.
+the list of files to delete with Dangerous Tools - Delete 
+Files from List and then Dangerous Tools - Delete Empty 
+Directories. Empty files are never on the list to delete. 
+Folders that are left with only empty files are removed by 
+Delete Empty Directories if you check its option for empty 
+files.
 
-Same Path, different Contents
+Duplicates - File Manager
+-------------------------
+Select Duplicates » File Manager from the menu. Provide the 
+collection file, which is usually prefilled with the current 
+file, and choose whether it is the plus list with the files 
+to keep or the minus list with the files to delete. You can 
+load the other list as well. Both lists need the same 
+hashes, and their paths have to be written the same way. A 
+file in both lists counts once and is kept.  
+In the next window you see the files as a list, in the order 
+of the lists, by folder and name or by size, or as a tree 
+like in a file manager. A click on "+" keeps a file, "-" 
+puts it on the list to delete, and "+ (del dups)" keeps it 
+and puts its duplicates on the list to delete. In the tree 
+this works for whole folders. The keys + and - change the 
+selected rows, and "Undo" takes back the last step.  
+The colors show what stays: dark green files are kept, blue 
+files are kept together with another duplicate, gray files 
+are on the list to delete while a duplicate stays, and red 
+files are on the list to delete while no duplicate stays. 
+Point at a file to see its duplicates, the kept ones first. 
+Duplicates have the same size and hash; empty files have no 
+duplicates.  
+At the end, the plus list and the minus list are saved. Each 
+file is in exactly one of them, and an empty list is not 
+saved. Nothing is deleted on the disk. To really delete the 
+files, use the minus list with Dangerous Tools - Delete 
+Files from List.
+
+Same Path, Different Contents
 -----------------------------
 A file has only one content. If a collection contains the 
 same path several times with a different size or hash, at 
 most one of these entries is right. This happens if an old 
 and a new collection of the same folder are joined. Add 
-Files, Positive Hashing, Negative Hashing, Find Duplicates 
-and Find Duplicate Directories then ask which entry is 
-valid. The window shows all entries of each file, and also 
-the size and date of the file if it is still on the disk. 
-Tick the valid entry of each file, or use a button to decide 
-for all files at once. The other entries are left out of the 
-result. Cancel stops the function without a result.
+Files, Positive Hashing, Negative Hashing, Find Duplicates, 
+Duplicates by Number, Find Duplicate Directories and the 
+File Manager then ask which entry is valid. The window shows 
+all entries of each file, and also the size and date of the 
+file if the collection has full paths and the file is still 
+on the disk. Check the valid entry of each file, or use a 
+button to decide for all files at once. The other entries 
+are left out of the result. Cancel stops the function 
+without a result.
 
 Dangerous Tools - Sync Directories
 ----------------------------------
 Select Dangerous Tools » Sync Directories from the menu. In 
 the dialog window, you have to provide a source folder and a 
 target folder. Filecalibur will use rsync (robocopy on 
-Windows) to copy all files from the source folder to the 
-target folder. If "Delete Files..." is selected, all files 
-that are absent in the source folder are deleted in the 
-target folder. This is useful to sync folders between 
-backups. If only a few files changed, syncing is much faster 
-than copying the folders. You can choose how much is shown 
-during the sync. The command is shown at the top of the 
-window and can be copied into a script.  
+Windows) to copy all new and changed files from the source 
+folder to the target folder. If "Delete files..." is 
+checked, all files that are absent from the source folder 
+are deleted in the target folder. This is useful to sync 
+folders between backups. If only a few files changed, 
+syncing is much faster than copying the folders. You can 
+choose how much is shown during the sync. The command is 
+shown at the top of the window and can be copied into a 
+script.  
 Be extremely careful with this function: If you mix up the 
-folders and sync an empty folder (now source) to your backup 
-(now target), all your backup data is deleted! Both folders 
-will be in sync, as both will be empty now!
+folders and sync your old backup (now source) to your 
+current folder (now target), all changes since the backup 
+are lost!
 
 Dangerous Tools - Delete Files from List
 ----------------------------------------
@@ -446,27 +561,37 @@ Select Dangerous Tools » Delete Files from List from the
 menu. In the dialog window, you have to provide the 
 collection file. For safety, and to avoid selecting a wrong 
 collection by accident, you also have to provide the path 
-where Filecalibur is allowed to delete files. This path has 
-to match the path of the files in the collection. 
-Filecalibur will remove every single file in the collection 
-from its folder.  
+where Filecalibur is allowed to delete files. Only files 
+inside this folder are deleted, so the collection needs full 
+paths. Filecalibur will remove every single file of the 
+collection that is inside this folder, not behind a link, 
+and still has the size from the list.  
 The files are moved to the trash, so you can still restore 
 them. The disk space is only free again after you have 
 emptied the trash. If a file cannot be moved to the trash, 
 for example because a drive has none, it stays and is 
-reported. If you select "Delete the files permanently", 
-there is no undo, so be extremely careful with it.
+reported. Windows deletes a file that is too large for the 
+trash at once; Filecalibur reports this as well. If you 
+select "Delete the files permanently", there is no undo, so 
+be extremely careful with it.
 
 Dangerous Tools - Delete Empty Directories
 ------------------------------------------
 Select Dangerous Tools » Delete Empty Directories from the 
 menu. In the dialog window, you have to provide a folder. 
 Filecalibur will search through all its subfolders and 
-delete them if they are empty.  
+delete them if they are empty. With "Simulation (nothing is 
+removed, see the log file)", nothing is removed, and the log 
+file lists what would be removed. The simulation needs a log 
+file.  
 This is handy in combination with Delete Files from List. 
 After the files are deleted, there may be many empty 
 folders, and the folders with files may be hard to find. 
-After the removal, only folders with files remain.
+After the removal, only folders with files, links or hidden 
+entries remain. If you check "Also remove directories with 
+only empty files...", folders that contain only empty files 
+are removed as well. The empty files go to the trash first, 
+and if that fails, the folder stays.
 
 Examples of Usage
 -----------------
@@ -498,7 +623,7 @@ Sync Directories).
 The remaining question is: Are both copies identical? To 
 find out, we calculate the hashes of the original 
 drive/folder as well as the backup drive/folder (see 
-hashDeep - Calculate Hashes). That takes time, but once 
+Create Hashes - Calculate Hashes). That takes time, but once 
 done, the collection can be saved to the backup drive as 
 well. Now we remove the absolute path in both files, so that 
 the path/name information of both locations is identical. 
@@ -513,10 +638,11 @@ Imagine we have really valuable data, like pictures of the
 kids when they were young and copies of our diplomas. We 
 never ever want to lose any of it. First, we need more than 
 one backup drive. The best would be three USB drives from 
-different manufacturers (to avoid production faults). Store 
-these backups in different places and update them one by 
-one. Never bring them together in the same place (to avoid 
-losing all of them in a disaster like a fire).  
+different manufacturers (so that one production fault does 
+not affect all of them). Store these backups in different 
+places and update them one by one. Never bring them together 
+in the same place (to avoid losing all of them in a disaster 
+like a fire).  
   
 The very first backup is performed as described in Backup above. 
 Save the result of the hash calculation (the collection file) on 
@@ -526,23 +652,24 @@ Next time we perform a backup, we are really careful. This is
 done in four steps:  
   
 1) Is the data we want to copy still OK? We calculate the 
-hashes of the source data (see hashDeep - Calculate Hashes). 
-We remove the extra path information (see Collection - 
-Modify Path) and do negative hashing with the collection 
-file of the old backup (see Collection - Negative Hashing). 
-With the current collection as test collection and the old 
-backup collection as hash library collection, only the new 
-files and the changed files, which will be overwritten, are 
-displayed. With the old backup collection as test collection 
-and the current collection as hash library collection, the 
-old files, which will be deleted in the backup, and the 
-changed files, which will be overwritten, are displayed. We 
-can also compare the old collection with the current version 
-using WinMerge and jump from change to change (see 
-Collection - Compare Files). If we are happy with the result 
-(no files modified that should be identical, no files 
-missing that should be there and only new files present 
-which were added by us), we can move to the next step.  
+hashes of the source data (see Create Hashes - Calculate 
+Hashes). We remove the extra path information (see 
+Collection - Modify Path) and do negative hashing with the 
+collection file of the old backup (see Collection - Negative 
+Hashing). With the current collection as test collection and 
+the old backup collection as hash library collection, only 
+the new files and the changed files, which will be 
+overwritten, are displayed. With the old backup collection 
+as test collection and the current collection as hash 
+library collection, the old files, which will be deleted in 
+the backup, and the changed files, which will be 
+overwritten, are displayed. We can also compare the old 
+collection with the current version using WinMerge and jump 
+from change to change (see Collection - Compare Files). If 
+we are happy with the result (no files modified that should 
+be identical, no files missing that should be there and only 
+new files present which were added by us), we can move to 
+the next step.  
   
 Steps 2 to 4 are performed for each external drive 
 separately:  
@@ -550,15 +677,16 @@ separately:
 2) Are there errors in the data on the external drive? The 
 answer should be no, so you might skip this step, but it's 
 best to catch errors early, before the drive stops working. 
-So we calculate the hashes of the drive/folder (see hashDeep 
-- Calculate Hashes). Now we remove the absolute path in the 
-file and sort the output (see Collection - Modify Path). 
-Finally, we compare the current file with the old collection 
-saved on the backup drive (see Collection - Compare Files). 
-All differences should be within the header information. 
-Otherwise, the backup was changed during storage, which is 
-not a good sign. With this step, you have also confirmed 
-that the entire backup is still readable without errors.  
+So we calculate the hashes of the drive/folder (see Create 
+Hashes - Calculate Hashes). Now we remove the absolute path 
+in the file and sort the output (see Collection - Modify 
+Path). Finally, we compare the current file with the old 
+collection saved on the backup drive (see Collection - 
+Compare Files). All differences should be within the header 
+information. Otherwise, the backup was changed during 
+storage, which is not a good sign. With this step, you have 
+also confirmed that the entire backup is still readable 
+without errors.  
   
 3) Now we sync the data. We use rsync (robocopy on Windows) 
 to copy the changes to your external drive (see Dangerous 
@@ -568,8 +696,8 @@ backup to the source folder and lose all new changes.
   
 4) Again, the remaining question is: Is the copy identical? 
 To find out, we calculate the hashes of the external 
-drive/folder (see hashDeep - Calculate Hashes), remove the 
-absolute path in the file and sort the output (see 
+drive/folder (see Create Hashes - Calculate Hashes), remove 
+the absolute path in the file and sort the output (see 
 Collection - Modify Path). Now we can compare the collection 
 file of the external drive with the original collection 
 file, and the only differences should be within the header 
@@ -586,13 +714,13 @@ Find Duplicates
 ---------------
 Often there are duplicates because files or folders were 
 copied. To find them, calculate the hashes of the folder 
-where you expect duplicates in subfolders (see hashDeep - 
-Calculate Hashes). Then keep only the files whose hash was 
-found more than once (see Collection - Find Duplicates). Now 
-you can go through all duplicates.  
-To remove the surplus copies, write all equal files except 
-the first one and delete the files of this list. If whole 
-folders were copied, use Duplicates - Find Duplicate 
+where you expect duplicates in subfolders (see Create 
+Hashes - Calculate Hashes). Then keep only the files whose 
+hash was found more than once (see Collection - Find 
+Duplicates). Now you can go through all duplicates.  
+To remove the surplus duplicates, write all equal files 
+except the first one and delete the files of this list. If 
+whole folders were copied, use Duplicates - Find Duplicate 
 Directories instead. It keeps the files of a folder 
 together, and you decide which folder stays.
 
@@ -605,16 +733,16 @@ differences between two releases of a software package.
   
 First, calculate the hashes of the drive where you expect 
 changes in subfolders and save the collection as "initial" 
-(see hashDeep - Calculate Hashes). Then make the change or 
-run the software in question. Calculate the hashes of the 
+(see Create Hashes - Calculate Hashes). Then make the change 
+or run the software in question. Calculate the hashes of the 
 drive a second time and save the collection as "after" (see 
-hashDeep - Calculate Hashes). Sort the collections to get 
-the same file order in both files (see Collection - Modify 
-Path) and do negative hashing with the collection files 
-"initial" and "after" (see Collection - Negative Hashing). 
-With the "after" collection as test collection and the 
-"initial" collection as hash library collection, only the 
-new files and the changed files are displayed. With the 
+Create Hashes - Calculate Hashes). Sort the collections to 
+get the same file order in both files (see Collection - 
+Modify Path) and do negative hashing with the collection 
+files "initial" and "after" (see Collection - Negative 
+Hashing). With the "after" collection as test collection and 
+the "initial" collection as hash library collection, only 
+the new files and the changed files are displayed. With the 
 "initial" collection as test collection and the "after" 
 collection as hash library collection, the deleted files and 
 the changed files are displayed. We can also compare both 
@@ -635,9 +763,9 @@ to merge the folders into one with all the pictures?
   
 First, I would make a copy of all folders to avoid data loss 
 in case this goes terribly wrong. Then we calculate the 
-hashes of each folder and save the collections (see hashDeep 
-- Calculate Hashes). Then we do positive matching with the 
-"work" collection as test collection and the "camera" 
+hashes of each folder and save the collections (see Create 
+Hashes - Calculate Hashes). Then we do positive hashing with 
+the "work" collection as test collection and the "camera" 
 collection as hash library collection (see Collection - 
 Positive Hashing). The resulting collection contains only 
 the files of the "work" collection that are identical to the 
@@ -657,7 +785,8 @@ duplicate files is gone.
 
 Frequently Asked Questions - FAQ
 --------------------------------
-The file did not change, why does it have a different hash?  
+The file did not change, so why does it have a different 
+hash?  
   
 Microsoft Word/Excel, graphics and mp3 files contain meta 
 information in addition to the content. So the content may 

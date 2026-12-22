@@ -44,6 +44,9 @@
 #include "dialogfindduplicates.h"
 #include "dialogduplicatedirs.h"
 #include "dialogfindlongname.h"
+#include "dialogfindfiles.h"
+#include "dialogduplicatesbynumber.h"
+#include "dialogfilemanagerstart.h"
 #include "dialogdifftool.h"
 #include "dialogrsync.h"
 #include "dialogdeletefiles.h"
@@ -118,6 +121,9 @@ private slots:
     void on_actionManual_triggered();
 
     void on_actionFind_Long_Names_triggered();
+    void on_actionFind_Files_triggered();
+    void on_actionDuplicates_by_Number_triggered();
+    void on_actionFile_Manager_triggered();
 
 protected:
     void closeEvent(QCloseEvent *event);
@@ -142,6 +148,9 @@ private:
     DialogFindDuplicates *findDuplicates;
     DialogDuplicateDirs *duplicateDirs;
     DialogFindLongName *findLongName;
+    DialogFindFiles *findFiles;
+    DialogDuplicatesByNumber *duplicatesByNumber;
+    DialogFileManagerStart *fileManagerStart;
     DialogDeleteFiles *deleteFiles;
     DialogDelEmptyDir *delEmptyDir;
 

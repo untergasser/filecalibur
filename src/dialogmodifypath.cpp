@@ -25,6 +25,8 @@
 #include "dialoghelper.h"
 #include "collection.h"
 
+#include <QApplication>
+
 DialogModifyPath::DialogModifyPath(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogModifyPath)
@@ -62,8 +64,66 @@ void DialogModifyPath::on_pushButtonSaveFile_clicked()
 {
     QSettings settings("A. Untergasser", "Filecalibur");
     setChosen(ui->lineEditSaveFile, QFileDialog::getSaveFileName
-                    (this, tr("Select a new File"),
+                    (this, tr("Select a New File"),
                      settings.value("dataPlace").toString(), tr("Text Files (*.txt)")));
+}
+
+void DialogModifyPath::on_lineEditLoadFile_textChanged(const QString &text)
+{
+    showSharedPath(text);
+}
+
+// Shows the path that all files of the list start with, to copy it into the fields below
+void DialogModifyPath::showSharedPath(QString fileName)
+{
+    ui->lineEditSharedPath->clear();
+    ui->lineEditSharedPath->setPlaceholderText("");
+    if (QFileInfo(fileName).isFile() == false) {
+        return;
+    }
+
+    CollectionReader input;
+    input.open(fileName);
+    QByteArray shared;
+    bool hasEntries = false;
+    // A long list takes some time
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    while (input.readLine() == true) {
+        if (input.isComment() == true) {
+            continue;
+        }
+        QByteArray path = input.path();
+        if (hasEntries == false) {
+            shared = path;
+            hasEntries = true;
+            continue;
+        }
+        int length = 0;
+        while ((length < shared.size()) and (length < path.size()) and (shared.at(length) == path.at(length))) {
+            length++;
+        }
+        shared.truncate(length);
+        if (shared.isEmpty() == true) {
+            break;
+        }
+    }
+    QApplication::restoreOverrideCursor();
+    if (input.errorText().isEmpty() == false) {
+        ui->lineEditSharedPath->setPlaceholderText(tr("The list cannot be read."));
+        return;
+    }
+    if (hasEntries == false) {
+        return;
+    }
+
+    // Only whole directories: "/data/ab" is no directory of "/data/abc/x.txt"
+    int lastSlash = static_cast<int>(qMax(shared.lastIndexOf('/'), shared.lastIndexOf('\\')));
+    shared.truncate(lastSlash + 1);
+    if (shared.isEmpty() == true) {
+        ui->lineEditSharedPath->setPlaceholderText(tr("The files have no path in common."));
+        return;
+    }
+    ui->lineEditSharedPath->setText(collectionText(shared));
 }
 
 void DialogModifyPath::on_buttonBox_accepted()

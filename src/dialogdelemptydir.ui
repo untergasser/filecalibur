@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>250</height>
+    <height>300</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,8 +24,8 @@
       </font>
      </property>
      <property name="text">
-      <string>This tool will recursively delete all empty directories below the given PATH. 
-WARNING: This tool changes the content of the disk and there is no undo for this function!</string>
+      <string>This tool deletes all empty subdirectories of the given directory.
+WARNING: This tool changes the content of the disk. Deleted directories cannot be restored; empty files go to the trash.</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -35,7 +35,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Provide the Path below which Filecalibur will remove all empty directories:</string>
+      <string>Provide the path below which Filecalibur will remove all empty directories:</string>
      </property>
     </widget>
    </item>
@@ -47,7 +47,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
      <item>
       <widget class="QPushButton" name="pushButtonDir">
        <property name="text">
-        <string>Select Dir</string>
+        <string>Select Directory</string>
        </property>
       </widget>
      </item>
@@ -56,10 +56,14 @@ WARNING: This tool changes the content of the disk and there is no undo for this
    <item>
     <widget class="QCheckBox" name="checkBoxSimulate">
      <property name="text">
-      <string>Simulation (No Directories are removed)</string>
+      <string>Simulation (nothing is removed, see the log file)</string>
      </property>
-     <property name="checked">
-      <bool>true</bool>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="checkBoxEmptyFiles">
+     <property name="text">
+      <string>Also remove directories with only empty files, the files go to the trash</string>
      </property>
     </widget>
    </item>
@@ -79,7 +83,7 @@ WARNING: This tool changes the content of the disk and there is no undo for this
    <item>
     <widget class="QLabel" name="label_6">
      <property name="text">
-      <string>Optional: Save the Result of each Operation in a Log File:</string>
+      <string>Optional: Save the result of each operation in a log file:</string>
      </property>
     </widget>
    </item>

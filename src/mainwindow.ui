@@ -56,7 +56,7 @@
    </widget>
    <widget class="QMenu" name="menuHashDeep">
     <property name="title">
-     <string>hashDeep</string>
+     <string>Create Hashes</string>
     </property>
     <addaction name="actionCalculate_Hashes"/>
    </widget>
@@ -97,6 +97,7 @@
     <addaction name="actionRemove_Path"/>
     <addaction name="actionExtract_Path"/>
     <addaction name="separator"/>
+    <addaction name="actionFind_Files"/>
     <addaction name="actionRemove_Files"/>
     <addaction name="actionAdd_Files"/>
     <addaction name="separator"/>
@@ -115,7 +116,9 @@
      <string>Duplicates</string>
     </property>
     <addaction name="actionFind_Duplicates"/>
+    <addaction name="actionDuplicates_by_Number"/>
     <addaction name="actionFind_Duplicate_Directories"/>
+    <addaction name="actionFile_Manager"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuHashDeep"/>
@@ -227,7 +230,7 @@
   </action>
   <action name="actionHashdeep">
    <property name="text">
-    <string>Hashdeep</string>
+    <string>hashDeep</string>
    </property>
   </action>
   <action name="actionRhash">
@@ -263,6 +266,21 @@
   <action name="actionFind_Long_Names">
    <property name="text">
     <string>Find Long Names</string>
+   </property>
+  </action>
+  <action name="actionFind_Files">
+   <property name="text">
+    <string>Find Files</string>
+   </property>
+  </action>
+  <action name="actionDuplicates_by_Number">
+   <property name="text">
+    <string>Duplicates by Number</string>
+   </property>
+  </action>
+  <action name="actionFile_Manager">
+   <property name="text">
+    <string>File Manager</string>
    </property>
   </action>
  </widget>

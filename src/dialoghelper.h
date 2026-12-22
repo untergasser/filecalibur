@@ -35,4 +35,8 @@ void setChosen(QLineEdit *field, QString chosen);
 // Files that are no lists are ignored here.
 void showHashes(QComboBox *box, QStringList fileNames);
 
+// For two lists that are written at once. The files do not have to exist yet.
+// Case is ignored, because it does not matter on Windows.
+bool isSameTarget(QString first, QString second);
+
 #endif // DIALOGHELPER_H

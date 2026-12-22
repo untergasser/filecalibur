@@ -6,11 +6,11 @@
 !define WINMERGE "WinMerge-2.16.60.2-x64-Setup.exe"
 
 !include "MUI2.nsh"
-!include "logiclib.nsh"
+!include "LogicLib.nsh"
 !include "WinVer.nsh"
 
 Name "${NAME} ${VERSION}"
-OutFile "Filecalibur.exe"
+OutFile "Filecalibur-${VERSION}-Setup.exe"
 InstallDir "$PROGRAMFILES64\Filecalibur"
 InstallDirRegKey HKLM "Software\Filecalibur" "Install_Dir"
 RequestExecutionLevel admin
@@ -28,7 +28,7 @@ RequestExecutionLevel admin
 
 Function .onInit
 	${IfNot} ${AtLeastWin10}
-		MessageBox MB_OK "At least Windows 10 is required."
+		MessageBox MB_OK "Filecalibur needs Windows 10 (version 1809) or newer."
 		Quit
 	${EndIf}
 FunctionEnd
@@ -114,8 +114,8 @@ SectionEnd
 
 ; Not shown in the list, asks at the end
 Section "-WinMerge"
-	MessageBox MB_YESNO "Install WinMerge?" /SD IDYES IDNO endInstWinMerge
-    ExecWait "$INSTDIR\winmerge\${WINMERGE}"
+	MessageBox MB_YESNO "Install WinMerge? Filecalibur uses it to compare two collections." /SD IDYES IDNO endInstWinMerge
+    ExecWait '"$INSTDIR\winmerge\${WINMERGE}"'
     Goto endInstWinMerge
     endInstWinMerge:
 SectionEnd
@@ -206,8 +206,10 @@ Section "Uninstall"
     RMDir "$INSTDIR"
 	RMDir "$SMPROGRAMS\Filecalibur"
 	
-	MessageBox MB_YESNO "Uninstall WinMerge?" /SD IDYES IDNO endUnInstWinMerge
-    ExecWait "$INSTDIR\..\WinMerge\unins000.exe"
-    Goto endUnInstWinMerge
-    endUnInstWinMerge:
+	; Only if WinMerge is installed next to Filecalibur
+	${If} ${FileExists} "$INSTDIR\..\WinMerge\unins000.exe"
+		MessageBox MB_YESNO "Uninstall WinMerge?" /SD IDYES IDNO endUnInstWinMerge
+		ExecWait '"$INSTDIR\..\WinMerge\unins000.exe"'
+		endUnInstWinMerge:
+	${EndIf}
 SectionEnd
