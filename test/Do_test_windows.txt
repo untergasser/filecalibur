@@ -1,0 +1,196 @@
+Windows-Test für Filecalibur 1.0.0
+==================================
+
+Hier steht nur, was sich allein unter Windows zeigt: robocopy, Links, der
+Papierkorb, USB-Sticks und Dateinamen. Vorher das Setup testen (Abschnitt
+"Windows" in Howto_Release.md) und die Schritte in Do_test.txt machen. Die
+Texte in Anführungszeichen stehen so im deutschen Programm.
+
+- Nur mit den Dateien in C:\fc_test und auf einem USB-Stick arbeiten, nie mit
+  echten Dateien.
+- E: ist der USB-Stick, er braucht 3 GB freien Platz. Hat er einen anderen
+  Buchstaben, überall diesen nehmen.
+- Die Befehle gehören in die Eingabeaufforderung (Windows-Taste, "cmd",
+  Enter), nicht in die PowerShell.
+- C:\fc_test\aussen\original.txt muss nach jedem Schritt noch da sein. Fehlt
+  die Datei, ging das Löschen durch einen Link hindurch: sofort aufhören.
+- Weicht etwas anderes ab, die Meldung als Screenshot aufheben.
+
+[ ] 0  Falls noch eine ältere Version installiert ist: das neue Setup darüber
+       installieren. "Hilfe > Über Filecalibur" zeigt 1.0.0, und unter
+       "Datei > Einstellungen" stimmen die Pfade.
+
+
+Vorbereiten
+-----------
+   mkdir C:\fc_test
+   cd /d C:\fc_test
+   mkdir quelle\sub ziel aussen listen leer\a\b lnk gross
+   mkdir kopie\1 kopie\2 kopiert
+   echo eins>quelle\eins.txt
+   echo zwei>quelle\sub\zwei.txt
+   echo Umlaut>"quelle\Übung äöü ß.txt"
+   echo original>aussen\original.txt
+   xcopy /e /i /q quelle weg
+   echo a>kopie\1\Foto.JPG
+   echo bb>kopie\2\foto.jpg
+   echo c>"kopie\2\Übung ß.txt"
+   attrib +r kopie\2\foto.jpg
+
+Eine Verknüpfung und eine Datei mit 1 GB:
+
+   powershell -c "$s=(New-Object -ComObject WScript.Shell).CreateShortcut('C:\fc_test\lnk\v.lnk'); $s.TargetPath='C:\fc_test\aussen\original.txt'; $s.Save()"
+   powershell -c "$r=New-Object byte[] 1MB; (New-Object Random).NextBytes($r); $f=[IO.File]::Create('C:\fc_test\gross\gross.bin'); 1..1000|ForEach-Object{$f.Write($r,0,$r.Length)}; $f.Close()"
+
+
+A) Ordner synchronisieren
+-------------------------
+QUELL-Ordner ist C:\fc_test\quelle und ZIEL-Ordner C:\fc_test\ziel, wenn nichts
+anderes dasteht.
+
+[ ] A1 Ohne Löschen synchronisieren.
+       Die Frage zeigt "Neu: 3 Dateien". Danach heißt das Fenster
+       "Synchronisation beendet", und alle drei Dateien liegen in ziel, auch
+       die mit den Umlauten.
+
+[ ] A2 Noch einmal dasselbe.
+       Die Frage zeigt "Neu: 0 Dateien" und "Überschrieben: 0 Dateien". Nein.
+
+[ ] A3 Mit Löschen, im Ziel ist etwas neuer:
+          echo im Ziel geaendert>ziel\eins.txt
+          echo nur im Ziel>ziel\weg.txt
+       Haken bei "Dateien im ZIEL-Ordner löschen, ..." setzen. Die Frage nennt
+       eins.txt als neuer im ZIEL und weg.txt als gelöscht.
+       Nein: Beide Dateien sind unverändert.
+       Noch einmal mit Ja: weg.txt ist fort, in eins.txt steht wieder "eins".
+
+[ ] A4 Link in der Quelle, ohne Löschen:
+          mklink /J quelle\link C:\fc_test\aussen
+       Die Frage nennt 1 Link, der nicht enthalten ist. Nach Ja gibt es in
+       ziel keinen Ordner link.
+          rmdir quelle\link
+
+[ ] A5 Link im Ziel, mit Löschen:
+          mklink /J ziel\link C:\fc_test\aussen
+       Es kommt keine Frage, sondern die Meldung "Nichts wurde gestartet. Der
+       ZIEL-Ordner enthält Links ...".
+          rmdir ziel\link
+
+[ ] A6 Link in der Quelle, im Ziel ein Ordner mit demselben Namen, mit Löschen:
+          mklink /J quelle\gleich C:\fc_test\aussen
+          mkdir ziel\gleich
+          echo x>ziel\gleich\x.txt
+       Die Frage zeigt gleich/ unter "Im ZIEL gelöscht". Nach Ja nachsehen und
+       ankreuzen, beides ist in Ordnung:
+       ziel\gleich\x.txt ist   [ ] noch da   [ ] fort
+       Eine Datei ziel\gleich\original.txt darf es nicht geben.
+          rmdir quelle\gleich
+
+[ ] A7 Ganzer USB-Stick als Quelle: ein paar Dateien auf den Stick legen.
+       QUELL-Ordner E:\, ZIEL-Ordner C:\fc_test\stick, ohne Löschen. Den Ordner
+       stick gibt es noch nicht.
+       Danach ist er im Explorer zu sehen, mit allen Dateien. Kommt eine
+       Meldung zu "System Volume Information", bitte aufheben.
+
+[ ] A8 Abbrechen: QUELL-Ordner C:\fc_test\gross, ZIEL-Ordner E:\fc_ziel.
+       Während die große Datei kopiert wird, auf "Abbrechen" klicken.
+       Die Meldung sagt, dass der ZIEL-Ordner eventuell unvollständig ist.
+       Noch einmal synchronisieren und vergleichen, es gibt keine Unterschiede:
+          fc /b gross\gross.bin E:\fc_ziel\gross.bin
+
+
+B) Hashes berechnen
+-------------------
+[ ] B1 Link im Ordner:
+          mklink /J quelle\link C:\fc_test\aussen
+       Für C:\fc_test\quelle zwei Listen erstellen: mit dem Programm hashDeep
+       nach listen\hashdeep.txt und mit RHash nach listen\rhash.txt.
+       Beide haben genau 3 Dateien und keine aus dem Ordner link. Der Name mit
+       den Umlauten stimmt. "Kompletter Hashvergleich" der beiden Listen zeigt
+       "Nur in A: 0 Dateien" und "Nur in B: 0 Dateien".
+          rmdir quelle\link
+
+
+C) Dateien laut Liste löschen
+-----------------------------
+"Dateien in den Papierkorb verschieben" bleibt immer ausgewählt. Die Listen
+kommen nach C:\fc_test\listen.
+
+[ ] C1 Papierkorb: Hashes von C:\fc_test\weg berechnen. Danach eine Datei
+       ändern und eine sperren, das neue Fenster dabei offen lassen:
+          echo mehr>>weg\eins.txt
+          start powershell -c "$f=[IO.File]::Open('C:\fc_test\weg\sub\zwei.txt','Open','Read','None'); Read-Host 'Enter gibt die Datei frei'"
+       Mit dieser Liste im Ordner C:\fc_test\weg löschen.
+       Die Frage nennt 3 Dateien, und "Nein" ist voreingestellt. Nach Ja ist
+       1 Datei im Papierkorb, 2 wurden nicht gelöscht, mit Begründung.
+       Die Datei mit den Umlauten lässt sich im Papierkorb wiederherstellen.
+
+[ ] C2 USB-Stick, er hat keinen Papierkorb:
+          xcopy /e /i /q quelle E:\fc_weg
+       Hashes von E:\fc_weg berechnen und damit im Ordner E:\fc_weg löschen.
+       Alle 3 Dateien bleiben auf dem Stick, und die Meldung sagt, dass sie
+       nicht in den Papierkorb verschoben werden konnten.
+       Sind sie fort, ist das ein Fehler, der vor dem Release weg muss.
+       Gibt es ein Netzlaufwerk, dort genauso testen.
+
+[ ] C3 Datei hinter einem Link: Hashes von C:\fc_test\aussen berechnen. Mit
+       "Pfad ändern" am Anfang C:\fc_test\aussen entfernen und
+       C:\fc_test\ziel\link hinzufügen.
+          mklink /J ziel\link C:\fc_test\aussen
+       Mit der neuen Liste im Ordner C:\fc_test\ziel löschen.
+       Die Meldung sagt, dass die Datei außerhalb des erlaubten Ordners oder
+       hinter einem Link liegt.
+          rmdir ziel\link
+
+[ ] C4 Verknüpfung: Hashes von C:\fc_test\lnk berechnen und damit im Ordner
+       C:\fc_test\lnk löschen.
+       v.lnk bleibt liegen, und die Meldung sagt, dass Filecalibur
+       Verknüpfungen (.lnk) nicht löschen kann.
+       Mit derselben Liste nach C:\fc_test\kopiert kopieren: Es kommt nichts
+       an, und die Meldung sagt, dass es Verknüpfungen nicht kopieren kann.
+
+
+D) Leere Ordner löschen
+-----------------------
+[ ] D1 Mit einem Link im Ordner:
+          mklink /J leer\link C:\fc_test\aussen
+       Für C:\fc_test\leer zuerst die Simulation mit einer Log-Datei, dann ohne
+       Simulation.
+       Danach ist leer\a fort, und leer\link ist noch da.
+          rmdir leer\link
+
+
+E) Dateien laut Liste kopieren
+------------------------------
+[ ] E1 Namen: Hashes von C:\fc_test\kopie berechnen und die Dateien nach
+       C:\fc_test\kopiert kopieren.
+       Dort liegen 3 Dateien. Foto.JPG und foto.jpg gelten unter Windows als
+       derselbe Name, darum hat eine von beiden die Nummer (2). Datum und
+       Schreibschutz (R) sind wie bei den Originalen:
+          dir /s /t:w kopie kopiert
+          attrib /s kopie\*
+          attrib kopiert\*
+
+[ ] E2 Abbrechen:
+          mkdir E:\fc_kopie
+       Hashes von C:\fc_test\gross berechnen und die Datei nach E:\fc_kopie
+       kopieren. Dabei auf "Abbrechen" klicken.
+       Auf dem Stick bleibt keine halbe Datei, der Ordner ist leer:
+          dir /a E:\fc_kopie
+       Noch einmal kopieren und vergleichen, es gibt keine Unterschiede:
+          fc /b gross\gross.bin E:\fc_kopie\gross.bin
+
+
+Aufräumen
+---------
+   cd /d C:\
+   rmdir /s /q C:\fc_test
+   rmdir /s /q E:\fc_ziel E:\fc_weg E:\fc_kopie
+
+
+Bitte notieren
+--------------
+A6  Ist x.txt noch da?
+A7  Kam eine Meldung, und welche?
+C2  Sind die Dateien noch auf dem Stick?
+Dazu alles, was anders war als beschrieben.

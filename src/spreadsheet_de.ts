@@ -458,7 +458,7 @@
     <name>DialogCopyFiles</name>
     <message>
         <location filename="dialogcopyfiles.ui" line="14"/>
-        <location filename="dialogcopyfiles.cpp" line="236"/>
+        <location filename="dialogcopyfiles.cpp" line="243"/>
         <source>Copy Files from List</source>
         <translation>Dateien laut Liste kopieren</translation>
     </message>
@@ -528,7 +528,7 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
     </message>
     <message>
         <location filename="dialogcopyfiles.cpp" line="156"/>
-        <location filename="dialogcopyfiles.cpp" line="341"/>
+        <location filename="dialogcopyfiles.cpp" line="348"/>
         <source>Copy Files: </source>
         <translation>Dateien kopieren: </translation>
     </message>
@@ -544,12 +544,12 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
     </message>
     <message>
         <location filename="dialogcopyfiles.cpp" line="168"/>
-        <location filename="dialogcopyfiles.cpp" line="258"/>
+        <location filename="dialogcopyfiles.cpp" line="265"/>
         <source>Stop</source>
         <translation>Abbrechen</translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="202"/>
+        <location filename="dialogcopyfiles.cpp" line="206"/>
         <source>%Ln files of the list are in the selected directory themselves and stay as they are. If you delete the files of the list later, they are deleted as well.</source>
         <translation>
             <numerusform>%Ln Datei der Liste liegt selbst im gewählten Ordner und bleibt, wie sie ist. Löschst du später die Dateien der Liste, wird auch sie gelöscht.</numerusform>
@@ -557,12 +557,12 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="212"/>
+        <location filename="dialogcopyfiles.cpp" line="216"/>
         <source>Copy Files: Nothing was copied. The files need %1, but only %2 are free on the drive.</source>
         <translation>Dateien kopieren: Nichts wurde kopiert. Die Dateien brauchen %1, auf dem Laufwerk sind aber nur %2 frei.</translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="217"/>
+        <location filename="dialogcopyfiles.cpp" line="221"/>
         <source>%Ln files (%1) will be copied to this directory:</source>
         <translation>
             <numerusform>%Ln Datei (%1) wird in diesen Ordner kopiert:</numerusform>
@@ -570,7 +570,7 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="220"/>
+        <location filename="dialogcopyfiles.cpp" line="224"/>
         <source>%Ln files are there already.</source>
         <translation>
             <numerusform>Dort liegt schon %Ln Datei.</numerusform>
@@ -578,12 +578,12 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="222"/>
+        <location filename="dialogcopyfiles.cpp" line="226"/>
         <source>Free space on the drive: %1</source>
         <translation>Freier Platz auf dem Laufwerk: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="225"/>
+        <location filename="dialogcopyfiles.cpp" line="229"/>
         <source>%Ln new files have a name that is taken. They get a number, or are left out if the content is the same as well.</source>
         <translation>
             <numerusform>%Ln neue Datei hat einen Namen, der schon vergeben ist. Sie bekommt eine Nummer oder wird weggelassen, wenn auch der Inhalt gleich ist.</numerusform>
@@ -591,31 +591,39 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="232"/>
+        <location filename="dialogcopyfiles.cpp" line="236"/>
         <source>%Ln files of the list cannot be copied because they are missing or have changed.</source>
         <translation>
             <numerusform>%Ln Datei der Liste lässt sich nicht kopieren, weil sie fehlt oder geändert wurde.</numerusform>
             <numerusform>%Ln Dateien der Liste lassen sich nicht kopieren, weil sie fehlen oder geändert wurden.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="dialogcopyfiles.cpp" line="240"/>
+        <source>%Ln shortcuts (.lnk) of the list cannot be copied.</source>
+        <translation>
+            <numerusform>%Ln Verknüpfung (.lnk) der Liste lässt sich nicht kopieren.</numerusform>
+            <numerusform>%Ln Verknüpfungen (.lnk) der Liste lassen sich nicht kopieren.</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="235"/>
+        <location filename="dialogcopyfiles.cpp" line="242"/>
         <source>Continue?</source>
         <translation>Fortfahren?</translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="247"/>
+        <location filename="dialogcopyfiles.cpp" line="254"/>
         <source>Copy Files: Nothing was copied, error opening log file: </source>
         <translation>Dateien kopieren: Nichts wurde kopiert, Fehler beim Öffnen der Log-Datei: </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="258"/>
+        <location filename="dialogcopyfiles.cpp" line="265"/>
         <source>Copying the files...</source>
         <translation>Die Dateien werden kopiert...</translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="273"/>
-        <location filename="dialogcopyfiles.cpp" line="287"/>
+        <location filename="dialogcopyfiles.cpp" line="280"/>
+        <location filename="dialogcopyfiles.cpp" line="294"/>
         <source>Copy Files: Stopped, %n files of the list were not copied.</source>
         <translation>
             <numerusform>Dateien kopieren: Abgebrochen, %n Datei der Liste wurde nicht kopiert.</numerusform>
@@ -623,27 +631,27 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="285"/>
+        <location filename="dialogcopyfiles.cpp" line="292"/>
         <source>Not Copied - </source>
         <translation>Nicht kopiert - </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="295"/>
+        <location filename="dialogcopyfiles.cpp" line="302"/>
         <source>Copied - </source>
         <translation>Kopiert - </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="298"/>
+        <location filename="dialogcopyfiles.cpp" line="305"/>
         <source>Already There - </source>
         <translation>Schon da - </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="301"/>
+        <location filename="dialogcopyfiles.cpp" line="308"/>
         <source>Same File - </source>
         <translation>Dieselbe Datei - </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="309"/>
+        <location filename="dialogcopyfiles.cpp" line="316"/>
         <source>Copy Files: Because of this, %n more files of the list were not copied.</source>
         <translation>
             <numerusform>Dateien kopieren: Deshalb wurde %n weitere Datei der Liste nicht kopiert.</numerusform>
@@ -651,12 +659,12 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message>
-        <location filename="dialogcopyfiles.cpp" line="316"/>
+        <location filename="dialogcopyfiles.cpp" line="323"/>
         <source>Copy Files: Stopped, error writing log file: </source>
         <translation>Dateien kopieren: Abgebrochen, Fehler beim Schreiben der Log-Datei: </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="328"/>
+        <location filename="dialogcopyfiles.cpp" line="335"/>
         <source>%Ln files were copied.</source>
         <translation>
             <numerusform>%Ln Datei wurde kopiert.</numerusform>
@@ -664,7 +672,7 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="330"/>
+        <location filename="dialogcopyfiles.cpp" line="337"/>
         <source>%Ln of them got a number because the name was taken.</source>
         <translation>
             <numerusform>%Ln davon bekam eine Nummer, weil der Name vergeben war.</numerusform>
@@ -672,7 +680,7 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="333"/>
+        <location filename="dialogcopyfiles.cpp" line="340"/>
         <source>%Ln files were there already with the same name and content.</source>
         <translation>
             <numerusform>%Ln Datei war mit gleichem Namen und Inhalt schon da.</numerusform>
@@ -680,7 +688,7 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Vorhandene Dateie
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="339"/>
+        <location filename="dialogcopyfiles.cpp" line="346"/>
         <source>%Ln files were not copied.</source>
         <translation>
             <numerusform>%Ln Datei wurde nicht kopiert.</numerusform>
@@ -994,12 +1002,17 @@ ACHTUNG: Dieses Werkzeug ändert die Daten auf der Festplatte. Endgültig gelös
         <translation>Dateien löschen: Die Datei wurde gelöscht, liegt aber nicht im Papierkorb: </translation>
     </message>
     <message>
-        <location filename="dialogdeletefiles.cpp" line="355"/>
+        <location filename="dialogdeletefiles.cpp" line="351"/>
+        <source>Delete Files: Not deleted, Filecalibur cannot delete shortcuts (.lnk): </source>
+        <translation>Dateien löschen: Nicht gelöscht, Verknüpfungen (.lnk) kann Filecalibur nicht löschen: </translation>
+    </message>
+    <message>
+        <location filename="dialogdeletefiles.cpp" line="359"/>
         <source>Delete Files: Not deleted, there is no regular file at this path anymore: </source>
         <translation>Dateien löschen: Nicht gelöscht, unter diesem Pfad liegt keine normale Datei mehr: </translation>
     </message>
     <message>
-        <location filename="dialogdeletefiles.cpp" line="358"/>
+        <location filename="dialogdeletefiles.cpp" line="362"/>
         <source>Delete Files: Not deleted, the file size differs from the list: </source>
         <translation>Dateien löschen: Nicht gelöscht, die Dateigröße weicht von der Liste ab: </translation>
     </message>
@@ -3200,40 +3213,45 @@ Abhängig von Größe und Anzahl der Dateien kann das mehrere Stunden dauern.</t
     <name>FileCopier</name>
     <message>
         <location filename="filecopier.cpp" line="194"/>
+        <source>Copy Files: Not copied, Filecalibur cannot copy shortcuts (.lnk): </source>
+        <translation>Dateien kopieren: Nicht kopiert, Verknüpfungen (.lnk) kann Filecalibur nicht kopieren: </translation>
+    </message>
+    <message>
+        <location filename="filecopier.cpp" line="197"/>
         <source>Copy Files: Not copied, the file does not exist: </source>
         <translation>Dateien kopieren: Nicht kopiert, die Datei existiert nicht: </translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="197"/>
+        <location filename="filecopier.cpp" line="200"/>
         <source>Copy Files: Not copied, this is no regular file: </source>
         <translation>Dateien kopieren: Nicht kopiert, das ist keine normale Datei: </translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="200"/>
-        <location filename="filecopier.cpp" line="303"/>
+        <location filename="filecopier.cpp" line="203"/>
+        <location filename="filecopier.cpp" line="306"/>
         <source>Copy Files: Not copied, the file size differs from the list: </source>
         <translation>Dateien kopieren: Nicht kopiert, die Dateigröße weicht von der Liste ab: </translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="275"/>
-        <location filename="filecopier.cpp" line="297"/>
+        <location filename="filecopier.cpp" line="278"/>
+        <location filename="filecopier.cpp" line="300"/>
         <source>Copy Files: Not copied, error reading file: %1 (%2)</source>
         <translation>Dateien kopieren: Nicht kopiert, Fehler beim Lesen der Datei: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="280"/>
-        <location filename="filecopier.cpp" line="287"/>
-        <location filename="filecopier.cpp" line="300"/>
+        <location filename="filecopier.cpp" line="283"/>
+        <location filename="filecopier.cpp" line="290"/>
+        <location filename="filecopier.cpp" line="303"/>
         <source>Copy Files: Stopped, error writing to the directory: %1 (%2)</source>
         <translation>Dateien kopieren: Abgebrochen, Fehler beim Schreiben in den Ordner: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="310"/>
+        <location filename="filecopier.cpp" line="313"/>
         <source>Copy Files: Not copied, the file could not get its name: %1 (%2)</source>
         <translation>Dateien kopieren: Nicht kopiert, die Datei konnte ihren Namen nicht bekommen: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="filecopier.cpp" line="315"/>
+        <location filename="filecopier.cpp" line="318"/>
         <source>Copy Files: Stopped, the new file is not complete: </source>
         <translation>Dateien kopieren: Abgebrochen, die neue Datei ist nicht vollständig: </translation>
     </message>

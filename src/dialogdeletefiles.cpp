@@ -346,6 +346,10 @@ QString DialogDeleteFiles::whyNotDelete(const ListedFile &listed, QString folder
     }
 
     QFileInfo info(listed.path);
+    // Only on Windows. Qt shows the size of the file behind a shortcut, so it never fits to the list.
+    if (info.isShortcut() == true) {
+        return tr("Delete Files: Not deleted, Filecalibur cannot delete shortcuts (.lnk): ") + listed.path;
+    }
     if ((info.exists() == false) and (info.isSymLink() == false)) {
         // Deleting will report it
         return "";

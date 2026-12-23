@@ -69,7 +69,7 @@
 <context>
     <name>DialogCopyFiles</name>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="202"/>
+        <location filename="dialogcopyfiles.cpp" line="206"/>
         <source>%Ln files of the list are in the selected directory themselves and stay as they are. If you delete the files of the list later, they are deleted as well.</source>
         <translation>
             <numerusform>%Ln file of the list is in the selected directory itself and stays as it is. If you delete the files of the list later, it is deleted as well.</numerusform>
@@ -77,7 +77,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="217"/>
+        <location filename="dialogcopyfiles.cpp" line="221"/>
         <source>%Ln files (%1) will be copied to this directory:</source>
         <translation>
             <numerusform>%Ln file (%1) will be copied to this directory:</numerusform>
@@ -85,7 +85,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="220"/>
+        <location filename="dialogcopyfiles.cpp" line="224"/>
         <source>%Ln files are there already.</source>
         <translation>
             <numerusform>%Ln file is there already.</numerusform>
@@ -93,7 +93,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="225"/>
+        <location filename="dialogcopyfiles.cpp" line="229"/>
         <source>%Ln new files have a name that is taken. They get a number, or are left out if the content is the same as well.</source>
         <translation>
             <numerusform>%Ln new file has a name that is taken. It gets a number, or is left out if the content is the same as well.</numerusform>
@@ -101,7 +101,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="232"/>
+        <location filename="dialogcopyfiles.cpp" line="236"/>
         <source>%Ln files of the list cannot be copied because they are missing or have changed.</source>
         <translation>
             <numerusform>%Ln file of the list cannot be copied because it is missing or has changed.</numerusform>
@@ -109,8 +109,16 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="273"/>
-        <location filename="dialogcopyfiles.cpp" line="287"/>
+        <location filename="dialogcopyfiles.cpp" line="240"/>
+        <source>%Ln shortcuts (.lnk) of the list cannot be copied.</source>
+        <translation>
+            <numerusform>%Ln shortcut (.lnk) of the list cannot be copied.</numerusform>
+            <numerusform>%Ln shortcuts (.lnk) of the list cannot be copied.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="dialogcopyfiles.cpp" line="280"/>
+        <location filename="dialogcopyfiles.cpp" line="294"/>
         <source>Copy Files: Stopped, %n files of the list were not copied.</source>
         <translation>
             <numerusform>Copy Files: Stopped, %n file of the list was not copied.</numerusform>
@@ -118,7 +126,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="309"/>
+        <location filename="dialogcopyfiles.cpp" line="316"/>
         <source>Copy Files: Because of this, %n more files of the list were not copied.</source>
         <translation>
             <numerusform>Copy Files: Because of this, %n more file of the list was not copied.</numerusform>
@@ -126,7 +134,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="328"/>
+        <location filename="dialogcopyfiles.cpp" line="335"/>
         <source>%Ln files were copied.</source>
         <translation>
             <numerusform>%Ln file was copied.</numerusform>
@@ -134,7 +142,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="330"/>
+        <location filename="dialogcopyfiles.cpp" line="337"/>
         <source>%Ln of them got a number because the name was taken.</source>
         <translation>
             <numerusform>%Ln of them got a number because the name was taken.</numerusform>
@@ -142,7 +150,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="333"/>
+        <location filename="dialogcopyfiles.cpp" line="340"/>
         <source>%Ln files were there already with the same name and content.</source>
         <translation>
             <numerusform>%Ln file was there already with the same name and content.</numerusform>
@@ -150,7 +158,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="dialogcopyfiles.cpp" line="339"/>
+        <location filename="dialogcopyfiles.cpp" line="346"/>
         <source>%Ln files were not copied.</source>
         <translation>
             <numerusform>%Ln file was not copied.</numerusform>

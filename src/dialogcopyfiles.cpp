@@ -172,6 +172,10 @@ bool DialogCopyFiles::look(const QList<ListedFile> &files, QString folder, Previ
         if (progress.isStopped() == true) {
             return false;
         }
+        if (QFileInfo(listed.path).isShortcut() == true) {
+            preview.shortcuts++;
+            continue;
+        }
         if (FileCopier::whyNotCopy(listed.path, listed.size).isEmpty() == false) {
             preview.notPossible++;
             continue;
@@ -231,6 +235,9 @@ bool DialogCopyFiles::isConfirmed(const Preview &preview, QString folder)
     if (preview.notPossible > 0) {
         text.append("\n" + tr("%Ln files of the list cannot be copied because they are missing or have changed.",
                               nullptr, preview.notPossible));
+    }
+    if (preview.shortcuts > 0) {
+        text.append("\n" + tr("%Ln shortcuts (.lnk) of the list cannot be copied.", nullptr, preview.shortcuts));
     }
     text.append("\n\n" + tr("Continue?"));
     QMessageBox::StandardButton answer = QMessageBox::question(this->parentWidget(), tr("Copy Files from List"), text,

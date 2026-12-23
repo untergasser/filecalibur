@@ -189,6 +189,10 @@ FileCopier::Result FileCopier::fail(Result result, QString text)
 QString FileCopier::whyNotCopy(QString path, qint64 size)
 {
     QFileInfo info(path);
+    // Only on Windows. Qt shows the size of the file behind a shortcut, so it never fits to the list.
+    if (info.isShortcut() == true) {
+        return tr("Copy Files: Not copied, Filecalibur cannot copy shortcuts (.lnk): ") + path;
+    }
     if ((info.exists() == false) and (info.isSymLink() == false)) {
         return tr("Copy Files: Not copied, the file does not exist: ") + path;
     }

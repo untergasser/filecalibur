@@ -67,6 +67,7 @@ private:
         // They are in the directory themselves and are not copied
         int sameFiles = 0;
         int notPossible = 0;
+        int shortcuts = 0;
         int inDirectory = 0;
     };
 
