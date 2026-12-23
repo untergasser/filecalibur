@@ -31,6 +31,13 @@
 // Shows the chosen file or folder, after a canceled choice the field stays as it is
 void setChosen(QLineEdit *field, QString chosen);
 
+// For the name of a file that will be written. If the file exists, the user has to agree. This is not
+// asked again if the name was chosen with setChosen(), because the dialog for new files has asked.
+bool mayOverwrite(QLineEdit *field, QWidget *parent);
+
+// Asks before unsaved decisions are lost, because the window closes or searches again
+bool mayDiscardDecisions(QWidget *parent);
+
 // Offers only the hashes that all these lists have, the choice stays if it is still possible.
 // Files that are no lists are ignored here.
 void showHashes(QComboBox *box, QStringList fileNames);

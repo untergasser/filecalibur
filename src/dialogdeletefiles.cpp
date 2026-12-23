@@ -29,7 +29,10 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QLocale>
+#include <QMessageBox>
 #include <QProgressDialog>
+#include <QSet>
 
 static QString withSlash(QString path)
 {
@@ -49,15 +52,21 @@ static QString comparable(QString path)
     return path;
 }
 
+// Compares only the text of the paths
+static bool isPathInFolder(QString fileName, QString folder)
+{
+    return QDir::cleanPath(fileName).startsWith(withSlash(QDir::cleanPath(folder)));
+}
+
 // For the folder "foo" this is false for "foobar", for "foo/.." and for everything behind a link in "foo".
 // A file behind a link can be somewhere else, or be the only copy of a file that is listed without the link.
 static bool isInFolder(QString fileName, QString folder)
 {
-    QString cleanFolder = withSlash(QDir::cleanPath(folder));
-    QString cleanFile = QDir::cleanPath(fileName);
-    if (cleanFile.startsWith(cleanFolder) == false) {
+    if (isPathInFolder(fileName, folder) == false) {
         return false;
     }
+    QString cleanFolder = withSlash(QDir::cleanPath(folder));
+    QString cleanFile = QDir::cleanPath(fileName);
 
     QString realPlace = QFileInfo(fileName).dir().canonicalPath();
     if (realPlace.isEmpty() == true) {
@@ -138,10 +147,21 @@ void DialogDeleteFiles::on_buttonBox_accepted()
     CollectionReader input;
     input.open(listName);
     QList<ListedFile> files;
+    QSet<QByteArray> known;
+    bool isKeepList = false;
     while (input.readLine() == true) {
         if (input.isComment() == true) {
+            if (input.line() == keepListLine()) {
+                isKeepList = true;
+            }
             continue;
         }
+        // The same file listed twice counts and is deleted only once
+        QByteArray entry = QByteArray::number(input.fileSize()) + "," + comparablePath(input.path());
+        if (known.contains(entry) == true) {
+            continue;
+        }
+        known.insert(entry);
         ListedFile listed;
         listed.path = collectionText(input.path());
         listed.size = input.fileSize();
@@ -156,12 +176,19 @@ void DialogDeleteFiles::on_buttonBox_accepted()
         return;
     }
 
+    if ((saveLog == true) and (isSameFile(logName, listName) == true)) {
+        error->report(tr("Delete Files: The log file and the list are the same file."));
+        return;
+    }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
+    if (isConfirmed(files, listName, folder, isKeepList) == false) {
+        return;
+    }
+
     QFile log(logName);
     if (saveLog == true) {
-        if (isSameFile(logName, listName) == true) {
-            error->report(tr("Delete Files: The log file and the list are the same file."));
-            return;
-        }
         if (log.open(QIODevice::WriteOnly | QIODevice::Text) == false) {
             error->report(tr("Delete Files: Nothing was deleted, error opening log file: ") + logName);
             return;
@@ -177,6 +204,10 @@ void DialogDeleteFiles::on_buttonBox_accepted()
     QElapsedTimer sinceUpdate;
     sinceUpdate.start();
 
+    int inTrash = 0;
+    int deleted = 0;
+    int staying = 0;
+    QStringList problems;
     for (int i = 0; i < files.size(); ++i) {
         if (sinceUpdate.elapsed() > 100) {
             progress.setValue(i);
@@ -184,11 +215,12 @@ void DialogDeleteFiles::on_buttonBox_accepted()
         }
         if (progress.wasCanceled() == true) {
             int notDeleted = static_cast<int>(files.size() - i);
-            error->newErr(tr("Delete Files: Stopped, %n files of the list were not deleted.", nullptr, notDeleted));
+            problems << tr("Delete Files: Stopped, %n files of the list were not deleted.", nullptr, notDeleted);
             break;
         }
 
         const ListedFile &listed = files.at(i);
+        bool wasThere = QFileInfo::exists(listed.path);
         QString problem = whyNotDelete(listed, folder);
         QString logLine = tr("Deleted - ");
         if (ui->radioTrash->isChecked() == true) {
@@ -206,25 +238,87 @@ void DialogDeleteFiles::on_buttonBox_accepted()
             }
         }
         if (problem.isEmpty() == false) {
-            error->newErr(problem);
+            problems << problem;
             // Windows deletes files that are too large for the trash
-            if ((isAllowed == true) and (QFileInfo::exists(listed.path) == false)) {
+            if ((isAllowed == true) and (wasThere == true) and (QFileInfo::exists(listed.path) == false)) {
                 logLine = tr("Deleted - ");
+                deleted++;
             } else {
                 logLine = tr("Not Deleted - ");
+                staying++;
             }
+        } else if (ui->radioTrash->isChecked() == true) {
+            inTrash++;
+        } else {
+            deleted++;
         }
         if (saveLog == true) {
             logLine.append(listed.path + "\n");
             log.write(logLine.toUtf8());
             if (log.flush() == false) {
-                error->newErr(tr("Delete Files: Stopped, error writing log file: ") + logName);
+                problems << tr("Delete Files: Stopped, error writing log file: ") + logName;
                 break;
             }
         }
     }
     progress.setValue(files.size());
+
+    // First the result, then what went wrong
+    QStringList result;
+    if ((inTrash > 0) or (deleted == 0)) {
+        result << tr("%Ln files were moved to the trash.", nullptr, inTrash);
+    }
+    if (deleted > 0) {
+        result << tr("%Ln files were deleted permanently.", nullptr, deleted);
+    }
+    if (staying > 0) {
+        result << tr("%Ln files were not deleted.", nullptr, staying);
+    }
+    error->newErr(tr("Delete Files: ") + result.join(" "));
+    for (const QString &problem : problems) {
+        error->newErr(problem);
+    }
     error->checkForErrors();
+}
+
+// Shows what will be deleted, nothing happens before the user agrees
+bool DialogDeleteFiles::isConfirmed(const QList<ListedFile> &files, QString listName, QString folder, bool isKeepList)
+{
+    int inside = 0;
+    int outside = 0;
+    qint64 size = 0;
+    for (const ListedFile &listed : files) {
+        if (isPathInFolder(listed.path, folder) == true) {
+            inside++;
+            size += listed.size;
+        } else {
+            outside++;
+        }
+    }
+    if (inside == 0) {
+        // Nothing can be deleted, the result says why
+        return true;
+    }
+
+    QString text;
+    if (isKeepList == true) {
+        text.append(tr("WARNING: This is a list of the files to KEEP, or it was made from one.") + "\n\n");
+    }
+    QString sizeText = QLocale().formattedDataSize(size);
+    if (ui->radioTrash->isChecked() == true) {
+        text.append(tr("%Ln files (%1) will be moved to the trash.", nullptr, inside).arg(sizeText));
+    } else {
+        text.append(tr("%Ln files (%1) will be deleted permanently and cannot be restored.", nullptr, inside).arg(sizeText));
+    }
+    if (outside > 0) {
+        text.append("\n" + tr("%Ln files of the list are outside of the directory and stay.", nullptr, outside));
+    }
+    text.append("\n\n" + tr("List: %1").arg(listName));
+    text.append("\n" + tr("Directory: %1").arg(folder));
+    text.append("\n\n" + tr("Continue?"));
+    QMessageBox::StandardButton answer = QMessageBox::warning(this->parentWidget(), tr("Delete Files from List"), text,
+                                                              QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    return answer == QMessageBox::Yes;
 }
 
 // Without a trash for this drive the file stays, it is never deleted instead
@@ -244,7 +338,7 @@ QString DialogDeleteFiles::moveToTrash(QString path)
     return "";
 }
 
-// Returns an empty text if the file is in the folder and has the size from the list
+// Returns an empty text if it is a file in the folder and has the size from the list
 QString DialogDeleteFiles::whyNotDelete(const ListedFile &listed, QString folder)
 {
     if (isInFolder(listed.path, folder) == false) {
@@ -255,6 +349,10 @@ QString DialogDeleteFiles::whyNotDelete(const ListedFile &listed, QString folder
     if ((info.exists() == false) and (info.isSymLink() == false)) {
         // Deleting will report it
         return "";
+    }
+    // By now a directory can be at this place, the trash would take it with everything in it
+    if ((info.isFile() == false) or (info.isSymbolicLink() == true)) {
+        return tr("Delete Files: Not deleted, there is no regular file at this path anymore: ") + listed.path;
     }
     if (info.size() != listed.size) {
         return tr("Delete Files: Not deleted, the file size differs from the list: ") + listed.path;

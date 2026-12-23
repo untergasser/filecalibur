@@ -72,11 +72,15 @@ void DialogRemovePath::on_buttonBox_accepted()
         error->reportEmptyField();
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     CollectionReader input;
     CollectionWriter output;
     input.open(ui->lineEditLoadFile->text());
     output.open(ui->lineEditSaveFile->text(), input);
+    int removed = 0;
 
     while (input.readLine() == true) {
         if (input.isComment() == true) {
@@ -84,7 +88,9 @@ void DialogRemovePath::on_buttonBox_accepted()
             continue;
         }
         QByteArray folder = collectionBytes(ui->lineEditTextRemove->text(), input.path());
-        if (isBelowPath(input.path(), folder) == false) {
+        if (isBelowPath(input.path(), folder) == true) {
+            removed++;
+        } else {
             output.writeLine(input.line());
         }
     }
@@ -95,6 +101,11 @@ void DialogRemovePath::on_buttonBox_accepted()
     }
     QSettings settings("A. Untergasser", "Filecalibur");
     settings.setValue("dataPlace", ui->lineEditSaveFile->text());
+    if (removed == 0) {
+        error->newErr(tr("Remove Path: No file of the list is below this path, nothing was removed: ") + ui->lineEditTextRemove->text());
+    } else {
+        error->newErr(tr("Remove Path: %n files were removed from the list.", nullptr, removed));
+    }
     error->checkForErrors();
     emit openResults(ui->lineEditSaveFile->text());
 }

@@ -23,6 +23,8 @@
 #include "dialogrunrsync.h"
 #include "ui_dialogrunrsync.h"
 
+#include <QDir>
+
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
 #endif
@@ -168,15 +170,21 @@ void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus
     bool failed = (exitCode != 0);
 #endif
 
+    QString title = tr("Sync Finished");
     if (rsync_killed == true) {
-        // Stopped by the user, this is no error
-        ErrorMessage.clear();
+        // Stopped by the user, what the program says about it is no help
+        title = tr("Sync Stopped");
+        ErrorMessage = tr("Sync: Stopped, the target may be incomplete. Start the sync again to complete it.");
         skippedLinks.clear();
     } else if (exitStatus == QProcess::CrashExit) {
+        title = tr("Sync Failed");
         ErrorMessage.append(tr("%1 crashed.").arg(rsync_binPath));
     } else if (failed == true) {
+        title = tr("Sync Failed");
         ErrorMessage.append(tr("%1 ended with error code %2, the target may be incomplete.").arg(rsync_binPath).arg(exitCode));
     }
+    setWindowTitle(title);
+    unhideTarget();
     rsync_running = false;
     ui->pushButton->setText(tr("Close"));
     showErrors();
@@ -185,11 +193,34 @@ void DialogRunRsync::rsyncFinished(int exitCode, QProcess::ExitStatus exitStatus
 void DialogRunRsync::rsyncError(QProcess::ProcessError err)
 {
     if(err == QProcess::FailedToStart) {
+        setWindowTitle(tr("Sync Failed"));
         ErrorMessage.append(tr("%1 could not be started.").arg(rsync_binPath));
         rsync_running = false;
         ui->pushButton->setText(tr("Close"));
         showErrors();
     }
+}
+
+// The root of a drive is hidden, and robocopy also hides the target if it copies a whole drive.
+// Then a backup looks as if it was gone.
+void DialogRunRsync::unhideTarget()
+{
+#ifdef Q_OS_WIN
+    // The command of robocopy starts with source and target
+    QString target = command.at(1);
+    if ((QDir(command.at(0)).isRoot() == false) or (QDir(target).isRoot() == true)) {
+        return;
+    }
+    const wchar_t *path = reinterpret_cast<const wchar_t *>(target.utf16());
+    const DWORD hiding = FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM;
+    DWORD attributes = GetFileAttributesW(path);
+    if ((attributes == INVALID_FILE_ATTRIBUTES) or ((attributes & hiding) == 0)) {
+        return;
+    }
+    if (SetFileAttributesW(path, attributes & ~hiding) == 0) {
+        error->newErr(tr("Sync: The target directory is hidden now and could not be made visible again: ") + target);
+    }
+#endif
 }
 
 void DialogRunRsync::showErrors()

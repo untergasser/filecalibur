@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>450</width>
-    <height>280</height>
+    <height>360</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,10 +17,14 @@
    <item>
     <widget class="QLabel" name="label_2">
      <property name="text">
-      <string>Sync: Copy new and changed files from the source directory to the target directory.</string>
+      <string>Sync: Copy new and changed files from the source directory to the target directory.
+WARNING: This tool changes the content of the disk. Overwritten and deleted files do not go to the trash and cannot be restored!</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
      </property>
     </widget>
    </item>

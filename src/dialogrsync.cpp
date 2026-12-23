@@ -23,10 +23,10 @@
 #include "dialogrsync.h"
 #include "ui_dialogrsync.h"
 #include "dialoghelper.h"
+#include "syncpreview.h"
 
 #include <QDir>
 #include <QMessageBox>
-#include <QSet>
 
 static QString realFolder(QString folder)
 {
@@ -50,30 +50,6 @@ static bool isEmptyFolder(QString folder)
         return false;
     }
     return dir.entryList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot).isEmpty();
-}
-
-// The entries that a sync with deleting would remove from a target that was probably chosen by
-// mistake, like the directory above: it has nothing in common with the source, or contains a
-// directory with the name of the source. Empty if the target looks right.
-static QStringList suspiciousEntries(QString source, QString target)
-{
-    QDir::Filters all = QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
-    QStringList sourceList = QDir(source).entryList(all);
-    QSet<QString> sourceNames(sourceList.begin(), sourceList.end());
-    QStringList targetNames = QDir(target).entryList(all);
-
-    QStringList absent;
-    for (const QString &name : targetNames) {
-        if (sourceNames.contains(name) == false) {
-            absent << name;
-        }
-    }
-    bool nothingInCommon = (absent.size() == targetNames.size());
-    bool containsSource = absent.contains(QDir(source).dirName());
-    if ((nothingInCommon == false) and (containsSource == false)) {
-        absent.clear();
-    }
-    return absent;
 }
 
 // The entries of comboOutput in their order
@@ -171,34 +147,42 @@ void DialogRsync::on_buttonBox_accepted()
         error->report(tr("Sync: Source and target are the same directory or one is inside the other."));
         return;
     }
+    if (QDir(source).exists() == false) {
+        error->report(tr("Sync: The source directory does not exist: ") + source);
+        return;
+    }
     if ((ui->checkDelete->isChecked() == true) and (isEmptyFolder(source) == true)) {
         error->report(tr("Sync: The source directory is empty. Deleting the files that are not in the source would empty the target."));
         return;
     }
 
-    if ((ui->checkDelete->isChecked() == true) and (QDir(source).exists() == true)) {
-        QStringList absent = suspiciousEntries(source, target);
-        if (absent.isEmpty() == false) {
-            QString names = absent.mid(0, 10).join("\n");
-            if (absent.size() > 10) {
-                names.append("\n...");
-            }
-            QString question = tr("These entries of the target are absent from the source and will be deleted:\n\n%1\n\nIs this the right target directory?").arg(names);
-            QMessageBox::StandardButton answer = QMessageBox::question(this, tr("Sync Directories"), question,
-                                                                       QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
-            if (answer != QMessageBox::Yes) {
-                return;
-            }
-        }
+    // The command is also shown for use in scripts, they start in other directories
+    source = QDir::current().absoluteFilePath(source);
+    target = QDir::current().absoluteFilePath(target);
+
+    // Nothing starts before the user has seen what happens in the target
+    SyncPreview preview(source, target, ui->checkDelete->isChecked());
+    if (preview.compare(this) == false) {
+        return;
+    }
+    if (preview.dangerousLinks().isEmpty() == false) {
+        error->report(tr("Sync: Nothing was started. The target contains links, and robocopy could overwrite or delete the files behind them. Remove these links first:")
+                      + "\n" + preview.dangerousLinks().join("\n"));
+        return;
+    }
+    QMessageBox::Icon icon = QMessageBox::Question;
+    if (preview.isRisky() == true) {
+        icon = QMessageBox::Warning;
+    }
+    QMessageBox question(icon, tr("Sync Directories"), preview.text(), QMessageBox::Yes | QMessageBox::No, this);
+    question.setDefaultButton(QMessageBox::No);
+    if (question.exec() != QMessageBox::Yes) {
+        return;
     }
 
     QSettings settings("A. Untergasser", "Filecalibur");
     settings.setValue("syncOutput", ui->comboOutput->currentIndex());
     settings.setValue("syncPercent", ui->checkPercent->isChecked());
-
-    // The command is also shown for use in scripts, they start in other directories
-    source = QDir::current().absoluteFilePath(source);
-    target = QDir::current().absoluteFilePath(target);
 
 #ifdef Q_OS_WIN
     // Robocopy takes a network path with slashes for an option
@@ -208,6 +192,8 @@ void DialogRsync::on_buttonBox_accepted()
     if (ui->checkDelete->isChecked() == true) {
         command << "/PURGE";
     }
+    // Leaves out links as rsync does, otherwise the files behind them would be copied
+    command << "/XJ";
     command << "/COPY:DAT";
     command << "/DCOPY:DAT";
     command << "/R:3";

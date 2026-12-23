@@ -41,6 +41,7 @@
 #include "dialogjoinfiles.h"
 #include "dialogpositivehashing.h"
 #include "dialognegativehashing.h"
+#include "dialogcompletehashing.h"
 #include "dialogfindduplicates.h"
 #include "dialogduplicatedirs.h"
 #include "dialogfindlongname.h"
@@ -49,6 +50,7 @@
 #include "dialogfilemanagerstart.h"
 #include "dialogdifftool.h"
 #include "dialogrsync.h"
+#include "dialogcopyfiles.h"
 #include "dialogdeletefiles.h"
 #include "dialogdelemptydir.h"
 #include "filedatamodel.h"
@@ -102,10 +104,12 @@ private slots:
     void on_actionJoin_Files_triggered();
     void on_actionPositive_Hashing_triggered();
     void on_actionNegative_Hashing_triggered();
+    void on_actionComplete_Hashing_triggered();
     void on_actionSettings_triggered();
     void on_actionFind_Duplicates_triggered();
     void on_actionFind_Duplicate_Directories_triggered();
     void on_actionCompare_Files_triggered();
+    void on_actionCopy_Files_from_List_triggered();
     void on_actionDelete_Files_from_List_triggered();
     void on_actionDelete_Empty_Directories_triggered();
     void on_actionSupport_triggered();
@@ -145,12 +149,14 @@ private:
     DialogJoinFiles *joinFiles;
     DialogPositiveHashing *positiveHashing;
     DialogNegativeHashing *negativeHashing;
+    DialogCompleteHashing *completeHashing;
     DialogFindDuplicates *findDuplicates;
     DialogDuplicateDirs *duplicateDirs;
     DialogFindLongName *findLongName;
     DialogFindFiles *findFiles;
     DialogDuplicatesByNumber *duplicatesByNumber;
     DialogFileManagerStart *fileManagerStart;
+    DialogCopyFiles *copyFiles;
     DialogDeleteFiles *deleteFiles;
     DialogDelEmptyDir *delEmptyDir;
 

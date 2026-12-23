@@ -21,8 +21,8 @@
 ****************************************************************************/
 
 #include "filemanager.h"
+#include "pathorder.h"
 
-#include <QPair>
 #include <algorithm>
 
 FileManager::FileManager()
@@ -101,6 +101,10 @@ bool FileManager::readList(CollectionReader &input, State listState, const PathC
         if ((input.isComment() == false) and (conflicts.isOutdated(input) == true)) {
             continue;
         }
+        if (isPurposeLine(input.line()) == true) {
+            // The new lists get their own line
+            continue;
+        }
         lines << input.line();
         if (input.isComment() == true) {
             fileOfLine << -1;
@@ -146,25 +150,12 @@ QByteArray FileManager::pathOf(int file) const
     return lines.at(files.at(file).line).mid(files.at(file).pathStart);
 }
 
-static void sortByKey(QList<int> &numbers, const QByteArrayList &keys)
-{
-    QList<QPair<QByteArray, int>> keyed;
-    keyed.reserve(numbers.size());
-    for (int i = 0; i < numbers.size(); i++) {
-        keyed << qMakePair(keys.at(i), numbers.at(i));
-    }
-    std::sort(keyed.begin(), keyed.end());
-    for (int i = 0; i < numbers.size(); i++) {
-        numbers[i] = keyed.at(i).second;
-    }
-}
-
 void FileManager::sortByPath(QList<int> &chosen) const
 {
     QByteArrayList keys;
     keys.reserve(chosen.size());
     for (int file : chosen) {
-        keys << comparablePath(pathOf(file));
+        keys << sortKey(pathOf(file), FoldersFirst);
     }
     sortByKey(chosen, keys);
 }
@@ -225,7 +216,6 @@ void FileManager::buildFolders()
     folders.clear();
     folderOfKey.clear();
     folders << Folder();
-    QByteArrayList nameKeys;
     for (int i = 0; i < files.size(); i++) {
         QByteArray path = pathOf(i);
         QByteArray key = comparablePath(path);
@@ -259,7 +249,6 @@ void FileManager::buildFolders()
         }
         files[i].folder = folder;
         files[i].name = shownParts.last();
-        nameKeys << keyParts.last();
     }
 
     for (int i = 0; i < files.size(); i++) {
@@ -286,14 +275,11 @@ void FileManager::buildFolders()
     for (int number = 0; number < folders.size(); number++) {
         QByteArrayList folderKeys;
         for (int inside : folders.at(number).folders) {
-            folderKeys << folders.at(inside).key;
+            // With the slash it is a folder and has no extension
+            folderKeys << sortKey(folders.at(inside).key + "/", FoldersFirst);
         }
         sortByKey(folders[number].folders, folderKeys);
-        QByteArrayList fileKeys;
-        for (int file : folders.at(number).files) {
-            fileKeys << nameKeys.at(file);
-        }
-        sortByKey(folders[number].files, fileKeys);
+        sortByPath(folders[number].files);
 
         int row = 0;
         for (int inside : folders.at(number).folders) {
@@ -650,9 +636,11 @@ bool FileManager::save(QString plusName, QString minusName)
     CollectionWriter minusList;
     if (writePlus == true) {
         plusList.open(plusName, first);
+        plusList.writeLine(keepListLine());
     }
     if (writeMinus == true) {
         minusList.open(minusName, first);
+        minusList.writeLine(deleteListLine());
     }
     // The comments of both lists come first
     for (int i = 0; i < lines.size(); i++) {

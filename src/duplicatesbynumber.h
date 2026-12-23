@@ -25,6 +25,7 @@
 
 #include <QByteArrayList>
 #include <QCoreApplication>
+#include <QHash>
 #include <QList>
 #include <QStringList>
 
@@ -115,8 +116,9 @@ private:
     };
 
     QByteArray pathOf(int file) const;
-    bool isFileBefore(int first, int second) const;
-    bool isGroupBefore(const QList<int> &first, const QList<int> &second) const;
+    void sortByPath(QList<int> &chosen) const;
+    // The keys belong to the first file of each group
+    bool isGroupBefore(const QList<int> &first, const QList<int> &second, const QHash<int, QByteArray> &firstKeys) const;
     void buildGroups(int contentCount);
     void setState(int file, State newState, Step &step);
     void addStep(const Step &step);

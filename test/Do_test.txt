@@ -13,7 +13,8 @@ line endings on Windows. The ## lines contain paths of the original run.
       then core with copy as Hash File
    B) Compare with existing hash results
 
-4) A) Find Duplicates in core
+4) A) Find Duplicates in core with "All equal files" and "Sort the files by
+      path first"
    B) Compare with existing hash results
 
 5) A) Sync Directories: core to a new, empty target folder
@@ -36,4 +37,23 @@ line endings on Windows. The ## lines contain paths of the original run.
       two.txt: +, then subfolder\two.txt: + (del rest)
       three.txt: -, then Undo, then subfolder\three.txt: -
    B) Save both lists and compare with existing hash results
+
+8) A) Complete Hashing with copy as File A and core as File B, save all four
+      lists
+   B) The message shows in both 11 files from A and 12 files from B, only in A
+      3 files and only in B 3 files
+   C) Compare with existing hash results: in both from A with Test_2_pos,
+      in both from B with Test_8_both_core, only in A with
+      Test_3_neg_copy_core, only in B with Test_3_neg_core_copy
+
+9) A) Copy Files from List: the list of core from 1) A) to a new, empty folder.
+      The message shows 10 copied files and 5 that were there already
+   B) Copy Files from List: the list of copy from 1) A) to the same folder. The
+      message shows 1 copied file, which got a number, and 13 files that were
+      there already
+   C) Hash this folder
+   D) Modify Path as in 1) B) and compare with existing hash results
+   E) Copy Files from List: the list from C) to the same folder. No file is
+      copied, the message warns that the 11 files are in the directory
+      themselves
 

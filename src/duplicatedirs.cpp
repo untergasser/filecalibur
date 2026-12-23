@@ -21,6 +21,7 @@
 ****************************************************************************/
 
 #include "duplicatedirs.h"
+#include "pathorder.h"
 
 #include <QFileInfo>
 #include <algorithm>
@@ -84,6 +85,11 @@ void DuplicateDirs::takeChoicesFrom(const DuplicateDirs &other)
     referenceKeys = other.referenceKeys;
 }
 
+bool DuplicateDirs::hasChoices() const
+{
+    return (lastChoice > 0) or (referenceKeys.isEmpty() == false);
+}
+
 bool DuplicateDirs::open(QString fileName, QString hashType)
 {
     hashToUse = hashType;
@@ -103,6 +109,10 @@ bool DuplicateDirs::read(const PathConflicts &conflicts)
     QHash<QByteArray, int> contents;
     while (input.readLine() == true) {
         if ((input.isComment() == false) and (conflicts.isOutdated(input) == true)) {
+            continue;
+        }
+        if (isPurposeLine(input.line()) == true) {
+            // The new lists get their own line
             continue;
         }
         lines << input.line();
@@ -603,7 +613,7 @@ bool DuplicateDirs::isBetterToKeep(int number, int other) const
     if (firstDir.key.size() != secondDir.key.size()) {
         return firstDir.key.size() < secondDir.key.size();
     }
-    return firstDir.key < secondDir.key;
+    return isDirBefore(first.dir, second.dir);
 }
 
 int DuplicateDirs::leaderOf(int number)
@@ -800,7 +810,7 @@ void DuplicateDirs::buildGroups()
             continue;
         }
         std::sort(group.members.begin(), group.members.end(), [this](int first, int second) {
-            return dirs.at(shown.at(first).dir).key < dirs.at(shown.at(second).dir).key;
+            return isDirBefore(shown.at(first).dir, shown.at(second).dir);
         });
         group.kept = group.members.first();
         for (int number : group.members) {
@@ -829,7 +839,7 @@ void DuplicateDirs::buildGroups()
         if (firstSize != secondSize) {
             return firstSize > secondSize;
         }
-        return dirs.at(shown.at(first.members.first()).dir).key < dirs.at(shown.at(second.members.first()).dir).key;
+        return isDirBefore(shown.at(first.members.first()).dir, shown.at(second.members.first()).dir);
     });
 
     QSet<int> shownDirs;
@@ -1181,6 +1191,8 @@ bool DuplicateDirs::save(QString keepName, QString deleteName)
     CollectionWriter deleteList;
     keepList.open(keepName, input);
     deleteList.open(deleteName, input);
+    keepList.writeLine(keepListLine());
+    deleteList.writeLine(deleteListLine());
     for (int i = 0; i < lines.size(); i++) {
         int file = fileOfLine.at(i);
         if (file < 0) {
@@ -1278,6 +1290,14 @@ QString DuplicateDirs::nameText(int dir) const
         return pathText(dir);
     }
     return collectionText(pathInside(dirs.at(dir).shownPath, dirs.at(dirs.at(dir).parent).shownPath));
+}
+
+bool DuplicateDirs::isDirBefore(int dir, int other) const
+{
+    // With the slash it is a directory and has no extension. In this order it comes before its subdirectories.
+    QByteArray key = sortKey(dirs.at(dir).key + "/", FilesFirst);
+    QByteArray otherKey = sortKey(dirs.at(other).key + "/", FilesFirst);
+    return key < otherKey;
 }
 
 bool DuplicateDirs::isReference(int dir) const

@@ -70,6 +70,16 @@ DialogDuplicateDirs::~DialogDuplicateDirs()
     delete ui;
 }
 
+// Called by the button, the Esc key and the close button of the window
+void DialogDuplicateDirs::reject()
+{
+    bool hasDecisions = (dirs != nullptr) and (dirs->hasChoices() == true);
+    if ((hasDecisions == true) and (mayDiscardDecisions(this) == false)) {
+        return;
+    }
+    QDialog::reject();
+}
+
 void DialogDuplicateDirs::setErrDB(DialogErrorMessage *err)
 {
     error = err;
@@ -420,6 +430,9 @@ void DialogDuplicateDirs::on_buttonBox_accepted()
     }
     if (isSameTarget(keepFile, deleteFile) == true) {
         error->report(tr("Find Duplicate Directories: Both lists have the same file name."));
+        return;
+    }
+    if ((mayOverwrite(ui->lineEditKeepFile, this) == false) or (mayOverwrite(ui->lineEditDeleteFile, this) == false)) {
         return;
     }
     if (dirs->save(keepFile, deleteFile) == false) {

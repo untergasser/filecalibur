@@ -24,14 +24,40 @@
 #include "collection.h"
 #include "hashtypes.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QMessageBox>
 
 void setChosen(QLineEdit *field, QString chosen)
 {
     if (chosen.isEmpty() == false) {
         field->setText(chosen);
+        field->setProperty("chosen", chosen);
     }
+}
+
+bool mayOverwrite(QLineEdit *field, QWidget *parent)
+{
+    QString name = field->text();
+    bool isAsked = (field->property("chosen").toString() == name);
+    if ((isAsked == true) or (QFileInfo(name).isFile() == false)) {
+        return true;
+    }
+    QString title = QCoreApplication::translate("DialogHelper", "Overwrite File");
+    QString question = QCoreApplication::translate("DialogHelper", "This file already exists:\n\n%1\n\nOverwrite it?").arg(name);
+    QMessageBox::StandardButton answer = QMessageBox::question(parent, title, question,
+                                                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    return answer == QMessageBox::Yes;
+}
+
+bool mayDiscardDecisions(QWidget *parent)
+{
+    QString title = QCoreApplication::translate("DialogHelper", "Unsaved Decisions");
+    QString question = QCoreApplication::translate("DialogHelper", "Your decisions are not saved yet and will be lost.\n\nContinue anyway?");
+    QMessageBox::StandardButton answer = QMessageBox::question(parent, title, question,
+                                                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    return answer == QMessageBox::Yes;
 }
 
 void showHashes(QComboBox *box, QStringList fileNames)

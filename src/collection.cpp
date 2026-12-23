@@ -162,6 +162,14 @@ bool CollectionReader::checkEntry()
     if ((entryPath.isEmpty() == true) or (entryPath.contains('\0') == true)) {
         return false;
     }
+    // No name on Windows contains a \r, it comes from a list with mixed line ends. The file would
+    // look like a duplicate of itself. On Linux and Mac it can belong to the name.
+    bool isRelativeOfWindows = (entryPath.contains('\\') == true) and (entryPath.contains('/') == false);
+    if ((isWindowsPath(entryPath) == true) or (isRelativeOfWindows == true)) {
+        if (entryPath.contains('\r') == true) {
+            return false;
+        }
+    }
     for (int i = 1; i < fields.size(); i++) {
         if (isHash(fields.at(i), columnLengths.at(i)) == false) {
             return false;
@@ -300,8 +308,25 @@ QByteArray collectionBytes(QString text, QByteArray example)
     return text.toLocal8Bit();
 }
 
+QByteArray keepListLine()
+{
+    return "## Filecalibur: files to keep";
+}
+
+QByteArray deleteListLine()
+{
+    return "## Filecalibur: files to delete";
+}
+
+bool isPurposeLine(QByteArray line)
+{
+    return (line == keepListLine()) or (line == deleteListLine());
+}
+
 bool isBelowPath(QByteArray path, QByteArray folder)
 {
+    path = comparablePath(path);
+    folder = comparablePath(folder);
     if (path.startsWith(folder) == false) {
         return false;
     }
@@ -400,6 +425,10 @@ bool isInTrash(QByteArray path)
         return true;
     }
     if ((path.contains("/.trash/") == true) or (path.contains("/.trashes/") == true)) {
+        return true;
+    }
+    // On network drives, for example of Synology, QNAP or Samba
+    if ((path.contains("/#recycle/") == true) or (path.contains("/@recycle/") == true) or (path.contains("/.recycle/") == true)) {
         return true;
     }
     // On other drives of Linux it has the number of the user, like .Trash-1000

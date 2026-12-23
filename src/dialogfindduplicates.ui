@@ -101,6 +101,9 @@
      <property name="text">
       <string>Sort the files by path first</string>
      </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
     </widget>
    </item>
    <item>
@@ -130,9 +133,6 @@
         <property name="text">
          <string>All equal files</string>
         </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
        </widget>
       </item>
       <item>
@@ -146,6 +146,9 @@
        <widget class="QRadioButton" name="radioExceptFirst">
         <property name="text">
          <string>All equal files except the first one</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
         </property>
        </widget>
       </item>

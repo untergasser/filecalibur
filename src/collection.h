@@ -106,7 +106,14 @@ private:
 QString collectionText(QByteArray bytes);
 QByteArray collectionBytes(QString text, QByteArray example);
 
-// True for the folder "foo" and everything in it, but not for "foobar"
+// The ## lines of a list with the files to keep or to delete, without them both look the same.
+// Deleting warns of a list to keep. Saved lists contain these texts, so they must not change.
+QByteArray keepListLine();
+QByteArray deleteListLine();
+bool isPurposeLine(QByteArray line);
+
+// True for the folder "foo" and everything in it, but not for "foobar". On Windows case and kind
+// of slash do not matter.
 bool isBelowPath(QByteArray path, QByteArray folder);
 
 bool isWindowsPath(QByteArray path);
@@ -132,7 +139,7 @@ private:
 
 bool isSameFile(QString first, QString second);
 
-// True for everything in the trash of Windows, Linux or Mac
+// True for everything in the trash of Windows, Linux, Mac or a network drive (NAS)
 bool isInTrash(QByteArray path);
 
 #endif // COLLECTION_H

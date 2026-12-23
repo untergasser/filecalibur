@@ -48,6 +48,7 @@ public:
 
     void setLoadFile(QString suggestion);
     void setErrDB(DialogErrorMessage *err);
+    void reject();
 
 signals:
     void openResults(QString res);
@@ -66,6 +67,8 @@ private slots:
     void on_buttonBox_accepted();
 
 private:
+    // True if there are no unsaved decisions or the user agrees to lose them
+    bool isDiscardAllowed();
     void clearResult();
     void showGroups();
     QString stateText(DuplicatesByNumber::State state) const;

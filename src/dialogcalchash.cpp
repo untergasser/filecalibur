@@ -118,6 +118,9 @@ void DialogCalcHash::on_buttonBox_accepted()
         error->report(tr("Calculate Hashes: ") + problem);
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     QSettings settings("A. Untergasser", "Filecalibur");
     settings.setValue("workPlace", folder);

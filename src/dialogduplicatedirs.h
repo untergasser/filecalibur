@@ -47,6 +47,7 @@ public:
 
     void setLoadFile(QString suggestion);
     void setErrDB(DialogErrorMessage *err);
+    void reject();
 
 signals:
     void openResults(QString res);

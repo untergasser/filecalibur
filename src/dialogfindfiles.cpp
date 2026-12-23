@@ -99,6 +99,10 @@ void DialogFindFiles::on_buttonBox_accepted()
         sensitivity = Qt::CaseSensitive;
     }
 
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
+
     CollectionReader input;
     CollectionWriter output;
     input.open(ui->lineEditLoadFile->text());

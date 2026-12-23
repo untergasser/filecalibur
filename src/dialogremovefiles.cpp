@@ -86,6 +86,9 @@ void DialogRemoveFiles::on_buttonBox_accepted()
         error->report(tr("Remove Files: File A and File B are the same file."));
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     // Read the paths to remove
     QSet<QByteArray> paths;

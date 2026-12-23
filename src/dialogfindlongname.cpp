@@ -79,6 +79,10 @@ void DialogFindLongName::on_buttonBox_accepted()
         return;
     }
 
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
+
     CollectionReader input;
     CollectionWriter output;
     input.open(ui->lineEditLoadFile->text());

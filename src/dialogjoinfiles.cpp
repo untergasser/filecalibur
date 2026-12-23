@@ -80,6 +80,9 @@ void DialogJoinFiles::on_buttonBox_accepted()
         error->reportEmptyField();
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     CollectionReader input;
     CollectionReader input_2;
@@ -108,17 +111,30 @@ void DialogJoinFiles::on_buttonBox_accepted()
     }
 
     // Then all entries
+    PathStyle style;
     while (hasLine == true) {
         output.writeLine(input.line());
+        if (input.isComment() == false) {
+            style.add(input.path());
+        }
         hasLine = input.readLine();
     }
+    PathStyle style_2;
     while (hasLine_2 == true) {
         output.writeLine(input_2.line());
+        if (input_2.isComment() == false) {
+            style_2.add(input_2.path());
+        }
         hasLine_2 = input_2.readLine();
     }
 
     if (input_2.errorText().isEmpty() == false) {
         error->report(tr("Join Files: ") + input_2.errorText());
+        return;
+    }
+    if (input.errorText().isEmpty() && style.fitsTo(style_2) == false) {
+        // The same file would be listed with two paths and look like its own duplicate
+        error->report(tr("Join Files: The paths in both files are written differently (full or relative, / or \\). Adapt them with Modify Path first."));
         return;
     }
 

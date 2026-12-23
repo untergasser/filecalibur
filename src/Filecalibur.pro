@@ -30,6 +30,9 @@ SOURCES += main.cpp\
     filemanager.cpp \
     filemanagermodels.cpp \
     pathconflicts.cpp \
+    pathorder.cpp \
+    syncpreview.cpp \
+    filecopier.cpp \
     dialoghelper.cpp \
     dialogcalchash.cpp \
     dialoghashtypes.cpp \
@@ -47,11 +50,13 @@ SOURCES += main.cpp\
     dialogoptions.cpp \
     dialogpositivehashing.cpp \
     dialognegativehashing.cpp \
+    dialogcompletehashing.cpp \
     dialogfindduplicates.cpp \
     dialogduplicatedirs.cpp \
     dialogreferencedirs.cpp \
     dialogpathconflicts.cpp \
     dialogdifftool.cpp \
+    dialogcopyfiles.cpp \
     dialogdeletefiles.cpp \
     dialogdelemptydir.cpp \
     dialogabout.cpp \
@@ -70,6 +75,9 @@ HEADERS  += mainwindow.h \
     filemanager.h \
     filemanagermodels.h \
     pathconflicts.h \
+    pathorder.h \
+    syncpreview.h \
+    filecopier.h \
     dialoghelper.h \
     dialogcalchash.h \
     dialoghashtypes.h \
@@ -87,11 +95,13 @@ HEADERS  += mainwindow.h \
     dialogoptions.h \
     dialogpositivehashing.h \
     dialognegativehashing.h \
+    dialogcompletehashing.h \
     dialogfindduplicates.h \
     dialogduplicatedirs.h \
     dialogreferencedirs.h \
     dialogpathconflicts.h \
     dialogdifftool.h \
+    dialogcopyfiles.h \
     dialogdeletefiles.h \
     dialogdelemptydir.h \
     dialogabout.h \
@@ -118,11 +128,13 @@ FORMS    += mainwindow.ui \
     dialogoptions.ui \
     dialogpositivehashing.ui \
     dialognegativehashing.ui \
+    dialogcompletehashing.ui \
     dialogfindduplicates.ui \
     dialogduplicatedirs.ui \
     dialogreferencedirs.ui \
     dialogpathconflicts.ui \
     dialogdifftool.ui \
+    dialogcopyfiles.ui \
     dialogdeletefiles.ui \
     dialogdelemptydir.ui \
     dialogabout.ui \

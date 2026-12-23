@@ -35,7 +35,7 @@ MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
-    programVersion = "Version 0.8.1";
+    programVersion = "Version 1.0.0";
 
     ui->setupUi(this);
 
@@ -135,6 +135,14 @@ void MainWindow::closeEvent(QCloseEvent *event)
         event->ignore();
         return;
     }
+    // Its dialogs would end with it, one with unsaved decisions asks before
+    const QList<QDialog *> dialogs = findChildren<QDialog *>(Qt::FindDirectChildrenOnly);
+    for (QDialog *dialog : dialogs) {
+        if ((dialog->isVisible() == true) and (dialog->close() == false)) {
+            event->ignore();
+            return;
+        }
+    }
     event->accept();
 }
 
@@ -222,6 +230,24 @@ static bool isLink(QByteArray path)
 #endif
 }
 
+// A name with a line break is split into two lines. The second one can look like the entry of a file
+// outside of the hashed folder or like a comment, but comments only come before the first entry.
+// No name on Windows contains a line break.
+static bool isFromLineBreak(const CollectionReader &list, QByteArray folder, bool hasEntries)
+{
+#ifdef Q_OS_WIN
+    Q_UNUSED(list);
+    Q_UNUSED(folder);
+    Q_UNUSED(hasEntries);
+    return false;
+#else
+    if (list.isComment() == true) {
+        return hasEntries;
+    }
+    return isBelowPath(list.path(), folder) == false;
+#endif
+}
+
 // Checks the list and saves it with its name, returns an empty text if all went well
 QString MainWindow::finishHashList()
 {
@@ -235,7 +261,17 @@ QString MainWindow::finishHashList()
     // A deleted file in the trash is no copy. Only if the trash itself was chosen, its files are wanted.
     bool leaveOutTrash = (isInTrash(hashdeep_folder.toUtf8() + "/") == false);
     bool isEmpty = true;
+    bool hasEntries = false;
+    // Hashdeep and RHash write the paths like this
+    QByteArray fullFolder = QFile::encodeName(QDir::cleanPath(QDir::current().absoluteFilePath(hashdeep_folder)));
     while (list.readLine() == true) {
+        if (isFromLineBreak(list, fullFolder, hasEntries) == true) {
+            return tr("Line %1 comes from a file or directory name with a line break. Rename it and calculate the hashes again: %2")
+                   .arg(QString::number(list.currentLineNumber()), collectionText(list.line()));
+        }
+        if (list.isComment() == false) {
+            hasEntries = true;
+        }
         if ((leaveOutTrash == true) and (list.isComment() == false) and (isInTrash(list.path()) == true)) {
             hashdeep_trashFiles++;
             continue;
@@ -442,6 +478,14 @@ void MainWindow::on_actionNegative_Hashing_triggered()
     negativeHashing->show();
 }
 
+void MainWindow::on_actionComplete_Hashing_triggered()
+{
+    completeHashing = new DialogCompleteHashing(this);
+    completeHashing->setErrDB(error);
+    completeHashing->setLoadFile(hashdeep_saveFile);
+    completeHashing->show();
+}
+
 
 void MainWindow::on_actionFind_Duplicates_triggered()
 {
@@ -499,6 +543,14 @@ void MainWindow::on_actionCompare_Files_triggered()
     diffTool->setErrDB(error);
     diffTool->setLoadFile(hashdeep_saveFile);
     diffTool->show();
+}
+
+void MainWindow::on_actionCopy_Files_from_List_triggered()
+{
+    copyFiles = new DialogCopyFiles(this);
+    copyFiles->setErrDB(error);
+    copyFiles->setLoadFile(hashdeep_saveFile);
+    copyFiles->show();
 }
 
 void MainWindow::on_actionDelete_Files_from_List_triggered()

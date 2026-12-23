@@ -23,12 +23,14 @@
 #include "dialogdelemptydir.h"
 #include "ui_dialogdelemptydir.h"
 #include "dialoghelper.h"
+#include "collection.h"
 
 DialogDelEmptyDir::DialogDelEmptyDir(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogDelEmptyDir)
 {
     ui->setupUi(this);
+    isStopped = false;
 }
 
 DialogDelEmptyDir::~DialogDelEmptyDir()
@@ -81,9 +83,12 @@ void DialogDelEmptyDir::on_buttonBox_accepted()
         error->report(tr("Delete Empty Directories: A simulation needs a log file."));
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
-    QFile log(logName);
     if (saveLog == true) {
+        log.setFileName(logName);
         if (log.open(QIODevice::WriteOnly | QIODevice::Text) == false) {
             error->report(tr("Delete Empty Directories: Nothing was deleted, error opening log file: ") + logName);
             return;
@@ -93,16 +98,22 @@ void DialogDelEmptyDir::on_buttonBox_accepted()
 
     // Now we walk through the directories
     traverseDirs(folder, true);
-
-    if (saveLog == true) {
-        QString strOut = logData.join("\n");
-        log.write(strOut.toUtf8());
-        if (log.flush() == false) {
-            error->newErr(tr("Delete Empty Directories: Error writing log file: ") + logName);
-        }
-        log.close();
-    }
+    log.close();
     error->checkForErrors();
+}
+
+// Every line is on the disk before the next step. If this fails, nothing more is deleted.
+void DialogDelEmptyDir::writeLog(QString line)
+{
+    if (log.isOpen() == false) {
+        return;
+    }
+    line.append("\n");
+    log.write(line.toUtf8());
+    if ((log.flush() == false) and (isStopped == false)) {
+        isStopped = true;
+        error->newErr(tr("Delete Empty Directories: Stopped, error writing log file: ") + log.fileName());
+    }
 }
 
 // Returns true if the directory was deleted, in a simulation if it would be deleted
@@ -125,10 +136,14 @@ bool DialogDelEmptyDir::traverseDirs(QString dirCurr, bool isChosenDir)
     QStringList emptyFiles;
     QFileInfoList content = current.entryInfoList();
     for (int i = 0; i < content.size(); ++i) {
+        if (isStopped == true) {
+            return false;
+        }
         QFileInfo fileInfo = content.at(i);
         bool isLink = (fileInfo.isSymLink() == true) or (fileInfo.isJunction() == true);
         bool isEmptyFile = (fileInfo.isFile() == true) and (isLink == false) and (fileInfo.size() == 0);
-        if ((withEmptyFiles == true) and (isEmptyFile == true)) {
+        // The log file is empty until its first line is written
+        if ((withEmptyFiles == true) and (isEmptyFile == true) and (isSameFile(fileInfo.absoluteFilePath(), log.fileName()) == false)) {
             emptyFiles << fileInfo.absoluteFilePath();
             continue;
         }
@@ -142,32 +157,35 @@ bool DialogDelEmptyDir::traverseDirs(QString dirCurr, bool isChosenDir)
     }
 
     // Then take care of the directory itself
-    if ((isEmpty == false) or (isChosenDir == true)) {
+    if ((isStopped == true) or (isEmpty == false) or (isChosenDir == true)) {
         return false;
     }
     if (ui->checkBoxSimulate->isChecked() == true) {
         for (const QString &file : emptyFiles) {
-            logData << tr("Would Move to Trash - ") + file;
+            writeLog(tr("Would Move to Trash - ") + file);
         }
-        logData << tr("Would Delete - ") + dirCurr;
+        writeLog(tr("Would Delete - ") + dirCurr);
         return true;
     }
     for (const QString &file : emptyFiles) {
         QString problem = moveEmptyFile(file);
         if (problem.isEmpty() == false) {
-            logData << tr("Not Deleted - ") + file;
+            writeLog(tr("Not Deleted - ") + file);
             error->newErr(problem);
             return false;
         }
-        logData << tr("Moved to Trash - ") + file;
+        writeLog(tr("Moved to Trash - ") + file);
+        if (isStopped == true) {
+            return false;
+        }
     }
     // Only works on empty directories
     if (current.rmdir(dirCurr) == false) {
-        logData << tr("Not Deleted - ") + dirCurr;
+        writeLog(tr("Not Deleted - ") + dirCurr);
         error->newErr(tr("Delete Empty Directories: Error deleting directory: ") + dirCurr);
         return false;
     }
-    logData << tr("Deleted - ") + dirCurr;
+    writeLog(tr("Deleted - ") + dirCurr);
     return true;
 }
 

@@ -54,6 +54,7 @@ public slots:
 
 private:    
     void showErrors();
+    void unhideTarget();
 
     DialogErrorMessage *error;
 

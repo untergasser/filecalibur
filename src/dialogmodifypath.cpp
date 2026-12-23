@@ -24,6 +24,7 @@
 #include "ui_dialogmodifypath.h"
 #include "dialoghelper.h"
 #include "collection.h"
+#include "pathorder.h"
 
 #include <QApplication>
 
@@ -132,9 +133,14 @@ void DialogModifyPath::on_buttonBox_accepted()
         error->reportEmptyField();
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     bool sort = ui->checkBoxSortOutput->isChecked();
     QMultiMap<QByteArray, QByteArray> map;
+    int notFitting = 0;
+    QString firstNotFitting;
 
     CollectionReader input;
     CollectionWriter output;
@@ -161,6 +167,12 @@ void DialogModifyPath::on_buttonBox_accepted()
                 newPath.append(addText);
             }
             oldPath.remove(0, delText.size());
+        } else if (ui->checkBoxReplace->isChecked() == false) {
+            // The text to add would be in front of the unchanged path
+            if (notFitting == 0) {
+                firstNotFitting = collectionText(oldPath);
+            }
+            notFitting++;
         } else {
             error->newErr(tr("Modify Path: Unable to remove \""));
             error->addLast(ui->lineEditTextRemove->text());
@@ -181,10 +193,17 @@ void DialogModifyPath::on_buttonBox_accepted()
             return;
         }
         if (sort == true) {
-            map.insert(newPath, input.beforePath() + newPath);
+            map.insert(sortKey(newPath, FoldersFirst), input.beforePath() + newPath);
         } else {
             output.writeLine(input.beforePath() + newPath);
         }
+    }
+
+    if (input.errorText().isEmpty() && notFitting > 0) {
+        error->report(tr("Modify Path: Nothing was saved, %n paths do not start with the text to REMOVE. "
+                         "With \"REPLACE instead of ADD\" such paths stay as they are. The first one is: ",
+                         nullptr, notFitting) + firstNotFitting);
+        return;
     }
 
     // Only filled if the output is sorted

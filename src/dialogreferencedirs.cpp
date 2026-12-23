@@ -23,6 +23,8 @@
 #include "dialogreferencedirs.h"
 #include "ui_dialogreferencedirs.h"
 
+#include <algorithm>
+
 DialogReferenceDirs::DialogReferenceDirs(DuplicateDirs *found, QWidget *parent) :
     QDialog(parent),
     ui(new Ui::DialogReferenceDirs)
@@ -32,18 +34,24 @@ DialogReferenceDirs::DialogReferenceDirs(DuplicateDirs *found, QWidget *parent) 
     ui->treeChanges->header()->setSectionResizeMode(QHeaderView::Stretch);
 
     ui->treeReferences->blockSignals(true);
+    QList<int> groupDirs;
     for (int group = 0; group < dirs->groupCount(); group++) {
-        itemOfDir(dirs->treeDir(dirs->keptDir(group)));
+        groupDirs << dirs->treeDir(dirs->keptDir(group));
         for (int number : dirs->otherDirs(group)) {
-            itemOfDir(dirs->treeDir(number));
+            groupDirs << dirs->treeDir(number);
         }
+    }
+    std::sort(groupDirs.begin(), groupDirs.end(), [found](int first, int second) {
+        return found->isDirBefore(first, second);
+    });
+    for (int dir : groupDirs) {
+        itemOfDir(dir);
     }
     for (auto entry = items.constBegin(); entry != items.constEnd(); ++entry) {
         if (dirs->isReference(entry.key()) == true) {
             entry.value()->setCheckState(0, Qt::Checked);
         }
     }
-    ui->treeReferences->sortItems(0, Qt::AscendingOrder);
     ui->treeReferences->expandAll();
     ui->treeReferences->blockSignals(false);
 

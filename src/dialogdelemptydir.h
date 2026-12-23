@@ -56,10 +56,12 @@ private:
     bool traverseDirs(QString dirCurr, bool isChosenDir);
     // An empty text if the file went to the trash
     QString moveEmptyFile(QString path);
+    void writeLog(QString line);
 
     DialogErrorMessage *error;
 
-    QStringList logData;
+    QFile log;
+    bool isStopped;
 
     Ui::DialogDelEmptyDir *ui;
 };

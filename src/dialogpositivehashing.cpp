@@ -98,6 +98,9 @@ void DialogPositiveHashing::on_buttonBox_accepted()
         error->report(tr("Positive Hashing: Test File and Hash File are the same file."));
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     QSet<QByteArray> hashes;
     // All empty files have the same hash, they are left out or compared by path

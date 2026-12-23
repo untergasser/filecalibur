@@ -72,6 +72,9 @@ void DialogExtractPath::on_buttonBox_accepted()
         error->reportEmptyField();
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     CollectionReader input;
     CollectionWriter output;

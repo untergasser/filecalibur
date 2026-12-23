@@ -3,6 +3,6 @@
 ## Invoked from: C:\Program Files (x86)\Filecalibur\winmerge
 ## C:\Program Files (x86)\Filecalibur\winmerge> C:\Program Files (x86)\Filecalibur\hashdeep\hashdeep.exe -r -c md5,sha1 C:/_progs/test/core_folder
 ## 
-7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,one.txt
-7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,subfolder\one.txt
 7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,subfolder\subfolder\one.txt
+7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,subfolder\one.txt
+7,376db79840d2f5cc4939c2a528944f9a,d9a57edc26f4090c8e3142fc845a94f999bdf6bd,one.txt

@@ -21,8 +21,8 @@
 ****************************************************************************/
 
 #include "duplicatesbynumber.h"
+#include "pathorder.h"
 
-#include <QHash>
 #include <QSet>
 
 #include <algorithm>
@@ -57,6 +57,10 @@ bool DuplicatesByNumber::read(const PathConflicts &conflicts)
     QHash<QByteArray, int> fileOfPath;
     while (input.readLine() == true) {
         if ((input.isComment() == false) and (conflicts.isOutdated(input) == true)) {
+            continue;
+        }
+        if (isPurposeLine(input.line()) == true) {
+            // The new lists get their own line
             continue;
         }
         lines << input.line();
@@ -100,12 +104,17 @@ QByteArray DuplicatesByNumber::pathOf(int file) const
     return lines.at(files.at(file).line).mid(files.at(file).pathStart);
 }
 
-bool DuplicatesByNumber::isFileBefore(int first, int second) const
+void DuplicatesByNumber::sortByPath(QList<int> &chosen) const
 {
-    return comparablePath(pathOf(first)) < comparablePath(pathOf(second));
+    QByteArrayList keys;
+    keys.reserve(chosen.size());
+    for (int file : chosen) {
+        keys << sortKey(pathOf(file), FoldersFirst);
+    }
+    sortByKey(chosen, keys);
 }
 
-bool DuplicatesByNumber::isGroupBefore(const QList<int> &first, const QList<int> &second) const
+bool DuplicatesByNumber::isGroupBefore(const QList<int> &first, const QList<int> &second, const QHash<int, QByteArray> &firstKeys) const
 {
     if (first.size() != second.size()) {
         return first.size() > second.size();
@@ -115,7 +124,7 @@ bool DuplicatesByNumber::isGroupBefore(const QList<int> &first, const QList<int>
     if (firstSize != secondSize) {
         return firstSize > secondSize;
     }
-    return isFileBefore(first.first(), second.first());
+    return firstKeys.value(first.first()) < firstKeys.value(second.first());
 }
 
 void DuplicatesByNumber::buildGroups(int contentCount)
@@ -127,17 +136,17 @@ void DuplicatesByNumber::buildGroups(int contentCount)
             copies[files.at(i).content] << i;
         }
     }
+    QHash<int, QByteArray> firstKeys;
     for (QList<int> &group : copies) {
         if (group.size() < 2) {
             continue;
         }
-        std::sort(group.begin(), group.end(), [this](int first, int second) {
-            return isFileBefore(first, second);
-        });
+        sortByPath(group);
+        firstKeys.insert(group.first(), sortKey(pathOf(group.first()), FoldersFirst));
         groups << group;
     }
-    std::sort(groups.begin(), groups.end(), [this](const QList<int> &first, const QList<int> &second) {
-        return isGroupBefore(first, second);
+    std::sort(groups.begin(), groups.end(), [this, &firstKeys](const QList<int> &first, const QList<int> &second) {
+        return isGroupBefore(first, second, firstKeys);
     });
     for (int group = 0; group < groups.size(); group++) {
         for (int file : groups.at(group)) {
@@ -329,6 +338,8 @@ bool DuplicatesByNumber::save(QString keepName, QString deleteName)
     CollectionWriter deleteList;
     keepList.open(keepName, input);
     deleteList.open(deleteName, input);
+    keepList.writeLine(keepListLine());
+    deleteList.writeLine(deleteListLine());
     for (int i = 0; i < lines.size(); i++) {
         int file = fileOfLine.at(i);
         if (file < 0) {

@@ -107,6 +107,15 @@ DialogFileManager::~DialogFileManager()
     delete ui;
 }
 
+// Called by the button, the Esc key and the close button of the window
+void DialogFileManager::reject()
+{
+    if ((manager->canUndo() == true) and (mayDiscardDecisions(this) == false)) {
+        return;
+    }
+    QDialog::reject();
+}
+
 void DialogFileManager::setErrDB(DialogErrorMessage *err)
 {
     error = err;
@@ -401,6 +410,12 @@ void DialogFileManager::on_buttonBox_accepted()
     }
     if ((writePlus == true) and (writeMinus == true) and (isSameTarget(plusFile, minusFile) == true)) {
         error->report(tr("File Manager: Both lists have the same file name."));
+        return;
+    }
+    if ((writePlus == true) and (mayOverwrite(ui->lineEditPlusFile, this) == false)) {
+        return;
+    }
+    if ((writeMinus == true) and (mayOverwrite(ui->lineEditMinusFile, this) == false)) {
         return;
     }
     if (manager->save(plusFile, minusFile) == false) {

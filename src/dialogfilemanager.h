@@ -48,6 +48,7 @@ public:
     ~DialogFileManager();
 
     void setErrDB(DialogErrorMessage *err);
+    void reject();
 
 signals:
     void openResults(QString res);

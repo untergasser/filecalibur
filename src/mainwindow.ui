@@ -66,6 +66,7 @@
     </property>
     <addaction name="actionSync_Directories"/>
     <addaction name="separator"/>
+    <addaction name="actionCopy_Files_from_List"/>
     <addaction name="actionDelete_Files_from_List"/>
     <addaction name="actionDelete_Empty_Directories"/>
    </widget>
@@ -105,6 +106,7 @@
     <addaction name="separator"/>
     <addaction name="actionPositive_Hashing"/>
     <addaction name="actionNegative_Hashing"/>
+    <addaction name="actionComplete_Hashing"/>
     <addaction name="separator"/>
     <addaction name="actionFind_Duplicates"/>
     <addaction name="actionFind_Long_Names"/>
@@ -208,6 +210,11 @@
     <string>Negative Hashing</string>
    </property>
   </action>
+  <action name="actionComplete_Hashing">
+   <property name="text">
+    <string>Complete Hashing</string>
+   </property>
+  </action>
   <action name="actionFind_Duplicates">
    <property name="text">
     <string>Find Duplicates</string>
@@ -216,6 +223,11 @@
   <action name="actionFind_Duplicate_Directories">
    <property name="text">
     <string>Find Duplicate Directories</string>
+   </property>
+  </action>
+  <action name="actionCopy_Files_from_List">
+   <property name="text">
+    <string>Copy Files from List</string>
    </property>
   </action>
   <action name="actionDelete_Files_from_List">

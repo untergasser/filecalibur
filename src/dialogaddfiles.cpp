@@ -87,6 +87,9 @@ void DialogAddFiles::on_buttonBox_accepted()
         error->report(tr("Add Files: File A and File B are the same file."));
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     CollectionReader input;
     CollectionReader input_2;

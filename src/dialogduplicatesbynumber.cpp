@@ -56,6 +56,20 @@ DialogDuplicatesByNumber::~DialogDuplicatesByNumber()
     delete ui;
 }
 
+bool DialogDuplicatesByNumber::isDiscardAllowed()
+{
+    bool hasDecisions = (duplicates != nullptr) and (duplicates->canUndo() == true);
+    return (hasDecisions == false) or (mayDiscardDecisions(this) == true);
+}
+
+// Called by the button, the Esc key and the close button of the window
+void DialogDuplicatesByNumber::reject()
+{
+    if (isDiscardAllowed() == true) {
+        QDialog::reject();
+    }
+}
+
 void DialogDuplicatesByNumber::setErrDB(DialogErrorMessage *err)
 {
     error = err;
@@ -113,6 +127,9 @@ void DialogDuplicatesByNumber::on_pushButtonSearch_clicked()
 {
     if (ui->lineEditLoadFile->text().isEmpty()) {
         error->reportEmptyField();
+        return;
+    }
+    if (isDiscardAllowed() == false) {
         return;
     }
 
@@ -344,6 +361,9 @@ void DialogDuplicatesByNumber::on_buttonBox_accepted()
     }
     if (isSameTarget(keepFile, deleteFile) == true) {
         error->report(tr("Duplicates by Number: Both lists have the same file name."));
+        return;
+    }
+    if ((mayOverwrite(ui->lineEditKeepFile, this) == false) or (mayOverwrite(ui->lineEditDeleteFile, this) == false)) {
         return;
     }
     if (duplicates->save(keepFile, deleteFile) == false) {

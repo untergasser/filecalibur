@@ -25,9 +25,16 @@
 #include "dialoghelper.h"
 #include "dialogpathconflicts.h"
 #include "collection.h"
+#include "pathorder.h"
 
 #include <QMultiMap>
 #include <QSet>
+
+// The first of equal files stays, so the files of a directory come before those in its subdirectories
+static bool isPathBefore(QByteArray path, QByteArray other)
+{
+    return sortKey(path, FilesFirst) < sortKey(other, FilesFirst);
+}
 
 DialogFindDuplicates::DialogFindDuplicates(QWidget *parent) :
     QDialog(parent),
@@ -80,6 +87,9 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         error->reportEmptyField();
         return;
     }
+    if (mayOverwrite(ui->lineEditSaveFile, this->parentWidget()) == false) {
+        return;
+    }
 
     QString hashToUse = ui->comboHash->currentData().toString();
 
@@ -117,7 +127,7 @@ void DialogFindDuplicates::on_buttonBox_accepted()
         if (comparablePath(firstPaths.value(hash)) != comparablePath(path)) {
             duplicates.insert(hash);
         }
-        if ((sort == true) and (path < firstPaths.value(hash))) {
+        if ((sort == true) and (isPathBefore(path, firstPaths.value(hash)) == true)) {
             firstPaths.insert(hash, path);
         }
     }
@@ -149,7 +159,7 @@ void DialogFindDuplicates::on_buttonBox_accepted()
             continue;
         }
         if (sort == true) {
-            sorted.insert(input.path(), input.line());
+            sorted.insert(sortKey(input.path(), FilesFirst), input.line());
         } else {
             output.writeLine(input.line());
         }

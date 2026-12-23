@@ -175,6 +175,11 @@ Hashes kennt und "Mit Unterordnern (rekursiv)" angehakt ist, sonst RHash. Man
 kann auch eines der Programme fest ausw&auml;hlen.<br>
 Links und Dateien im Papierkorb fehlen in der Collection, damit sie nicht als 
 Dubletten z&auml;hlen.<br>
+Manchmal ist derselbe Ordner auf zwei Wegen erreichbar, zum Beispiel ein 
+Netzlaufwerk als Z:\ und als \\server\freigabe oder ein doppelt 
+eingeh&auml;ngtes Laufwerk. Hashe ihn nur einmal. Sonst z&auml;hlt jede Datei als 
+ihre eigene Dublette, und wer diese Dublette l&ouml;scht, l&ouml;scht die einzige 
+Datei.<br>
 </p>
 <h3 id="Collection - Pfad &auml;ndern" style="text-decoration: underline;">Collection - Pfad &auml;ndern</h3>
 <p>Im Men&uuml; Collection &raquo; Pfad &auml;ndern ausw&auml;hlen. Im 
@@ -194,7 +199,11 @@ Au&szlig;erdem lassen sich die Dateien sortieren. Das ist n&uuml;tzlich, da die
 Reihenfolge auch von der Dauer der Hashberechnung abh&auml;ngt. Durch die 
 Sortierung in Kombination mit der Anpassung der Trennzeichen erh&auml;lt man 
 eine Reihenfolge, die f&uuml;r den Vergleich verschiedener Collections geeignet 
-ist.<br>
+ist. Ordner kommen vor Dateien, Zahlen werden nach ihrem Wert sortiert, und 
+Gro&szlig;- und Kleinschreibung spielt keine Rolle: foto2.jpg kommt vor 
+Foto10.jpg. Diese Reihenfolge ist auf jedem Computer gleich. Collections, die 
+mit einer &auml;lteren Version von Filecalibur sortiert wurden, k&ouml;nnen eine 
+andere Reihenfolge haben. Vor einem Vergleich sollte man sie neu sortieren.<br>
 </p>
 <h3 id="Collection - Pfad entfernen" style="text-decoration: underline;">Collection - Pfad entfernen</h3>
 <p>Im Men&uuml; Collection &raquo; Pfad entfernen ausw&auml;hlen. Im 
@@ -310,6 +319,22 @@ verglichen: Eine leere Datei kommt nur ins Ergebnis, wenn die Hash-Bibliothek
 keine leere Datei mit demselben Pfad enth&auml;lt. Mit "Nicht ins Ergebnis 
 aufnehmen" kommen sie nie ins Ergebnis.<br>
 </p>
+<h3 id="Collection - Kompletter Hashvergleich" style="text-decoration: underline;">Collection - Kompletter Hashvergleich</h3>
+<p>Im Men&uuml; Collection &raquo; Kompletter Hashvergleich ausw&auml;hlen. Im 
+Dialogfenster m&uuml;ssen zwei Collectiondateien angegeben werden: Datei A, in 
+der Regel ist schon die aktuelle Datei eingetragen, und Datei B. Beide werden 
+nur nach ihren Hashwerten verglichen, Namen und Ordner spielen keine Rolle. Am 
+Ende sieht man, wie viele Dateien in beiden Collections, nur in Datei A oder nur 
+in Datei B stehen. Das ist der positive und negative Hashvergleich in beide 
+Richtungen in einem Schritt.<br>
+Will man das Ergebnis behalten, gibt man Dateinamen f&uuml;r die neuen 
+Collections an. Alle vier sind optional: die Dateien in beiden aus Datei A, die 
+Dateien in beiden aus Datei B, die Dateien nur in Datei A und die Dateien nur in 
+Datei B. Speichert man Dateien, die in beiden stehen, und haben manche davon in 
+Datei A und Datei B denselben Pfad, warnt Filecalibur: Es sind dieselben 
+Dateien, keine Dubletten. Alle leeren Dateien haben denselben Hashwert, darum 
+werden sie nicht verglichen, und nur ihre Anzahl wird angezeigt.<br>
+</p>
 <h3 id="Collection - Dubletten finden" style="text-decoration: underline;">Collection - Dubletten finden</h3>
 <p>Im Men&uuml; Collection &raquo; Dubletten finden oder Dubletten &raquo; 
 Dubletten finden ausw&auml;hlen. Im Dialogfenster muss die zu bearbeitende 
@@ -324,10 +349,13 @@ von gleichen Dateien oder alle au&szlig;er der ersten. "Alle gleichen Dateien
 au&szlig;er der ersten" ergibt die Liste, mit der man die &uuml;berz&auml;hligen 
 Dubletten l&ouml;schen kann (siehe Gef&auml;hrliche Werkzeuge - Dateien laut 
 Liste l&ouml;schen). Die erste ist die, die in der Collection zuerst kommt. Da 
-hashDeep die Dateien in zuf&auml;lliger Reihenfolge schreibt, sollte man 
-"Dateien vorher nach Pfad sortieren" anhaken, um zu bestimmen, welche Datei 
-bleibt. Leere Dateien werden weggelassen: Sie haben alle denselben Hashwert, 
-z&auml;hlen aber nicht als Dubletten.<br>
+hashDeep die Dateien in zuf&auml;lliger Reihenfolge schreibt, ist "Dateien 
+vorher nach Pfad sortieren" schon angehakt. Dabei kommen die Dateien eines 
+Ordners vor denen in seinen Unterordnern und foto.jpg vor foto (2).jpg. So ist 
+die erste am ehesten das Original. Ohne dieses H&auml;kchen entscheidet die 
+Reihenfolge in der Collection, welche Datei bleibt.<br>
+Leere Dateien werden weggelassen: Sie haben alle denselben Hashwert, z&auml;hlen 
+aber nicht als Dubletten.<br>
 </p>
 <h3 id="Collection - Lange Namen finden" style="text-decoration: underline;">Collection - Lange Namen finden</h3>
 <p>Im Men&uuml; Collection &raquo; Lange Namen finden ausw&auml;hlen. Im 
@@ -440,14 +468,14 @@ l&ouml;schen.<br>
 Gr&ouml;&szlig;e oder anderem Hashwert in einer Collection, stimmt 
 h&ouml;chstens einer der Eintr&auml;ge. Das passiert, wenn eine alte und eine 
 neue Collection desselben Ordners kombiniert wurden. Dateien hinzuf&uuml;gen, 
-Positiver Hashvergleich, Negativer Hashvergleich, Dubletten finden, Dubletten 
-nach Anzahl, Doppelte Ordner finden und der Dateimanager fragen dann, welcher 
-Eintrag gilt. Das Fenster zeigt alle Eintr&auml;ge jeder Datei und dazu 
-Gr&ouml;&szlig;e und Datum der Datei, falls sie mit vollst&auml;ndigem Pfad 
-eingetragen ist und noch auf der Festplatte liegt. Man hakt bei jeder Datei den 
-g&uuml;ltigen Eintrag an oder entscheidet mit einem Knopf f&uuml;r alle Dateien 
-auf einmal. Die anderen Eintr&auml;ge fehlen dann im Ergebnis. "Abbrechen" 
-beendet die Funktion ohne Ergebnis.<br>
+Positiver Hashvergleich, Negativer Hashvergleich, Kompletter Hashvergleich, 
+Dubletten finden, Dubletten nach Anzahl, Doppelte Ordner finden und der 
+Dateimanager fragen dann, welcher Eintrag gilt. Das Fenster zeigt alle 
+Eintr&auml;ge jeder Datei und dazu Gr&ouml;&szlig;e und Datum der Datei, falls 
+sie mit vollst&auml;ndigem Pfad eingetragen ist und noch auf der Festplatte 
+liegt. Man hakt bei jeder Datei den g&uuml;ltigen Eintrag an oder entscheidet 
+mit einem Knopf f&uuml;r alle Dateien auf einmal. Die anderen Eintr&auml;ge 
+fehlen dann im Ergebnis. "Abbrechen" beendet die Funktion ohne Ergebnis.<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - Ordner synchronisieren" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Ordner synchronisieren</h3>
 <p>Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Ordner synchronisieren 
@@ -461,10 +489,45 @@ zweier Ordner abzugleichen. Haben sich nur wenige Dateien ge&auml;ndert, ist das
 viel schneller als Kopieren. Man kann w&auml;hlen, wie viel beim Synchronisieren 
 angezeigt wird. Der Befehl steht oben im Fenster und kann in ein Skript kopiert 
 werden.<br>
+Eine ge&auml;nderte Datei ersetzt die Datei im Zielordner, auch wenn diese neuer 
+ist. &Uuml;berschriebene und gel&ouml;schte Dateien kommen nicht in den 
+Papierkorb. Vor dem Start zeigt ein Fenster, wie viele Dateien neu sind, 
+&uuml;berschrieben und gel&ouml;scht werden und welche im Zielordner neuer sind. 
+Erst wenn man das best&auml;tigt, geht es los. Links werden nicht kopiert.<br>
 Achtung: Sei sehr vorsichtig mit dieser Funktion. Wenn die Ordner vertauscht 
 werden und das alte Backup als Quellordner und der aktuelle Ordner als 
 Zielordner angegeben werden, gehen alle &Auml;nderungen seit dem Backup 
 verloren!<br>
+</p>
+<h3 id="Gef&auml;hrliche Werkzeuge - Dateien laut Liste kopieren" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Dateien laut Liste kopieren</h3>
+<p>Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Dateien laut Liste kopieren 
+ausw&auml;hlen. Im Dialogfenster m&uuml;ssen die Collectiondatei, in der Regel 
+ist schon die aktuelle Datei eingetragen, und der Zielordner angegeben werden. 
+Filecalibur kopiert jede Datei der Collection direkt in diesen Ordner und legt 
+keine Unterordner an. Daf&uuml;r braucht die Collection vollst&auml;ndige Pfade. 
+Das ist n&uuml;tzlich, um Dateien aus vielen Ordnern zu sammeln, zum Beispiel 
+das Ergebnis von "Dateien suchen". Die Originale bleiben an ihrem Platz, und die 
+neuen Dateien behalten das &Auml;nderungsdatum.<br>
+Dateien im Zielordner werden nie &uuml;berschrieben: Ist der Name foto.jpg 
+vergeben, hei&szlig;t die neue Datei foto (2).jpg. Liegt dort schon eine Datei 
+mit gleichem Namen und gleichem Inhalt, wird sie nicht noch einmal kopiert. 
+Daf&uuml;r vergleicht Filecalibur den ganzen Inhalt, nicht nur Gr&ouml;&szlig;e 
+und Datum. Wurde das Kopieren abgebrochen, startet man es einfach noch einmal, 
+dann kommen nur die fehlenden Dateien dazu.<br>
+Vor dem Start zeigt ein Fenster Anzahl und Gr&ouml;&szlig;e der Dateien und den 
+freien Platz, und man muss das best&auml;tigen. Reicht der Platz nicht, wird 
+nichts kopiert. Links, fehlende Dateien und Dateien, die nicht mehr die 
+Gr&ouml;&szlig;e aus der Liste haben, werden nicht kopiert, sondern am Ende 
+gemeldet. Die Log-Datei ist optional und zeigt zu jeder Datei den alten Pfad und 
+den neuen Namen.<br>
+Vorsicht, wenn man danach die Originale l&ouml;schen will: Zuerst sollte man 
+pr&uuml;fen, ob alle Dateien angekommen sind. Dazu berechnet man die Hashes des 
+Zielordners und vergleicht beide Collections (siehe Collection - Kompletter 
+Hashvergleich). Keine Datei darf nur in der alten Collection stehen. 
+Au&szlig;erdem kann die Collection Dateien enthalten, die selbst im Zielordner 
+liegen. Filecalibur warnt davor, denn mit den Dateien der Collection w&uuml;rden 
+auch sie gel&ouml;scht. Dann entfernt man den Zielordner vorher aus der 
+Collection (siehe Collection - Pfad entfernen).<br>
 </p>
 <h3 id="Gef&auml;hrliche Werkzeuge - Dateien laut Liste l&ouml;schen" style="text-decoration: underline;">Gef&auml;hrliche Werkzeuge - Dateien laut Liste l&ouml;schen</h3>
 <p>Im Men&uuml; Gef&auml;hrliche Werkzeuge &raquo; Dateien laut Liste 
@@ -475,6 +538,14 @@ Dateien l&ouml;schen darf. Gel&ouml;scht werden nur Dateien in diesem Ordner,
 darum braucht die Collection vollst&auml;ndige Pfade. Filecalibur entfernt jede 
 Datei der Collection, die in diesem Ordner und nicht hinter einem Link liegt und 
 noch die Gr&ouml;&szlig;e aus der Liste hat.<br>
+Verglichen wird nur die Gr&ouml;&szlig;e. Der Inhalt wird nicht noch einmal 
+gelesen, und Filecalibur pr&uuml;ft nicht, ob eine Dublette &uuml;brig bleibt. 
+Die Collection zeigt die Ordner zum Zeitpunkt des Hashens. Wurden seitdem 
+Dateien ge&auml;ndert, verschoben oder gel&ouml;scht, sollte man vor dem 
+L&ouml;schen eine neue Collection erstellen.<br>
+Vor dem L&ouml;schen zeigt ein Fenster, wie viele Dateien es sind, und man muss 
+das best&auml;tigen. Enth&auml;lt die Collection die Dateien, die bleiben 
+sollen, warnt Filecalibur.<br>
 Die Dateien kommen in den Papierkorb und lassen sich dort wiederherstellen. Der 
 Platz auf dem Datentr&auml;ger wird erst frei, wenn man den Papierkorb leert. 
 L&auml;sst sich eine Datei nicht in den Papierkorb verschieben, zum Beispiel 

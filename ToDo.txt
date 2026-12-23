@@ -1,6 +1,0 @@
-
-- Change the sort function to the order people expect (natural sorting)
-
-- Add a way to copy filenames
-
-- Copy the files of a list to a folder

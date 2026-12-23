@@ -80,6 +80,8 @@ public:
     bool save(QString keepName, QString deleteName);
     QString errorText() const;
     void takeChoicesFrom(const DuplicateDirs &other);
+    // True if the user has decided anything
+    bool hasChoices() const;
 
     // A directory belongs to a group if at least this percentage of its files is in another one.
     // With onlyTop copied directories with subdirectories are shown as one, also if single files
@@ -116,6 +118,8 @@ public:
     int treeDir(int number) const;
     int parentDir(int dir) const;
     QString nameText(int dir) const;
+    // In the order of the names
+    bool isDirBefore(int dir, int other) const;
     bool isReference(int dir) const;
     void setReferences(QList<int> chosen);
 

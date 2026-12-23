@@ -1,4 +1,4 @@
-!define VERSION "0.8.1"
+!define VERSION "1.0.0"
 !define NAME "Filecalibur"
 !define UNINSTREG "Software\Microsoft\Windows\CurrentVersion\Uninstall\Filecalibur"
 !define QTPATH "C:\Qt\6.12.1\mingw_64\bin\"

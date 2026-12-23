@@ -8,8 +8,9 @@ Main Concept
 2. Filecalibur works only with these lists. It compares, 
    filters, joins and changes them and writes the result to a 
    new list. Your files are not touched.
-3. Only the Dangerous Tools change real files: They delete the 
-   files of a list, remove empty folders and sync folders.
+3. Only the Dangerous Tools change real files: They copy or 
+   delete the files of a list, remove empty folders and sync 
+   folders.
 
 In the end, files may be deleted based on these lists. So the 
 most important rule is: No step may lose an entry or give a 
@@ -61,6 +62,35 @@ Filecalibur opens its settings at the first start; later you
 find them under File » Settings. Select `hashdeep64.exe`, 
 `rhash.exe` and `WinMergeU.exe` there. Robocopy, which 
 Filecalibur uses to sync folders, is part of Windows.
+
+Install on Mac
+--------------
+Filecalibur needs macOS 14.4 or newer and runs on Intel and 
+Apple Silicon.
+
+1. Download `Filecalibur.dmg`, open it and copy Filecalibur 
+   to the Applications folder:  
+   https://github.com/untergasser/filecalibur/releases
+2. Install hashDeep, RHash and Meld with Homebrew 
+   (https://brew.sh):  
+   `brew install hashdeep rhash`  
+   `brew install --cask meld`  
+   hashDeep uses all processor cores; RHash knows more 
+   hashes. One of them is enough. Meld is for Compare Files.
+3. Show the paths of these programs:  
+   `which hashdeep rhash meld`
+4. Start Filecalibur. macOS blocks the first start because 
+   Apple has not checked the program. Open System Settings » 
+   Privacy & Security, scroll down and click Open Anyway.
+5. Filecalibur opens its settings at the first start. Enter 
+   the paths from step 3 there. Later you find the settings 
+   under Filecalibur » Settings.
+
+Rsync, which Filecalibur uses to sync folders, is part of 
+macOS.
+
+To build Filecalibur yourself, follow the section "Mac" in 
+`Howto_Release.md`.
 
 Install on Linux
 ----------------
@@ -232,7 +262,12 @@ many more. "Fastest" uses hashDeep if it knows all selected
 hashes and the subfolders are included, and otherwise RHash. 
 You can also select one of the programs.  
 Links and files in the trash are left out of the collection, 
-so that they do not count as duplicates.
+so that they do not count as duplicates.  
+Sometimes the same folder can be reached in two ways, for 
+example a network drive as `Z:\` and as `\\server\share`, or a 
+drive that is mounted twice. Hash it only once. Otherwise 
+every file counts as its own duplicate, and deleting this 
+duplicate deletes the only file.
 
 Collection - Modify Path
 ------------------------
@@ -255,7 +290,12 @@ Finally, the files can be sorted. This is useful because the
 files may be out of order, depending on the time required 
 for hashing. Sorting in combination with switching the 
 slashes brings the files into an order suitable for 
-comparison.
+comparison. Folders come before files, numbers are sorted by 
+their value, and upper and lower case do not matter: 
+photo2.jpg comes before Photo10.jpg. This order is the same 
+on every computer. Collections that were sorted with an 
+older version of Filecalibur can have a different order. 
+Sort them again before you compare them.
 
 Collection - Remove Path
 ------------------------
@@ -382,6 +422,25 @@ is written only if the hash library collection has no empty
 file with the same path. With "Leave out of the result", 
 they are never written.
 
+Collection - Complete Hashing
+-----------------------------
+Select Collection » Complete Hashing from the menu. In the 
+dialog window, you have to provide File A, which is usually 
+prefilled with the current file, and File B. Both 
+collections are compared only by their hashes, names and 
+folders do not matter. At the end, you see how many files 
+are in both collections, only in File A or only in File B. 
+This is positive and negative hashing in both directions in 
+one step.  
+To keep the result, provide file names for the new 
+collections. All four are optional: the files in both from 
+File A, the files in both from File B, the files only in 
+File A and the files only in File B. If you save files that 
+are in both and some have the same path in File A and File 
+B, Filecalibur warns you: They are the same files, not 
+duplicates. All empty files have the same hash, so they are 
+not compared, and only their number is shown.
+
 Collection - Find Duplicates
 ----------------------------
 Select Collection » Find Duplicates or Duplicates » Find 
@@ -398,10 +457,14 @@ first one of equal files, or all except the first one. All
 except the first one is the list to delete the surplus 
 duplicates (see Dangerous Tools - Delete Files from List). 
 The first one is the one that comes first in the collection. 
-As hashDeep writes the files in random order, check "Sort 
-the files by path first" to control which file stays. Empty 
-files are left out: they all have the same hash, but they do 
-not count as duplicates.
+As hashDeep writes the files in random order, "Sort the 
+files by path first" is already checked. Here, the files of 
+a folder come before those in its subfolders, and photo.jpg 
+comes before photo (2).jpg. So the first one is most likely 
+the original. Without this option, the order in the 
+collection decides which file stays.  
+Empty files are left out: they all have the same hash, but 
+they do not count as duplicates.
 
 Collection - Find Long Names
 ----------------------------
@@ -526,15 +589,15 @@ A file has only one content. If a collection contains the
 same path several times with a different size or hash, at 
 most one of these entries is right. This happens if an old 
 and a new collection of the same folder are joined. Add 
-Files, Positive Hashing, Negative Hashing, Find Duplicates, 
-Duplicates by Number, Find Duplicate Directories and the 
-File Manager then ask which entry is valid. The window shows 
-all entries of each file, and also the size and date of the 
-file if the collection has full paths and the file is still 
-on the disk. Check the valid entry of each file, or use a 
-button to decide for all files at once. The other entries 
-are left out of the result. Cancel stops the function 
-without a result.
+Files, Positive Hashing, Negative Hashing, Complete Hashing, 
+Find Duplicates, Duplicates by Number, Find Duplicate 
+Directories and the File Manager then ask which entry is 
+valid. The window shows all entries of each file, and also 
+the size and date of the file if the collection has full 
+paths and the file is still on the disk. Check the valid 
+entry of each file, or use a button to decide for all files 
+at once. The other entries are left out of the result. 
+Cancel stops the function without a result.
 
 Dangerous Tools - Sync Directories
 ----------------------------------
@@ -550,10 +613,50 @@ syncing is much faster than copying the folders. You can
 choose how much is shown during the sync. The command is 
 shown at the top of the window and can be copied into a 
 script.  
+A changed file replaces the one in the target folder, even 
+if that one is newer. Overwritten and deleted files do not 
+go to the trash. Before the sync starts, a window shows how 
+many files will be new, overwritten and deleted, and which 
+ones are newer in the target folder. Nothing happens until 
+you confirm this. Links are not copied.  
 Be extremely careful with this function: If you mix up the 
 folders and sync your old backup (now source) to your 
 current folder (now target), all changes since the backup 
 are lost!
+
+Dangerous Tools - Copy Files from List
+--------------------------------------
+Select Dangerous Tools » Copy Files from List from the menu. 
+In the dialog window, you have to provide the collection 
+file, which is usually prefilled with the current file, and 
+the folder the files are copied to. Filecalibur copies every 
+file of the collection directly into this folder and creates 
+no subfolders. For this, the collection needs full paths. 
+This is useful to collect files from many folders, for 
+example the result of Find Files. The originals stay in 
+their place, and the new files keep the modification date.  
+No file in the folder is overwritten: If the name photo.jpg 
+is taken, the new file is called photo (2).jpg. If there is 
+already a file with the same name and the same content, the 
+file is not copied again. Filecalibur compares the whole 
+content for this, not only size and date. If the copying was 
+stopped, just start it again, and only the missing files are 
+added.  
+Before the start, a window shows the number and size of the 
+files and the free space, and you have to confirm this. If 
+there is not enough space, nothing is copied. Links, missing 
+files and files that no longer have the size from the list 
+are not copied, but reported at the end. The optional log 
+file shows the old path and the new name of each file.  
+Be careful if you want to delete the originals afterwards. 
+First check that all files have arrived: Hash the folder and 
+compare both collections (see Collection - Complete 
+Hashing). No file may be only in the old collection. The 
+collection can also contain files that are in the chosen 
+folder themselves. Filecalibur warns you of them, because 
+deleting the files of the collection would delete them as 
+well. In this case, remove this folder from the collection 
+first (see Collection - Remove Path).
 
 Dangerous Tools - Delete Files from List
 ----------------------------------------
@@ -566,6 +669,14 @@ inside this folder are deleted, so the collection needs full
 paths. Filecalibur will remove every single file of the 
 collection that is inside this folder, not behind a link, 
 and still has the size from the list.  
+Only the size is compared. The content is not read again, 
+and Filecalibur does not check whether a duplicate of a file 
+is left. The collection shows the folders at the time of 
+hashing. If files were changed, moved or deleted since then, 
+make a new collection before you delete anything.  
+Before the files are deleted, a window shows how many there 
+are, and you have to confirm this. Filecalibur warns you if 
+the collection holds the files to keep.  
 The files are moved to the trash, so you can still restore 
 them. The disk space is only free again after you have 
 emptied the trash. If a file cannot be moved to the trash, 
